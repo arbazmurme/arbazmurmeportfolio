@@ -44,7 +44,12 @@ function BlogCard({ post, index }) {
         <div className="flex items-center gap-4 text-xs text-gray-400 mb-3">
           <span className="flex items-center gap-1">
             <CalendarIcon className="w-3 h-3" />
-            {new Date(post.createdAt).toLocaleDateString()}
+            {new Date(post.createdAt).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+              timeZone: "UTC",
+            })}
           </span>
         </div>
 
@@ -126,7 +131,7 @@ export default function BlogPage({ posts = [] }) {
         </div>
 
         {/* Search */}
-        <div className="mb-10 flex flex-col md:flex-row gap-4 justify-between">
+        <div className="mb-10 flex flex-col md:flex-row gap-4 justify-between items-start">
           <input
             type="text"
             placeholder="Search articles..."
@@ -135,7 +140,7 @@ export default function BlogPage({ posts = [] }) {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-6 py-3 bg-gray-800 border border-gray-700 rounded-full text-white focus:outline-none focus:border-[#ffb400]"
+            className="w-full md:w-72 shrink-0 px-6 py-3 bg-gray-800 border border-gray-700 rounded-full text-white focus:outline-none focus:border-[#ffb400]"
           />
 
           <div className="flex gap-2 flex-wrap">
@@ -171,7 +176,10 @@ export default function BlogPage({ posts = [] }) {
               <nav aria-label="Blog pagination" className="mt-12 flex items-center justify-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.max(1, p - 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   disabled={safePage === 1}
                   className="px-4 py-2 rounded-full border border-gray-700 bg-gray-900 text-sm font-semibold text-gray-200 disabled:opacity-40 hover:border-[#ffb400] transition"
                 >
@@ -182,7 +190,10 @@ export default function BlogPage({ posts = [] }) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.min(totalPages, p + 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
                   disabled={safePage === totalPages}
                   className="px-4 py-2 rounded-full border border-gray-700 bg-gray-900 text-sm font-semibold text-gray-200 disabled:opacity-40 hover:border-[#ffb400] transition"
                 >
