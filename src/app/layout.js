@@ -6,7 +6,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Roboto } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
 
-const siteUrl = "https://arbazmurme.vercel.app";
+const siteUrl = "https://arbazmurme.in";
 
 const roboto = Roboto({
   subsets: ["latin"],

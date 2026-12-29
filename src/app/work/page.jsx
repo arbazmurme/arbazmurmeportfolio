@@ -9,13 +9,13 @@ export const metadata = {
   keywords:
     "Arbaz Murme, MERN Stack Projects, Next.js Projects, Full Stack Architecture, E-Commerce, React Native, Node.js",
   alternates: {
-    canonical: "https://arbazmurme.vercel.app/work",
+    canonical: "https://arbazmurme.in/work",
   },
   openGraph: {
     title: "Arbaz Murme | Work & Projects",
     description:
       "Discover the production web and mobile projects built by Arbaz Murme, including multi-vendor marketplaces, APIs, and Next.js applications.",
-    url: "https://arbazmurme.vercel.app/work",
+    url: "https://arbazmurme.in/work",
     siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
@@ -48,21 +48,21 @@ export default function WorkPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Work",
-            item: "https://arbazmurme.vercel.app/work",
+            item: "https://arbazmurme.in/work",
           },
         ],
       },
       {
         "@type": "CollectionPage",
         name: "Arbaz Murme - Work & Projects",
-        url: "https://arbazmurme.vercel.app/work",
-        author: { "@id": "https://arbazmurme.vercel.app/#person" },
+        url: "https://arbazmurme.in/work",
+        author: { "@id": "https://arbazmurme.in/#person" },
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: projects.length,
@@ -73,9 +73,9 @@ export default function WorkPage() {
               "@type": project.github ? "SoftwareSourceCode" : "CreativeWork",
               name: project.title,
               description: project.description,
-              url: project.liveDemo || project.projectLink || "https://arbazmurme.vercel.app/work",
+              url: project.liveDemo || project.projectLink || "https://arbazmurme.in/work",
               ...(project.github ? { codeRepository: project.github } : {}),
-              author: { "@id": "https://arbazmurme.vercel.app/#person" },
+              author: { "@id": "https://arbazmurme.in/#person" },
             },
           })),
         },

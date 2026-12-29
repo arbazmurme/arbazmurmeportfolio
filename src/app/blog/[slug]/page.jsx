@@ -21,16 +21,16 @@ export async function generateMetadata({ params }) {
 
   const title = post.metaTitle || post.title;
   const description = post.metaDescription || post.shortDescription;
-  const url = `https://arbazmurme.vercel.app/blog/${post.slug}`;
+  const url = `https://arbazmurme.in/blog/${post.slug}`;
   const imageUrl = post.featuredImage?.url?.startsWith("http")
     ? post.featuredImage.url
-    : `https://arbazmurme.vercel.app${post.featuredImage?.url || "/arbaz_murme.png"}`;
+    : `https://arbazmurme.in${post.featuredImage?.url || "/arbaz_murme.png"}`;
 
   return {
     title,
     description,
     keywords: post.tags?.join(", "),
-    authors: [{ name: "Arbaz Murme", url: "https://arbazmurme.vercel.app" }],
+    authors: [{ name: "Arbaz Murme", url: "https://arbazmurme.in" }],
     creator: "Arbaz Murme",
     publisher: "Arbaz Murme",
     alternates: {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }) {
       type: "article",
       publishedTime: post.createdAt ? new Date(post.createdAt).toISOString() : undefined,
       modifiedTime: post.updatedAt ? new Date(post.updatedAt).toISOString() : post.createdAt ? new Date(post.createdAt).toISOString() : undefined,
-      authors: ["https://arbazmurme.vercel.app/about"],
+      authors: ["https://arbazmurme.in/about"],
       tags: post.tags,
       images: [
         {
@@ -98,10 +98,10 @@ export default function Page({ params }) {
 
   const publishedDate = post.createdAt ? new Date(post.createdAt).toISOString() : new Date().toISOString();
   const modifiedDate = post.updatedAt ? new Date(post.updatedAt).toISOString() : publishedDate;
-  const postUrl = `https://arbazmurme.vercel.app/blog/${post.slug}`;
+  const postUrl = `https://arbazmurme.in/blog/${post.slug}`;
   const imageUrl = post.featuredImage?.url?.startsWith("http")
     ? post.featuredImage.url
-    : `https://arbazmurme.vercel.app${post.featuredImage?.url || "/arbaz_murme.png"}`;
+    : `https://arbazmurme.in${post.featuredImage?.url || "/arbaz_murme.png"}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -113,13 +113,13 @@ export default function Page({ params }) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Blog",
-            item: "https://arbazmurme.vercel.app/blog",
+            item: "https://arbazmurme.in/blog",
           },
           {
             "@type": "ListItem",
@@ -136,9 +136,9 @@ export default function Page({ params }) {
         description: post.metaDescription || post.shortDescription,
         datePublished: publishedDate,
         dateModified: modifiedDate,
-        author: { "@id": "https://arbazmurme.vercel.app/#person" },
-        publisher: { "@id": "https://arbazmurme.vercel.app/#person" },
-        isPartOf: { "@id": "https://arbazmurme.vercel.app/blog/#blog" },
+        author: { "@id": "https://arbazmurme.in/#person" },
+        publisher: { "@id": "https://arbazmurme.in/#person" },
+        isPartOf: { "@id": "https://arbazmurme.in/blog/#blog" },
         image: [imageUrl],
         mainEntityOfPage: {
           "@type": "WebPage",

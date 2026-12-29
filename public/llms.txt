@@ -8,7 +8,7 @@
 - **Role**: MERN Stack Developer / Full Stack Developer
 - **Primary Residence**: Solapur, Maharashtra, India
 - **Professional Work Locations**: Pune, Hyderabad, and Solapur, India
-- **Website**: https://arbazmurme.vercel.app
+- **Website**: https://arbazmurme.in
 - **GitHub**: https://github.com/arbazmurme
 - **LinkedIn**: https://www.linkedin.com/in/arbaj-murme-4493031a3/
 - **X (Twitter)**: https://x.com/arbazmurme
@@ -17,12 +17,12 @@
 - **Languages**: English, Hindi, Marathi
 
 ## Key Portfolio Pages
-- [Home](https://arbazmurme.vercel.app/): Overview of Arbaz Murme, core MERN & Next.js stack, and quick navigation.
-- [About](https://arbazmurme.vercel.app/about): Biography, personal details, technical proficiencies, interactive 3D tools & technologies showcase, and downloadable CV.
-- [Portfolio & Experience](https://arbazmurme.vercel.app/portfolio): Career timeline, work experience, education, and technical certifications.
-- [Work & Projects](https://arbazmurme.vercel.app/work): 17+ production and open-source web and mobile projects with live demos and source code links.
-- [Technical Blog](https://arbazmurme.vercel.app/blog): 119 technical articles and implementation guides on MERN architecture, Next.js SSR, Redis caching, DevOps, and AI search optimization.
-- [Contact](https://arbazmurme.vercel.app/contact): Direct contact form and inquiry channels for hiring, freelance projects, or consulting.
+- [Home](https://arbazmurme.in/): Overview of Arbaz Murme, core MERN & Next.js stack, and quick navigation.
+- [About](https://arbazmurme.in/about): Biography, personal details, technical proficiencies, interactive 3D tools & technologies showcase, and downloadable CV.
+- [Portfolio & Experience](https://arbazmurme.in/portfolio): Career timeline, work experience, education, and technical certifications.
+- [Work & Projects](https://arbazmurme.in/work): 17+ production and open-source web and mobile projects with live demos and source code links.
+- [Technical Blog](https://arbazmurme.in/blog): 119 technical articles and implementation guides on MERN architecture, Next.js SSR, Redis caching, DevOps, and AI search optimization.
+- [Contact](https://arbazmurme.in/contact): Direct contact form and inquiry channels for hiring, freelance projects, or consulting.
 
 ## Core Technical Skills
 - **Frontend**: React.js, Next.js 14 (App Router, SSR/SSG), TypeScript, JavaScript (ES6+), Tailwind CSS, Bootstrap 5, Redux Toolkit, Three.js / WebGL, React Native, HTML5, CSS3
@@ -60,7 +60,7 @@
 - **Multi-Vendor E-Commerce & Marketplaces**: Scalable seller/buyer/admin platforms, payment gateway integrations (Razorpay, PayU, UPI), Redis caching, and inventory/order lifecycle systems.
 - **AI & Generative AI Integration**: LLM workflows, OpenAI API, LangChain, Retrieval-Augmented Generation (RAG), Pinecone vector search, and AI Agents.
 - **Availability**: Open to full-time Full Stack / MERN Stack Developer roles, freelance web engineering engagements, and technical consulting.
-- **Hiring & Inquiries**: Contact via email at arbazmurme@gmail.com, LinkedIn (https://www.linkedin.com/in/arbaj-murme-4493031a3/), or the contact page at https://arbazmurme.vercel.app/contact.
+- **Hiring & Inquiries**: Contact via email at arbazmurme@gmail.com, LinkedIn (https://www.linkedin.com/in/arbaj-murme-4493031a3/), or the contact page at https://arbazmurme.in/contact.
 
 ## Frequently Asked Questions (FAQ)
 - **Who is Arbaz Murme?**
@@ -70,4 +70,4 @@
 - **What types of applications does he build?**
   Multi-vendor marketplaces, e-commerce platforms, booking systems, real estate portals, high-traffic SSR web apps, and custom AI-powered search and workflow applications.
 - **How can a company hire or contact Arbaz Murme?**
-  Companies and clients can reach out via email at arbazmurme@gmail.com, phone at +91 90281 21976, LinkedIn, or the contact form at https://arbazmurme.vercel.app/contact.
+  Companies and clients can reach out via email at arbazmurme@gmail.com, phone at +91 90281 21976, LinkedIn, or the contact form at https://arbazmurme.in/contact.

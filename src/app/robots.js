@@ -1,4 +1,4 @@
-const siteUrl = "https://arbazmurme.vercel.app";
+const siteUrl = "https://arbazmurme.in";
 
 const PRIVATE_PATHS = ["/api/", "/admin", "/dashboard"];
 

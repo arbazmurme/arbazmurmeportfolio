@@ -1,6 +1,6 @@
 import advancedBlogs from "@/data/advancedBlogs.json";
 
-const siteUrl = "https://arbazmurme.vercel.app";
+const siteUrl = "https://arbazmurme.in";
 const SITE_LAST_MODIFIED = "2026-12-29T00:00:00.000Z";
 
 export default function sitemap() {

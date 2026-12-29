@@ -8,13 +8,13 @@ export const metadata = {
   keywords:
     "Arbaz Murme, MERN Stack Developer, Full Stack Developer, React.js, Next.js, Node.js, MongoDB, TypeScript, Generative AI, RAG",
   alternates: {
-    canonical: "https://arbazmurme.vercel.app/about",
+    canonical: "https://arbazmurme.in/about",
   },
   openGraph: {
     title: "About Arbaz Murme | MERN Stack Developer",
     description:
       "Explore the background, skills, and experience of Arbaz Murme, a MERN Stack & Full Stack Developer.",
-    url: "https://arbazmurme.vercel.app/about",
+    url: "https://arbazmurme.in/about",
     siteName: "Arbaz Murme Portfolio",
     type: "profile",
     images: [
@@ -47,23 +47,23 @@ export default function AboutPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "About",
-            item: "https://arbazmurme.vercel.app/about",
+            item: "https://arbazmurme.in/about",
           },
         ],
       },
       {
         "@type": "ProfilePage",
-        "@id": "https://arbazmurme.vercel.app/about/#webpage",
-        url: "https://arbazmurme.vercel.app/about",
-        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
+        "@id": "https://arbazmurme.in/about/#webpage",
+        url: "https://arbazmurme.in/about",
+        isPartOf: { "@id": "https://arbazmurme.in/#website" },
         mainEntity: {
-          "@id": "https://arbazmurme.vercel.app/#person",
+          "@id": "https://arbazmurme.in/#person",
         },
       },
       {

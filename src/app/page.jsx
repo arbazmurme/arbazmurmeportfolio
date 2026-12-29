@@ -1,7 +1,7 @@
 import HomePage from "@/components/pages/HomePage";
 import JsonLd from "@/components/JsonLd";
 
-const siteUrl = "https://arbazmurme.vercel.app";
+const siteUrl = "https://arbazmurme.in";
 
 export const metadata = {
   title: "Arbaz Murme | MERN Stack & Full Stack Developer",

@@ -8,13 +8,13 @@ export const metadata = {
   keywords:
     "Arbaz Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Web Development Tutorials, Full Stack Blog, Performance Optimization, Node.js Architecture",
   alternates: {
-    canonical: "https://arbazmurme.vercel.app/blog",
+    canonical: "https://arbazmurme.in/blog",
   },
   openGraph: {
     title: "Technical Blog | Arbaz Murme",
     description:
       "Advanced guides and architectural tutorials on MERN stack, performance optimization, and web engineering by Arbaz Murme.",
-    url: "https://arbazmurme.vercel.app/blog",
+    url: "https://arbazmurme.in/blog",
     siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
@@ -47,26 +47,26 @@ export default function Page() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Blog",
-            item: "https://arbazmurme.vercel.app/blog",
+            item: "https://arbazmurme.in/blog",
           },
         ],
       },
       {
         "@type": "Blog",
-        "@id": "https://arbazmurme.vercel.app/blog/#blog",
+        "@id": "https://arbazmurme.in/blog/#blog",
         name: "Arbaz Murme Technical Blog",
         description:
           "Advanced blogs on MERN architecture, performance optimization, and modern web development.",
-        url: "https://arbazmurme.vercel.app/blog",
-        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
-        author: { "@id": "https://arbazmurme.vercel.app/#person" },
-        publisher: { "@id": "https://arbazmurme.vercel.app/#person" },
+        url: "https://arbazmurme.in/blog",
+        isPartOf: { "@id": "https://arbazmurme.in/#website" },
+        author: { "@id": "https://arbazmurme.in/#person" },
+        publisher: { "@id": "https://arbazmurme.in/#person" },
       },
     ],
   };

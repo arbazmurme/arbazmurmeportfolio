@@ -8,13 +8,13 @@ export const metadata = {
   keywords:
     "Contact Arbaz Murme, MERN Stack Developer, Full Stack Developer, Hire React Developer, Technical Consulting",
   alternates: {
-    canonical: "https://arbazmurme.vercel.app/contact",
+    canonical: "https://arbazmurme.in/contact",
   },
   openGraph: {
     title: "Contact Arbaz Murme | MERN Stack Developer",
     description:
       "Contact Arbaz Murme for software engineering inquiries, full-stack web development, or collaboration.",
-    url: "https://arbazmurme.vercel.app/contact",
+    url: "https://arbazmurme.in/contact",
     siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
@@ -47,23 +47,23 @@ export default function ContactPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Contact",
-            item: "https://arbazmurme.vercel.app/contact",
+            item: "https://arbazmurme.in/contact",
           },
         ],
       },
       {
         "@type": "ContactPage",
-        "@id": "https://arbazmurme.vercel.app/contact/#webpage",
+        "@id": "https://arbazmurme.in/contact/#webpage",
         name: "Contact Arbaz Murme",
-        url: "https://arbazmurme.vercel.app/contact",
-        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
-        mainEntity: { "@id": "https://arbazmurme.vercel.app/#person" },
+        url: "https://arbazmurme.in/contact",
+        isPartOf: { "@id": "https://arbazmurme.in/#website" },
+        mainEntity: { "@id": "https://arbazmurme.in/#person" },
       },
     ],
   };

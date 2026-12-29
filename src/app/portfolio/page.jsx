@@ -8,13 +8,13 @@ export const metadata = {
   keywords:
     "Arbaz Murme, MERN Stack Developer, Full Stack Developer, Software Engineering Experience, Next.js, React.js, Node.js",
   alternates: {
-    canonical: "https://arbazmurme.vercel.app/portfolio",
+    canonical: "https://arbazmurme.in/portfolio",
   },
   openGraph: {
     title: "Arbaz Murme | Portfolio & Experience",
     description:
       "Explore the work, projects, and professional journey of Arbaz Murme, a MERN Stack & Full Stack Developer.",
-    url: "https://arbazmurme.vercel.app/portfolio",
+    url: "https://arbazmurme.in/portfolio",
     siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
@@ -47,25 +47,25 @@ export default function PortfolioPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://arbazmurme.vercel.app",
+            item: "https://arbazmurme.in",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Portfolio",
-            item: "https://arbazmurme.vercel.app/portfolio",
+            item: "https://arbazmurme.in/portfolio",
           },
         ],
       },
       {
         "@type": "CollectionPage",
-        "@id": "https://arbazmurme.vercel.app/portfolio/#webpage",
+        "@id": "https://arbazmurme.in/portfolio/#webpage",
         name: "Arbaz Murme Portfolio",
         description:
           "Portfolio and professional experience timeline of Arbaz Murme, MERN Stack Developer.",
-        url: "https://arbazmurme.vercel.app/portfolio",
-        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
-        about: { "@id": "https://arbazmurme.vercel.app/#person" },
+        url: "https://arbazmurme.in/portfolio",
+        isPartOf: { "@id": "https://arbazmurme.in/#website" },
+        about: { "@id": "https://arbazmurme.in/#person" },
       },
     ],
   };
