@@ -74,8 +74,11 @@ export const metadata = {
     apple: [{ url: "/apple-touch-icon.png" }],
   },
   manifest: "/site.webmanifest",
- verification: {
+  verification: {
     google: "cEwTHdp8IYoodDwoa8Ks5lVDRMssdeZMYN7KZJzaG8Y",
+    other: {
+      "msvalidate.01": "BE2BB8D536D663DE2AAF13FCDA6781E8",
+    },
   },
 };
 
