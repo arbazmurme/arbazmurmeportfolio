@@ -1,0 +1,65 @@
+# Arbaz Murme — MERN Stack & Full Stack Developer
+
+> Official portfolio of Arbaz Murme (`@arbazmurme`), a MERN Stack and Full Stack Developer based in India (Solapur, Maharashtra / Pune / Hyderabad), specializing in React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, Redis, and Generative AI integrations (LLMs, OpenAI API, LangChain, RAG, Pinecone, AI Agents).
+
+## Official Identity
+- **Name**: Arbaz Murme
+- **Username**: `arbazmurme`
+- **Role**: MERN Stack Developer / Full Stack Developer
+- **Location**: Solapur, Maharashtra, India (worked and trained across Solapur, Pune, and Hyderabad)
+- **Website**: https://arbazmurme.vercel.app
+- **GitHub**: https://github.com/arbazmurme
+- **LinkedIn**: https://www.linkedin.com/in/arbaj-murme-4493031a3/
+- **X (Twitter)**: https://x.com/arbazmurme
+- **Email**: arbazmurme@gmail.com
+- **Phone**: +91 90281 21976
+- **Languages**: English, Hindi, Marathi
+
+## Key Portfolio Pages
+- [Home](https://arbazmurme.vercel.app/): Overview of Arbaz Murme, core MERN & Next.js stack, and quick navigation.
+- [About](https://arbazmurme.vercel.app/about): Biography, personal details, technical proficiencies, interactive 3D tools & technologies showcase, and downloadable CV.
+- [Portfolio & Experience](https://arbazmurme.vercel.app/portfolio): Career timeline, work experience, education, and technical certifications.
+- [Work & Projects](https://arbazmurme.vercel.app/work): 17+ production and open-source web and mobile projects with live demos and source code links.
+- [Technical Blog](https://arbazmurme.vercel.app/blog): 119 technical articles and implementation guides on MERN architecture, Next.js SSR, Redis caching, DevOps, and AI search optimization.
+- [Contact](https://arbazmurme.vercel.app/contact): Direct contact form and inquiry channels for hiring, freelance projects, or consulting.
+
+## Core Technical Skills
+- **Frontend**: React.js, Next.js 14 (App Router, SSR/SSG), TypeScript, JavaScript (ES6+), Tailwind CSS, Bootstrap 5, Redux Toolkit, Three.js / WebGL, React Native, HTML5, CSS3
+- **Backend & Databases**: Node.js, Express.js, Python, Django, RESTful APIs, MongoDB, Mongoose, MySQL, Redis Caching, Firebase (Auth/OTP, Firestore)
+- **AI & Generative AI**: Generative AI, LLMs (Large Language Models), OpenAI API, LangChain, RAG (Retrieval-Augmented Generation), Pinecone Vector Database, AI Agents
+- **DevOps, Cloud & Security**: Git & GitHub, GitHub Actions (CI/CD), Nginx Load Balancing, PM2 Cluster Mode, Cloudflare CDN, Vercel, AWS, JWT Authentication, Role-Based Access Control (RBAC)
+- **Architecture & SEO**: Multi-Vendor E-Commerce Architecture, Order & Inventory Lifecycle Systems, Dynamic SEO Rendering, Schema.org JSON-LD, Core Web Vitals Optimization
+
+## Verified Work Experience & Education
+- **Full Stack Developer — Dexterous Technology** (Nov 2024 – Present, Pune / Solapur): Building and scaling the EWShopping enterprise multi-vendor marketplace supporting 3,000+ active sellers and 80,000+ monthly traffic, with AI-powered search, Next.js 14 SSR, Firebase OTP auth, RBAC, Redis caching, Nginx, and CI/CD.
+- **React JS Developer Intern — Lejhro Technology** (Jul 2024 – Oct 2024, Bhubaneswar): Built responsive React.js & Tailwind CSS UI components, managed Git workflows, implemented Google Analytics tracking, and improved Core Web Vitals.
+- **Python & Full Stack Specialized Program — NareshIT** (Feb 2023 – Jul 2023, Hyderabad): Training in Python, Django REST Framework, React.js, MySQL, and MVC architecture.
+- **Freelance Hardware & Technical Systems Support** (Oct 2020 – Nov 2022, Solapur, Maharashtra): Workstation diagnostics, OS installations, local networking, and hardware optimization.
+- **BCA (Bachelor of Computer Applications) — DAV Velankar College, Solapur University** (Feb 2018 – Oct 2020, Solapur): Graduated with 73.03% Distinction.
+
+## Featured Production & Open-Source Projects
+1. **EWShopping — AI Powered Enterprise Multi-Vendor Marketplace** ([Live](https://ewshopping.com/)): Next.js, React.js, Node.js, Express.js, MongoDB, Redis, Firebase OTP Auth, Nginx, PM2, AI search optimization, and dynamic SEO.
+2. **FoodSide — Highway Food Delivery & Ordering Platform** ([Live](https://foodside.co.in/)): Route-based highway meal discovery, cart management, authentication, and order tracking.
+3. **SalonTreat — Salon & Pet Care Booking Platform** ([Live](https://salontreat.com/)): Service discovery and appointment booking platform.
+4. **Driveome — Ride & Package Transfer Platform** ([Live](https://driveome.com/)): Ride and package transfer web platform.
+5. **KiranaWorld — Multi-Vendor E-Commerce Platform** ([Live](https://kiranaworld.in/)): Multi-vendor grocery and e-commerce system.
+6. **MyGoldenWeb — Real Estate Property Platform** ([Live](https://mygoldenweb.com/)): Property listing and real estate platform.
+7. **THE FOTO MILL — Photography & Cinematography Studio** ([Live](https://thefotomill.vercel.app/)): Interactive package calculator, availability calendar, and WhatsApp booking integration.
+8. **DOMIN8 Fitness Club** ([Live](https://domin8-fitness.vercel.app/)): Responsive gym and fitness club platform in Solapur.
+9. **Primera Dental Hub** ([Live](https://primeradentalhub.com/)): Dental clinic website.
+10. **Coempt** ([Live](https://coempt.in/)): SEO-optimized business website.
+11. **Rajyabharat News Website** ([Live](https://rajyabharat.com/)): Digital news portal.
+12. **AZ Shop — E-Commerce Platform** ([Live](https://e-commerce-frontend-topaz-delta.vercel.app/) | [Frontend GitHub](https://github.com/arbazmurme/E-Commerce-frontend) | [Backend GitHub](https://github.com/arbazmurme/E-Commerce-API))
+13. **RentNow — Rental Platform** ([Live](https://rentnow-a40f.onrender.com/) | [GitHub](https://github.com/arbazmurme/RentNow))
+14. **Recipe Web App** ([Live](https://arbazmurme-recipe.netlify.app/) | [GitHub](https://github.com/arbazmurme/Recipe_App))
+15. **Sajid Screens Landing Page** ([Live](https://sajidscreens.com/) | [GitHub](https://github.com/arbazmurme/sajidscreens))
+
+## Frequently Asked Questions (FAQ)
+- **Who is Arbaz Murme?**
+  Arbaz Murme is an Indian MERN Stack and Full Stack Developer with 2+ years of production experience building scalable web applications, multi-vendor e-commerce platforms, REST APIs, and AI-enabled web systems.
+- **What technologies does Arbaz Murme specialize in?**
+  He specializes in React.js, Next.js 14, Node.js, Express.js, MongoDB, TypeScript, Tailwind CSS, Redis, Firebase, MySQL, Nginx, and Generative AI integrations (LLMs, OpenAI API, LangChain, RAG, Pinecone, AI Agents).
+- **What types of applications does he build?**
+  Multi-vendor marketplaces, e-commerce platforms, booking systems, real estate portals, high-traffic SSR web apps, and custom AI-powered search and workflow applications.
+- **How can a company hire or contact Arbaz Murme?**
+  Companies and clients can reach out via email at arbazmurme@gmail.com, phone at +91 90281 21976, LinkedIn, or the contact form at https://arbazmurme.vercel.app/contact.

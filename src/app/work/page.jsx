@@ -1,5 +1,6 @@
 import Work from "@/components/pages/Work";
 import JsonLd from "@/components/JsonLd";
+import { projects } from "@/data/projectsData";
 
 export const metadata = {
   title: "Work & Experience",
@@ -59,6 +60,23 @@ export default function WorkPage() {
         "@type": "CollectionPage",
         name: "Arbaz Murme - Work & Projects",
         url: "https://arbazmurme.vercel.app/work",
+        author: { "@id": "https://arbazmurme.vercel.app/#person" },
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: projects.length,
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": project.github ? "SoftwareSourceCode" : "CreativeWork",
+              name: project.title,
+              description: project.description,
+              url: project.liveDemo || project.projectLink || "https://arbazmurme.vercel.app/work",
+              ...(project.github ? { codeRepository: project.github } : {}),
+              author: { "@id": "https://arbazmurme.vercel.app/#person" },
+            },
+          })),
+        },
       },
     ],
   };

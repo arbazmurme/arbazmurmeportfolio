@@ -25,7 +25,7 @@ export const metadata = {
   description:
     "Explore the portfolio of Arbaz Murme, a skilled React JS & MERN Stack Developer. Showcasing modern web development projects, creative design, and frontend expertise.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Generative AI, LLM, OpenAI API, LangChain, RAG, Pinecone, AI Agents, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
   alternates: {
     canonical: "/",
   },
@@ -85,20 +85,70 @@ export default function RootLayout({ children }) {
   const jsonLdWebsite = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: "Arbaz Murme Portfolio",
     url: siteUrl,
     inLanguage: "en",
+    publisher: {
+      "@id": `${siteUrl}/#person`,
+    },
   };
 
   const jsonLdPerson = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteUrl}/#person`,
     name: "Arbaz Murme",
+    alternateName: "Arbaj Murme",
     url: siteUrl,
+    image: `${siteUrl}/arbazmurme.webp`,
+    email: "mailto:arbazmurme@gmail.com",
     jobTitle: "MERN Stack Developer",
+    description:
+      "Full Stack & MERN Stack Developer specializing in React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, Redis, and Generative AI integrations (LLMs, OpenAI API, LangChain, RAG, Pinecone, AI Agents).",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Solapur",
+      addressRegion: "Maharashtra",
+      addressCountry: "IN",
+    },
+    worksFor: {
+      "@type": "Organization",
+      name: "Dexterous Technology",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "DAV Velankar College, Solapur University",
+    },
+    knowsAbout: [
+      "React.js",
+      "Next.js",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "MySQL",
+      "Redis",
+      "Firebase",
+      "React Native",
+      "Tailwind CSS",
+      "Three.js",
+      "REST APIs",
+      "Nginx",
+      "CI/CD",
+      "Generative AI",
+      "Large Language Models (LLM)",
+      "OpenAI API",
+      "LangChain",
+      "Retrieval-Augmented Generation (RAG)",
+      "Pinecone",
+      "AI Agents",
+    ],
     sameAs: [
       "https://www.linkedin.com/in/arbaj-murme-4493031a3/",
       "https://github.com/arbazmurme",
+      "https://x.com/arbazmurme",
     ],
   };
 

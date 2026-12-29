@@ -15,6 +15,13 @@ import {
   FaServer,
   FaTools,
   FaCloudflare,
+  FaBrain,
+  FaRobot,
+  FaDatabase,
+  FaNetworkWired,
+  FaMagic,
+  FaMicrochip,
+  FaLayerGroup,
 } from "react-icons/fa";
 import { RiNextjsFill } from "react-icons/ri";
 import {
@@ -319,6 +326,49 @@ const Skills = () => {
               <li className="flex items-center">
                 <SiSkillshare className="w-5 h-5 text-[#ffb400] mr-2" />
                 Dynamic SEO Rendering
+              </li>
+            </ul>
+          </motion.div>
+
+          {/* AI & Generative AI */}
+          <motion.div
+            className="p-6 rounded-lg shadow-md border-2 border-[#ffb400]"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 1.2 }}
+          >
+            <h3 className="text-xl font-semibold mb-4 text-[#ffb400]">
+              AI & Generative AI
+            </h3>
+            <ul className="space-y-2">
+              <li className="flex items-center">
+                <FaMagic className="w-5 h-5 text-[#ffb400] mr-2" />
+                Generative AI
+              </li>
+              <li className="flex items-center">
+                <FaBrain className="w-5 h-5 text-[#ffb400] mr-2" />
+                LLM
+              </li>
+              <li className="flex items-center">
+                <FaMicrochip className="w-5 h-5 text-[#ffb400] mr-2" />
+                OpenAI API
+              </li>
+              <li className="flex items-center">
+                <FaNetworkWired className="w-5 h-5 text-[#ffb400] mr-2" />
+                LangChain
+              </li>
+              <li className="flex items-center">
+                <FaLayerGroup className="w-5 h-5 text-[#ffb400] mr-2" />
+                RAG
+              </li>
+              <li className="flex items-center">
+                <FaDatabase className="w-5 h-5 text-[#ffb400] mr-2" />
+                Pinecone
+              </li>
+              <li className="flex items-center">
+                <FaRobot className="w-5 h-5 text-[#ffb400] mr-2" />
+                AI Agents
               </li>
             </ul>
           </motion.div>

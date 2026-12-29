@@ -14,6 +14,13 @@ import {
   FaPython,
   FaCloudflare,
   FaAws,
+  FaBrain,
+  FaRobot,
+  FaDatabase,
+  FaNetworkWired,
+  FaMagic,
+  FaMicrochip,
+  FaLayerGroup,
 } from "react-icons/fa";
 import { RiNextjsFill } from "react-icons/ri";
 import {
@@ -259,6 +266,78 @@ const TECH_DATABASE = [
     desc: "Stateless architecture, Payload validation, Rate limits, Clean code",
     tag: "System Design",
   },
+
+  // AI & GenAI
+  {
+    name: "Generative AI",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaMagic className="w-8 h-8 text-[#a855f7]" />,
+    color: "#a855f7",
+    level: "88%",
+    desc: "Text, code, and multimodal generation workflows for production web apps",
+    tag: "GenAI Core",
+  },
+  {
+    name: "LLM",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaBrain className="w-8 h-8 text-[#ec4899]" />,
+    color: "#ec4899",
+    level: "88%",
+    desc: "Prompt engineering, context management, structured outputs & evaluation",
+    tag: "Language Models",
+  },
+  {
+    name: "OpenAI API",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaMicrochip className="w-8 h-8 text-[#10a37f]" />,
+    color: "#10a37f",
+    level: "90%",
+    desc: "Chat Completions, Embeddings, Function Calling & streaming responses",
+    tag: "AI Integration",
+  },
+  {
+    name: "LangChain",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaNetworkWired className="w-8 h-8 text-[#22c55e]" />,
+    color: "#22c55e",
+    level: "86%",
+    desc: "Chains, memory management, document loaders & tool-calling pipelines",
+    tag: "Orchestration",
+  },
+  {
+    name: "RAG",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaLayerGroup className="w-8 h-8 text-[#38bdf8]" />,
+    color: "#38bdf8",
+    level: "87%",
+    desc: "Retrieval-Augmented Generation with semantic search & grounded answers",
+    tag: "Knowledge Retrieval",
+  },
+  {
+    name: "Pinecone",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaDatabase className="w-8 h-8 text-[#06b6d4]" />,
+    color: "#06b6d4",
+    level: "85%",
+    desc: "High-dimensional vector indexing, similarity search & metadata filtering",
+    tag: "Vector Database",
+  },
+  {
+    name: "AI Agents",
+    category: "ai",
+    categoryLabel: "AI & GenAI",
+    icon: <FaRobot className="w-8 h-8 text-[#ff9900]" />,
+    color: "#ff9900",
+    level: "85%",
+    desc: "Autonomous multi-step reasoning, tool execution & workflow automation",
+    tag: "Agentic Systems",
+  },
 ];
 
 // Single 3D Perspective Tilt Card Component
@@ -373,6 +452,7 @@ export default function Tools3DSection() {
 
   const categories = [
     { id: "all", label: "All Stack", icon: "🌟" },
+    { id: "ai", label: "AI & GenAI", icon: "🤖" },
     { id: "frontend", label: "Frontend 3D", icon: "💻" },
     { id: "backend", label: "Backend & DB", icon: "⚙️" },
     { id: "tools", label: "Tools & Cloud", icon: "☁️" },

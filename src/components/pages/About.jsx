@@ -100,6 +100,10 @@ const skills = [
   { name: "JWT & Role-Based Access Control", pct: 88 },
   { name: "Dynamic SEO & Core Web Vitals", pct: 90 },
   { name: "CI/CD & Cloud Deployment", pct: 82 },
+  { name: "Generative AI & LLMs", pct: 88 },
+  { name: "OpenAI API & LangChain", pct: 86 },
+  { name: "RAG & Pinecone Vector DB", pct: 85 },
+  { name: "AI Agents & Automation", pct: 85 },
 ];
 
 // ─── Stat Cards ──────────────────────────────────────────────────────────────
@@ -341,6 +345,57 @@ export default function About() {
         <motion.div {...fadeUp(0)}>
           <Tools3DSection />
         </motion.div>
+
+        {/* ══════════════════════════════════════════════════════════════════
+            ── ENTITY AUTHORITY & ENGINEERING FAQ (AEO / GEO) ──
+        ══════════════════════════════════════════════════════════════════ */}
+        <motion.section {...fadeUp(0.1)} className="mt-16" aria-labelledby="about-faq-heading">
+          <div className="text-center mb-8">
+            <span className="text-xs tracking-[0.35em] uppercase font-bold text-[#ff9900] block mb-1">
+              Quick Answers
+            </span>
+            <h2 id="about-faq-heading" className="text-3xl sm:text-4xl font-black uppercase tracking-tight">
+              Developer{" "}
+              <span className="bg-gradient-to-r from-[#FFD200] to-[#FF8500] bg-clip-text text-transparent">
+                Overview & FAQ
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4 sm:gap-5">
+            {[
+              {
+                q: "Who is Arbaz Murme?",
+                a: "Arbaz Murme (@arbazmurme) is a MERN Stack and Full Stack Developer from Solapur, Maharashtra, India, with 2+ years of production experience building scalable web applications, multi-vendor marketplaces, and interactive 3D web experiences.",
+              },
+              {
+                q: "What technologies does Arbaz Murme specialize in?",
+                a: "He specializes in React.js, Next.js 14 (App Router & SSR), TypeScript, Node.js, Express.js, MongoDB, MySQL, Redis caching, Firebase Auth, Tailwind CSS, Three.js, and Generative AI integrations including LLMs, OpenAI API, LangChain, RAG, Pinecone, and AI Agents.",
+              },
+              {
+                q: "What production systems has he built?",
+                a: "At Dexterous Technology, he has contributed to EWShopping, an enterprise multi-vendor marketplace serving 3,000+ active sellers and 80,000+ monthly traffic, alongside platforms such as FoodSide, SalonTreat, KiranaWorld, Driveome, and open-source MERN projects on GitHub.",
+              },
+              {
+                q: "How can companies hire or contact Arbaz Murme?",
+                a: "You can reach Arbaz Murme directly via email at arbazmurme@gmail.com, phone at +91 90281 21976, LinkedIn, GitHub, or through the Contact page on this portfolio for full-time roles, freelance projects, or technical consulting.",
+              },
+            ].map((item, idx) => (
+              <article
+                key={idx}
+                className="rounded-2xl p-5 sm:p-6 border backdrop-blur-xl transition-all duration-300 hover:border-[#ff9900]"
+                style={{ backgroundColor: cardBg, borderColor: borderColor }}
+              >
+                <h3 className="text-base sm:text-lg font-extrabold mb-2 text-[#ff9900]">
+                  {item.q}
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: mutedColor }}>
+                  {item.a}
+                </p>
+              </article>
+            ))}
+          </div>
+        </motion.section>
 
       </div>
     </div>

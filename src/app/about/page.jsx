@@ -57,16 +57,47 @@ export default function AboutPage() {
       },
       {
         "@type": "ProfilePage",
+        url: "https://arbazmurme.vercel.app/about",
         mainEntity: {
-          "@type": "Person",
-          name: "Arbaz Murme",
-          jobTitle: "MERN Stack Developer",
-          url: "https://arbazmurme.vercel.app/about",
-          sameAs: [
-            "https://www.linkedin.com/in/arbaj-murme-4493031a3/",
-            "https://github.com/arbazmurme",
-          ],
+          "@id": "https://arbazmurme.vercel.app/#person",
         },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Who is Arbaz Murme?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Arbaz Murme (@arbazmurme) is a MERN Stack and Full Stack Developer from Solapur, Maharashtra, India, with 2+ years of production experience building scalable web applications, multi-vendor marketplaces, and interactive 3D web experiences.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What technologies does Arbaz Murme specialize in?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "He specializes in React.js, Next.js 14 (App Router & SSR), TypeScript, Node.js, Express.js, MongoDB, MySQL, Redis caching, Firebase Auth, Tailwind CSS, Three.js, and Generative AI integrations including LLMs, OpenAI API, LangChain, RAG, Pinecone, and AI Agents.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "What production systems has he built?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "At Dexterous Technology, he has contributed to EWShopping, an enterprise multi-vendor marketplace serving 3,000+ active sellers and 80,000+ monthly traffic, alongside platforms such as FoodSide, SalonTreat, KiranaWorld, Driveome, and open-source MERN projects on GitHub.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How can companies hire or contact Arbaz Murme?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "You can reach Arbaz Murme directly via email at arbazmurme@gmail.com, phone at +91 90281 21976, LinkedIn, GitHub, or through the Contact page on this portfolio for full-time roles, freelance projects, or technical consulting.",
+            },
+          },
+        ],
       },
     ],
   };
