@@ -1,6 +1,5 @@
 "use client";
 
-import advancedBlogs from "@/data/advancedBlogs";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -76,16 +75,19 @@ function BlogCard({ post, index }) {
   );
 }
 
-export default function BlogPage() {
+const POSTS_PER_PAGE = 12;
+
+export default function BlogPage({ posts = [] }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const categories = [
     "All",
-    ...new Set(advancedBlogs.map((post) => post.category)),
+    ...new Set(posts.map((post) => post.category)),
   ];
 
-  const filteredPosts = advancedBlogs.filter((post) => {
+  const filteredPosts = posts.filter((post) => {
     const matchesSearch =
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.shortDescription
@@ -102,9 +104,16 @@ export default function BlogPage() {
     return matchesSearch && matchesCategory;
   });
 
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedPosts = filteredPosts.slice(
+    (safePage - 1) * POSTS_PER_PAGE,
+    safePage * POSTS_PER_PAGE
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black py-20">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 md:pr-24">
 
         {/* Header */}
         <div className="text-center mb-12">
@@ -122,7 +131,10 @@ export default function BlogPage() {
             type="text"
             placeholder="Search articles..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
             className="px-6 py-3 bg-gray-800 border border-gray-700 rounded-full text-white focus:outline-none focus:border-[#ffb400]"
           />
 
@@ -130,7 +142,10 @@ export default function BlogPage() {
             {categories.map((category) => (
               <button
                 key={category}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => {
+                  setSelectedCategory(category);
+                  setCurrentPage(1);
+                }}
                 className={`px-4 py-2 rounded-full transition ${
                   selectedCategory === category
                     ? "bg-[#ffb400] text-black"
@@ -144,12 +159,38 @@ export default function BlogPage() {
         </div>
 
         {/* Grid */}
-        {filteredPosts.length > 0 ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <BlogCard key={post.slug} post={post} index={index} />
-            ))}
-          </div>
+        {paginatedPosts.length > 0 ? (
+          <>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {paginatedPosts.map((post, index) => (
+                <BlogCard key={post.slug} post={post} index={index} />
+              ))}
+            </div>
+
+            {totalPages > 1 && (
+              <nav aria-label="Blog pagination" className="mt-12 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  disabled={safePage === 1}
+                  className="px-4 py-2 rounded-full border border-gray-700 bg-gray-900 text-sm font-semibold text-gray-200 disabled:opacity-40 hover:border-[#ffb400] transition"
+                >
+                  Previous
+                </button>
+                <span className="text-sm text-gray-400 px-3">
+                  Page <strong className="text-[#ffb400]">{safePage}</strong> of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  disabled={safePage === totalPages}
+                  className="px-4 py-2 rounded-full border border-gray-700 bg-gray-900 text-sm font-semibold text-gray-200 disabled:opacity-40 hover:border-[#ffb400] transition"
+                >
+                  Next
+                </button>
+              </nav>
+            )}
+          </>
         ) : (
           <div className="text-center py-20 text-gray-400">
             No articles found.
@@ -161,14 +202,14 @@ export default function BlogPage() {
           <div className="inline-flex gap-10 p-6 bg-gray-900 rounded-2xl border border-gray-800">
             <div>
               <span className="text-2xl font-bold text-[#ffb400]">
-                {advancedBlogs.length}
+                {posts.length}
               </span>
               <span className="text-gray-400 ml-2">Articles</span>
             </div>
 
             <div>
               <span className="text-2xl font-bold text-[#ffb400]">
-                {new Set(advancedBlogs.map((p) => p.category)).size}
+                {new Set(posts.map((p) => p.category)).size}
               </span>
               <span className="text-gray-400 ml-2">Categories</span>
             </div>

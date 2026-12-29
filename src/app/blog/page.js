@@ -1,5 +1,6 @@
 import BlogPage from "./Blog";
 import JsonLd from "@/components/JsonLd";
+import advancedBlogs from "@/data/advancedBlogs.json";
 
 export const metadata = {
   title: "Blog - MERN Architecture, Performance & Web Development",
@@ -71,10 +72,21 @@ export default function Page() {
     ],
   };
 
+  const posts = advancedBlogs.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    shortDescription: post.shortDescription,
+    category: post.category,
+    tags: post.tags,
+    readingTime: post.readingTime,
+    createdAt: post.createdAt,
+    featuredImage: post.featuredImage,
+  }));
+
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BlogPage />
+      <BlogPage posts={posts} />
     </>
   );
 }

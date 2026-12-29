@@ -6,7 +6,7 @@ const siteUrl = "https://arbazmurme.in";
 export const metadata = {
   title: "Arbaz Murme | MERN Stack & Full Stack Developer",
   description:
-    "Official portfolio of Arbaz Murme, a MERN Stack & Full Stack Developer in India specializing in React.js, Next.js, Node.js, MongoDB, TypeScript, Redis, and Generative AI (LLMs, OpenAI API, LangChain, RAG, Pinecone, AI Agents).",
+    "Portfolio of Arbaz Murme, MERN Stack & Full Stack Developer specializing in React.js, Next.js, Node.js, MongoDB, TypeScript, Redis & Generative AI.",
   alternates: {
     canonical: `${siteUrl}/`,
   },

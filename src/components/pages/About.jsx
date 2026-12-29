@@ -145,7 +145,7 @@ export default function About() {
       <div className="fixed -bottom-40 -right-40 w-[35rem] h-[35rem] rounded-full bg-[#8b5cf6]/10 blur-3xl pointer-events-none -z-0" />
 
       {/* ── Main Container (Cleared for Right Sidebar) ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-20 lg:pr-24">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 md:pr-24 lg:px-12 lg:pr-24 pt-8 pb-20">
 
         {/* ── Header Title ── */}
         <motion.div {...fadeUp(0)} className="text-center mb-10 sm:mb-14">
@@ -235,15 +235,16 @@ export default function About() {
             {/* CTA Button: Download CV */}
             <div className="flex flex-wrap items-center gap-4">
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
-                <Link
+                <a
                   href="/arbaz-murme.pdf"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full px-8 py-3.5 font-black uppercase tracking-wider text-xs sm:text-sm text-black bg-gradient-to-r from-[#ff9900] via-[#ff7700] to-[#ff5500] shadow-[0_0_28px_rgba(255,140,0,0.65)] hover:shadow-[0_0_40px_rgba(255,140,0,0.95)] transition-all"
                 >
                   <DownloadIcon />
                   <span>Download Resume (CV)</span>
                   <span className="absolute inset-0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-12" />
-                </Link>
+                </a>
               </motion.div>
 
               <Link
