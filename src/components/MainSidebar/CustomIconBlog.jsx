@@ -19,9 +19,9 @@ const CustomIconBlog = ({ isActive, sendDataToParent }) => {
         }`}
         onClick={handleClick}
       >
-        <h1 className="opacity-0 transform translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap uppercase tracking-widest mx-6">
+        <span className="opacity-0 transform translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap uppercase tracking-widest mx-6">
           Blog
-        </h1>
+        </span>
 
         <span
           className={`p-2 rounded-full transition-colors duration-300 ${

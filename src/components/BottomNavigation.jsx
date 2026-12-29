@@ -33,23 +33,24 @@ const BottomNavigation = () => {
   const styles = iconStyles[theme] || iconStyles.light;
 
   const navigationItems = [
-    { href: "/", icon: HomeIcon },
-    { href: "/about", icon: UserIcon },
-    { href: "/work", icon: CodeBracketSquareIcon },
-    { href: "/portfolio", icon: BriefcaseIcon },
-    { href: "/contact", icon: EnvelopeIcon },
-    { href: "/blog", icon: BookOpenIcon },
+    { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/about", icon: UserIcon, label: "About" },
+    { href: "/work", icon: CodeBracketSquareIcon, label: "Work" },
+    { href: "/portfolio", icon: BriefcaseIcon, label: "Portfolio" },
+    { href: "/contact", icon: EnvelopeIcon, label: "Contact" },
+    { href: "/blog", icon: BookOpenIcon, label: "Blog" },
   ];
 
   return (
-    <div
+    <nav
+      aria-label="Mobile navigation"
       className={`fixed bottom-0 left-0 z-50 w-full h-16 ${styles.background}`}
     >
       <div className="grid h-full max-w-xl grid-cols-6 mx-auto items-center font-medium">
         {navigationItems.map((item, index) => (
           <TransitionLink
             href={item.href}
-            label="" // Empty label, as the label is not displayed here
+            label={item.label}
             key={index}
             className={`inline-flex flex-col items-center justify-center px-4 py-2 ${styles.container} group cursor-pointer`}
             onClick={() => setActiveIndex(index)}
@@ -62,7 +63,7 @@ const BottomNavigation = () => {
           </TransitionLink>
         ))}
       </div>
-    </div>
+    </nav>
   );
 };
 

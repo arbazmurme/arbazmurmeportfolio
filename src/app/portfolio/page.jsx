@@ -6,15 +6,16 @@ export const metadata = {
   description:
     "Explore the portfolio, projects, and professional journey of Arbaz Murme, a skilled MERN Stack & React JS Developer.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Arbaz Murme, MERN Stack Developer, Full Stack Developer, Software Engineering Experience, Next.js, React.js, Node.js",
   alternates: {
     canonical: "https://arbazmurme.vercel.app/portfolio",
   },
   openGraph: {
-    title: "Arbaz Murme | Portfolio & Projects",
+    title: "Arbaz Murme | Portfolio & Experience",
     description:
-      "Explore the work, projects, and professional achievements of Arbaz Murme, a MERN Stack & React JS Developer.",
+      "Explore the work, projects, and professional journey of Arbaz Murme, a MERN Stack & Full Stack Developer.",
     url: "https://arbazmurme.vercel.app/portfolio",
+    siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
       {
@@ -27,10 +28,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arbaz Murme | Portfolio & Projects",
+    title: "Arbaz Murme | Portfolio & Experience",
     description:
       "Explore the work, projects, and professional achievements of Arbaz Murme.",
     images: ["/arbaz_murme.png"],
+    creator: "@arbazmurme",
   },
 };
 
@@ -57,10 +59,13 @@ export default function PortfolioPage() {
       },
       {
         "@type": "CollectionPage",
+        "@id": "https://arbazmurme.vercel.app/portfolio/#webpage",
         name: "Arbaz Murme Portfolio",
         description:
-          "Portfolio and project showcase of Arbaz Murme, MERN Stack Developer.",
+          "Portfolio and professional experience timeline of Arbaz Murme, MERN Stack Developer.",
         url: "https://arbazmurme.vercel.app/portfolio",
+        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
+        about: { "@id": "https://arbazmurme.vercel.app/#person" },
       },
     ],
   };

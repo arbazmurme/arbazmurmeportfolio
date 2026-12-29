@@ -6,15 +6,16 @@ export const metadata = {
   description:
     "Get in touch with Arbaz Murme for software engineering, full-stack web development projects, freelance opportunities, or technical consultations.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Contact Arbaz Murme, MERN Stack Developer, Full Stack Developer, Hire React Developer, Technical Consulting",
   alternates: {
     canonical: "https://arbazmurme.vercel.app/contact",
   },
   openGraph: {
     title: "Contact Arbaz Murme | MERN Stack Developer",
     description:
-      "Contact Arbaz Murme for any professional inquiries, hiring, or collaboration opportunities.",
+      "Contact Arbaz Murme for software engineering inquiries, full-stack web development, or collaboration.",
     url: "https://arbazmurme.vercel.app/contact",
+    siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
       {
@@ -29,8 +30,9 @@ export const metadata = {
     card: "summary_large_image",
     title: "Contact Arbaz Murme | MERN Stack Developer",
     description:
-      "Reach out to Arbaz Murme for modern web development and freelance projects.",
+      "Reach out to Arbaz Murme for modern web development and engineering inquiries.",
     images: ["/arbaz_murme.png"],
+    creator: "@arbazmurme",
   },
 };
 
@@ -57,8 +59,11 @@ export default function ContactPage() {
       },
       {
         "@type": "ContactPage",
+        "@id": "https://arbazmurme.vercel.app/contact/#webpage",
         name: "Contact Arbaz Murme",
         url: "https://arbazmurme.vercel.app/contact",
+        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
+        mainEntity: { "@id": "https://arbazmurme.vercel.app/#person" },
       },
     ],
   };

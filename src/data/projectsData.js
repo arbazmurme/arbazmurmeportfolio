@@ -377,9 +377,9 @@ export const projects = [
     ],
     description:
       "Scalable REST API built with Node.js and Express. Includes JWT authentication, cart system, product management, user authorization, and secure routing with comprehensive error handling and data validation.",
-    liveDemo: "http://e-commerce-api-ten-sable.vercel.app/api/products",
+    liveDemo: "https://e-commerce-api-ten-sable.vercel.app/api/products",
     github: "https://github.com/arbazmurme/E-Commerce-API",
-    projectLink: "http://e-commerce-api-ten-sable.vercel.app/api/products",
+    projectLink: "https://e-commerce-api-ten-sable.vercel.app/api/products",
     imageSrc: "/API.png",
     imageAlt: "AZ Shop API",
   },

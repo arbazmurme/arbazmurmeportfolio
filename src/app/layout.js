@@ -19,36 +19,40 @@ const roboto = Roboto({
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Arbaz Murme | portfolio",
+    default: "Arbaz Murme | MERN Stack & Full Stack Developer",
     template: "%s | Arbaz Murme",
   },
   description:
-    "Explore the portfolio of Arbaz Murme, a skilled React JS & MERN Stack Developer. Showcasing modern web development projects, creative design, and frontend expertise.",
+    "Official portfolio of Arbaz Murme, a MERN Stack and Full Stack Developer specializing in React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, Redis, and Generative AI integrations.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Generative AI, LLM, OpenAI API, LangChain, RAG, Pinecone, AI Agents, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Arbaz Murme, MERN Stack Developer, Full Stack Developer, React.js Developer, Next.js Developer, Node.js, MongoDB, TypeScript, Generative AI, RAG, AI Agents",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Arbaz Murme | portfolio",
+    title: "Arbaz Murme | MERN Stack & Full Stack Developer",
     description:
-      "Explore the portfolio of Arbaz Murme, a skilled React JS & MERN Stack Developer. Showcasing modern web development projects, creative design, and frontend expertise.",
+      "Official portfolio of Arbaz Murme, a MERN Stack and Full Stack Developer specializing in React.js, Next.js, Node.js, MongoDB, TypeScript, and Generative AI.",
     url: siteUrl,
+    siteName: "Arbaz Murme Portfolio",
+    locale: "en_US",
+    type: "website",
     images: [
       {
         url: "/arbazmurme.webp",
         width: 800,
         height: 600,
-        alt: "portfolio Image",
+        alt: "Arbaz Murme — MERN Stack & Full Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arbaz Murme | portfolio",
+    title: "Arbaz Murme | MERN Stack & Full Stack Developer",
     description:
-      "Explore the portfolio of Arbaz Murme, a skilled React JS & MERN Stack Developer. Showcasing modern web development projects, creative design, and frontend expertise.",
+      "Official portfolio of Arbaz Murme — React.js, Next.js, Node.js, MongoDB, and Generative AI engineering.",
     images: ["/arbazmurme.webp"],
+    creator: "@arbazmurme",
   },
   robots: {
     index: true,

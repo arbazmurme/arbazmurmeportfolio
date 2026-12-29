@@ -6,15 +6,16 @@ export const metadata = {
   description:
     "Learn more about Arbaz Murme, a passionate MERN Stack and React JS Developer with expertise in building scalable, modern, and high-performance web applications.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Arbaz Murme, MERN Stack Developer, Full Stack Developer, React.js, Next.js, Node.js, MongoDB, TypeScript, Generative AI, RAG",
   alternates: {
     canonical: "https://arbazmurme.vercel.app/about",
   },
   openGraph: {
     title: "About Arbaz Murme | MERN Stack Developer",
     description:
-      "Explore the background, skills, and experience of Arbaz Murme, a talented React JS & MERN Stack Developer.",
+      "Explore the background, skills, and experience of Arbaz Murme, a MERN Stack & Full Stack Developer.",
     url: "https://arbazmurme.vercel.app/about",
+    siteName: "Arbaz Murme Portfolio",
     type: "profile",
     images: [
       {
@@ -31,6 +32,7 @@ export const metadata = {
     description:
       "Discover more about Arbaz Murme's journey and expertise in web development.",
     images: ["/arbaz_murme.png"],
+    creator: "@arbazmurme",
   },
 };
 
@@ -57,7 +59,9 @@ export default function AboutPage() {
       },
       {
         "@type": "ProfilePage",
+        "@id": "https://arbazmurme.vercel.app/about/#webpage",
         url: "https://arbazmurme.vercel.app/about",
+        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
         mainEntity: {
           "@id": "https://arbazmurme.vercel.app/#person",
         },

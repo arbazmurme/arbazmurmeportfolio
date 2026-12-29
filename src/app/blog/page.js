@@ -15,6 +15,7 @@ export const metadata = {
     description:
       "Advanced guides and architectural tutorials on MERN stack, performance optimization, and web engineering by Arbaz Murme.",
     url: "https://arbazmurme.vercel.app/blog",
+    siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
       {
@@ -31,6 +32,7 @@ export const metadata = {
     description:
       "Advanced guides and architectural tutorials on MERN stack, performance optimization, and web engineering.",
     images: ["/arbaz_murme.png"],
+    creator: "@arbazmurme",
   },
 };
 
@@ -57,15 +59,14 @@ export default function Page() {
       },
       {
         "@type": "Blog",
+        "@id": "https://arbazmurme.vercel.app/blog/#blog",
         name: "Arbaz Murme Technical Blog",
         description:
           "Advanced blogs on MERN architecture, performance optimization, and modern web development.",
         url: "https://arbazmurme.vercel.app/blog",
-        publisher: {
-          "@type": "Person",
-          name: "Arbaz Murme",
-          url: "https://arbazmurme.vercel.app",
-        },
+        isPartOf: { "@id": "https://arbazmurme.vercel.app/#website" },
+        author: { "@id": "https://arbazmurme.vercel.app/#person" },
+        publisher: { "@id": "https://arbazmurme.vercel.app/#person" },
       },
     ],
   };

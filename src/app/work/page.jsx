@@ -7,15 +7,16 @@ export const metadata = {
   description:
     "Explore the professional projects, work experience, and tech stacks built by Arbaz Murme, a MERN Stack Developer.",
   keywords:
-    "Arbaz Murme, Arbaj Murme, React JS Developer, MERN Stack Developer, Next.js Developer, Frontend Web Developer, Full Stack Developer, JavaScript Developer, Hire Web Developer India, Freelance Web Developer Solapur, Web Developer in Solapur, Best Developer in Solapur, React Developer Maharashtra, Custom Website Development, UI/UX Developer, Arbaz Murme Portfolio",
+    "Arbaz Murme, MERN Stack Projects, Next.js Projects, Full Stack Architecture, E-Commerce, React Native, Node.js",
   alternates: {
     canonical: "https://arbazmurme.vercel.app/work",
   },
   openGraph: {
-    title: "Arbaz Murme | Work & Experience",
+    title: "Arbaz Murme | Work & Projects",
     description:
-      "Discover the projects and professional experience of Arbaz Murme, including web development, architecture, and UI/UX design.",
+      "Discover the production web and mobile projects built by Arbaz Murme, including multi-vendor marketplaces, APIs, and Next.js applications.",
     url: "https://arbazmurme.vercel.app/work",
+    siteName: "Arbaz Murme Portfolio",
     type: "website",
     images: [
       {
@@ -28,10 +29,11 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arbaz Murme | Work & Experience",
+    title: "Arbaz Murme | Work & Projects",
     description:
-      "View the professional work and projects of Arbaz Murme, a skilled MERN Stack & React JS Developer.",
+      "View the professional work and projects of Arbaz Murme, a MERN Stack & Full Stack Developer.",
     images: ["/arbaz_murme.png"],
+    creator: "@arbazmurme",
   },
 };
 

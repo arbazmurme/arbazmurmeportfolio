@@ -10,9 +10,9 @@ const Contact = () => {
             <p className="text-base font-semibold uppercase tracking-wide">
               Contact
             </p>
-            <h2 className="font-heading mb-4 font-bold tracking-tight text-3xl sm:text-5xl text-[#ffb400]">
+            <h1 className="font-heading mb-4 font-bold tracking-tight text-3xl sm:text-5xl text-[#ffb400]">
               Let&apos;s Work Together
-            </h2>
+            </h1>
             <p className="mx-auto mt-4 max-w-3xl text-xl ">
               Let&apos;s discuss how I can contribute to your next big idea. Feel
               free to reach out, and let&apos;s make something great together!

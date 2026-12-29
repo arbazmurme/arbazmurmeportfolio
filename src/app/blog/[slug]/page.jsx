@@ -130,22 +130,15 @@ export default function Page({ params }) {
         ],
       },
       {
-        "@type": "TechArticle",
+        "@type": ["BlogPosting", "TechArticle"],
+        "@id": `${postUrl}/#article`,
         headline: post.metaTitle || post.title,
         description: post.metaDescription || post.shortDescription,
         datePublished: publishedDate,
         dateModified: modifiedDate,
-        author: {
-          "@type": "Person",
-          name: "Arbaz Murme",
-          url: "https://arbazmurme.vercel.app/about",
-          jobTitle: "MERN Stack Developer",
-        },
-        publisher: {
-          "@type": "Person",
-          name: "Arbaz Murme",
-          url: "https://arbazmurme.vercel.app",
-        },
+        author: { "@id": "https://arbazmurme.vercel.app/#person" },
+        publisher: { "@id": "https://arbazmurme.vercel.app/#person" },
+        isPartOf: { "@id": "https://arbazmurme.vercel.app/blog/#blog" },
         image: [imageUrl],
         mainEntityOfPage: {
           "@type": "WebPage",

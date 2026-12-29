@@ -21,11 +21,11 @@ const CustomIconeportfolio = ({ isActive, sendDataToParent }) => {
         onClick={handleClick}
       >
         {/* Text that slides and extends on hover */}
-        <h1
+        <span
           className={`opacity-0 transform translate-x-8 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap uppercase tracking-widest px-6`}
         >
           Experience
-        </h1>
+        </span>
 
         {/* Icon with dynamic background and text color */}
         <span

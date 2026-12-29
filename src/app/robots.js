@@ -1,6 +1,6 @@
 const siteUrl = "https://arbazmurme.vercel.app";
 
-const PRIVATE_PATHS = ["/api/", "/admin/", "/dashboard/"];
+const PRIVATE_PATHS = ["/api/", "/admin", "/dashboard"];
 
 export default function robots() {
   return {

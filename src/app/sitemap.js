@@ -1,31 +1,33 @@
 import advancedBlogs from "@/data/advancedBlogs.json";
 
 const siteUrl = "https://arbazmurme.vercel.app";
+const SITE_LAST_MODIFIED = "2026-12-29T00:00:00.000Z";
 
 export default function sitemap() {
+  const latestBlogTimestamp = advancedBlogs.reduce((latest, post) => {
+    const ts = new Date(post.updatedAt || post.createdAt || SITE_LAST_MODIFIED).getTime();
+    return Number.isFinite(ts) && ts > latest ? ts : latest;
+  }, new Date(SITE_LAST_MODIFIED).getTime());
+
   const staticRoutes = [
-    { path: "", priority: 1.0, changeFrequency: "daily" },
-    { path: "/about", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/portfolio", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/work", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/blog", priority: 0.9, changeFrequency: "daily" },
-    { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
+    { path: "", lastModified: SITE_LAST_MODIFIED },
+    { path: "/about", lastModified: SITE_LAST_MODIFIED },
+    { path: "/portfolio", lastModified: SITE_LAST_MODIFIED },
+    { path: "/work", lastModified: SITE_LAST_MODIFIED },
+    { path: "/blog", lastModified: new Date(latestBlogTimestamp).toISOString() },
+    { path: "/contact", lastModified: SITE_LAST_MODIFIED },
   ];
 
   const routes = staticRoutes.map((route) => ({
     url: `${siteUrl}${route.path}`,
-    lastModified: new Date().toISOString(),
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+    lastModified: route.lastModified,
   }));
 
   const blogRoutes = advancedBlogs.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
     lastModified: post.updatedAt
       ? new Date(post.updatedAt).toISOString()
-      : new Date(post.createdAt || Date.now()).toISOString(),
-    changeFrequency: "weekly",
-    priority: 0.7,
+      : new Date(post.createdAt || SITE_LAST_MODIFIED).toISOString(),
   }));
 
   return [...routes, ...blogRoutes];

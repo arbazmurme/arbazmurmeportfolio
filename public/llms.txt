@@ -6,7 +6,8 @@
 - **Name**: Arbaz Murme
 - **Username**: `arbazmurme`
 - **Role**: MERN Stack Developer / Full Stack Developer
-- **Location**: Solapur, Maharashtra, India (worked and trained across Solapur, Pune, and Hyderabad)
+- **Primary Residence**: Solapur, Maharashtra, India
+- **Professional Work Locations**: Pune, Hyderabad, and Solapur, India
 - **Website**: https://arbazmurme.vercel.app
 - **GitHub**: https://github.com/arbazmurme
 - **LinkedIn**: https://www.linkedin.com/in/arbaj-murme-4493031a3/
@@ -53,6 +54,13 @@
 13. **RentNow — Rental Platform** ([Live](https://rentnow-a40f.onrender.com/) | [GitHub](https://github.com/arbazmurme/RentNow))
 14. **Recipe Web App** ([Live](https://arbazmurme-recipe.netlify.app/) | [GitHub](https://github.com/arbazmurme/Recipe_App))
 15. **Sajid Screens Landing Page** ([Live](https://sajidscreens.com/) | [GitHub](https://github.com/arbazmurme/sajidscreens))
+
+## Professional Services & Hiring Information
+- **Full-Stack & MERN Web Development**: End-to-end architecture and production delivery using React.js, Next.js (App Router, SSR/SSG), Node.js, Express.js, MongoDB, and TypeScript.
+- **Multi-Vendor E-Commerce & Marketplaces**: Scalable seller/buyer/admin platforms, payment gateway integrations (Razorpay, PayU, UPI), Redis caching, and inventory/order lifecycle systems.
+- **AI & Generative AI Integration**: LLM workflows, OpenAI API, LangChain, Retrieval-Augmented Generation (RAG), Pinecone vector search, and AI Agents.
+- **Availability**: Open to full-time Full Stack / MERN Stack Developer roles, freelance web engineering engagements, and technical consulting.
+- **Hiring & Inquiries**: Contact via email at arbazmurme@gmail.com, LinkedIn (https://www.linkedin.com/in/arbaj-murme-4493031a3/), or the contact page at https://arbazmurme.vercel.app/contact.
 
 ## Frequently Asked Questions (FAQ)
 - **Who is Arbaz Murme?**
