@@ -155,9 +155,9 @@ export default function RootLayout({ children }) {
       "AI Agents",
     ],
     sameAs: [
-      "https://www.linkedin.com/in/arbaj-murme-4493031a3/",
+      "https://www.linkedin.com/in/arbajmurme/",
       "https://github.com/arbazmurme",
-      "https://x.com/arbazmurme",
+      "https://www.instagram.com/arbazmurme/",
     ],
   };
 

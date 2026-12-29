@@ -176,7 +176,7 @@ export default function BlogLayout({ post, relatedPosts = [] }) {
                 About the Author <ArrowRightIcon className="w-3 h-3" />
               </Link>
               <a
-                href="https://www.linkedin.com/in/arbaj-murme-4493031a3/"
+                href="https://www.linkedin.com/in/arbajmurme/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-300 hover:text-[#ffb400] transition"

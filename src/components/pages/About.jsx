@@ -82,7 +82,7 @@ const personalInfo = [
   { icon: <LangIcon />, label: "Languages", value: PERSONAL_INFO.languages },
   { icon: <MailIcon />, label: "Email", value: PERSONAL_INFO.email, href: PERSONAL_INFO.emailHref },
   { icon: <PhoneIcon />, label: "Phone", value: PERSONAL_INFO.phone, href: PERSONAL_INFO.phoneHref },
-  { icon: <LinkedinIcon />, label: "LinkedIn", value: "arbaj-murme-4493031a3", href: SOCIAL_LINKS.linkedin },
+  { icon: <LinkedinIcon />, label: "LinkedIn", value: "arbajmurme", href: SOCIAL_LINKS.linkedin },
   { icon: <GithubIcon />, label: "GitHub", value: "arbazmurme", href: SOCIAL_LINKS.github },
 ];
 

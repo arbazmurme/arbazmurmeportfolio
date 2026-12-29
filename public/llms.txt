@@ -10,9 +10,9 @@
 - **Professional Work Locations**: Pune, Hyderabad, and Solapur, India
 - **Website**: https://arbazmurme.in
 - **GitHub**: https://github.com/arbazmurme
-- **LinkedIn**: https://www.linkedin.com/in/arbaj-murme-4493031a3/
-- **X (Twitter)**: https://x.com/arbazmurme
-- **Email**: arbazmurme@gmail.com
+- **LinkedIn**: https://www.linkedin.com/in/arbajmurme/
+- **Instagram**: https://www.instagram.com/arbazmurme/
+- **Email**: contact@arbazmurme.in / arbazmurme@gmail.com
 - **Phone**: +91 90281 21976
 - **Languages**: English, Hindi, Marathi
 
@@ -60,7 +60,7 @@
 - **Multi-Vendor E-Commerce & Marketplaces**: Scalable seller/buyer/admin platforms, payment gateway integrations (Razorpay, PayU, UPI), Redis caching, and inventory/order lifecycle systems.
 - **AI & Generative AI Integration**: LLM workflows, OpenAI API, LangChain, Retrieval-Augmented Generation (RAG), Pinecone vector search, and AI Agents.
 - **Availability**: Open to full-time Full Stack / MERN Stack Developer roles, freelance web engineering engagements, and technical consulting.
-- **Hiring & Inquiries**: Contact via email at arbazmurme@gmail.com, LinkedIn (https://www.linkedin.com/in/arbaj-murme-4493031a3/), or the contact page at https://arbazmurme.in/contact.
+- **Hiring & Inquiries**: Contact via email at contact@arbazmurme.in or arbazmurme@gmail.com, LinkedIn (https://www.linkedin.com/in/arbajmurme/), or the contact page at https://arbazmurme.in/contact.
 
 ## Frequently Asked Questions (FAQ)
 - **Who is Arbaz Murme?**

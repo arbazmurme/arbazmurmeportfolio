@@ -87,9 +87,9 @@ const LinkedinIcon = () => (
   </svg>
 );
 
-const TwitterIcon = () => (
+const InstagramIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4.5 h-4.5">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
   </svg>
 );
 
@@ -111,7 +111,7 @@ const techItems = [
 const socials = [
   { href: SOCIAL_LINKS.github, icon: <GithubIcon />, label: "GitHub" },
   { href: SOCIAL_LINKS.linkedin, icon: <LinkedinIcon />, label: "LinkedIn" },
-  { href: SOCIAL_LINKS.twitter, icon: <TwitterIcon />, label: "Twitter" },
+  { href: SOCIAL_LINKS.instagram, icon: <InstagramIcon />, label: "Instagram" },
   { href: PERSONAL_INFO.emailHref, icon: <MailIcon />, label: "Email" },
 ];
 

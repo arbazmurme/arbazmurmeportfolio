@@ -23,6 +23,6 @@ export const PERSONAL_INFO = {
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/arbazmurme",
-  linkedin: "https://www.linkedin.com/in/arbaj-murme-4493031a3/",
-  twitter: "https://x.com/arbazmurme",
+  linkedin: "https://www.linkedin.com/in/arbajmurme/",
+  instagram: "https://www.instagram.com/arbazmurme/",
 };
