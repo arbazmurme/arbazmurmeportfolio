@@ -20,7 +20,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/arbaz_murme.png",
+        url: "/og-banner.png",
         width: 1200,
         height: 630,
         alt: "Arbaz Murme Technical Blog",
@@ -32,7 +32,7 @@ export const metadata = {
     title: "Technical Blog | Arbaz Murme",
     description:
       "Advanced guides and architectural tutorials on MERN stack, performance optimization, and web engineering.",
-    images: ["/arbaz_murme.png"],
+    images: ["/og-banner.png"],
     creator: "@arbazmurme",
   },
 };

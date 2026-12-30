@@ -20,9 +20,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/arbaz_murme.png",
-        width: 800,
-        height: 600,
+        url: "/og-banner.png",
+        width: 1200,
+        height: 630,
         alt: "Work Projects of Arbaz Murme",
       },
     ],
@@ -32,7 +32,7 @@ export const metadata = {
     title: "Arbaz Murme | Work & Projects",
     description:
       "View the professional work and projects of Arbaz Murme, a MERN Stack & Full Stack Developer.",
-    images: ["/arbaz_murme.png"],
+    images: ["/og-banner.png"],
     creator: "@arbazmurme",
   },
 };

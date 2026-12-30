@@ -441,3 +441,19 @@ export const projects = [
     imageAlt: "Sajid Screens",
   },
 ];
+
+export function getProjectSlug(project) {
+  if (!project?.title) return "";
+  return project.title
+    .toLowerCase()
+    .replace(/[–—]/g, "-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .split("-")
+    .slice(0, 6)
+    .join("-");
+}
+
+export function getProjectBySlug(slug) {
+  return projects.find((project) => getProjectSlug(project) === slug);
+}

@@ -19,9 +19,9 @@ export const metadata = {
     type: "profile",
     images: [
       {
-        url: "/arbaz_murme.png",
-        width: 800,
-        height: 600,
+        url: "/og-banner.png",
+        width: 1200,
+        height: 630,
         alt: "About Arbaz Murme",
       },
     ],
@@ -31,7 +31,7 @@ export const metadata = {
     title: "About Arbaz Murme | MERN Stack Developer",
     description:
       "Discover more about Arbaz Murme's journey and expertise in web development.",
-    images: ["/arbaz_murme.png"],
+    images: ["/og-banner.png"],
     creator: "@arbazmurme",
   },
 };

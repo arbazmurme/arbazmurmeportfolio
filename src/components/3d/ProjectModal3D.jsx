@@ -2,6 +2,8 @@
 
 import React, { useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { getProjectSlug } from "@/data/projectsData";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   FaExternalLinkAlt,
@@ -216,6 +218,13 @@ export default function ProjectModal3D({ project, onClose, isDark, getTechIcon }
                     GitHub Source
                   </a>
                 )}
+                <Link
+                  href={`/work/${getProjectSlug(project)}`}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider border border-[#ff9900]/50 text-[#ff9900] px-4 py-2.5 rounded-xl hover:bg-[#ff9900]/10 transition-all"
+                >
+                  Case Study →
+                </Link>
               </div>
 
               <button

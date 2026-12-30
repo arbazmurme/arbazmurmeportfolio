@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
-import { projects } from "@/data/projectsData";
+import { projects, getProjectSlug } from "@/data/projectsData";
 import { PORTFOLIO_STATS } from "@/data/portfolioData";
 import ProjectCard3D from "@/components/3d/ProjectCard3D";
 import ProjectModal3D from "@/components/3d/ProjectModal3D";
@@ -452,6 +453,31 @@ export default function LatestWorks() {
             </button>
           </div>
         )}
+
+        {/* Crawlable Project Case Studies Index */}
+        <section className="mt-16 pt-10 border-t border-white/10" aria-labelledby="case-studies-heading">
+          <h2 id="case-studies-heading" className="text-xl sm:text-2xl font-black uppercase tracking-tight mb-4">
+            Project <span className="text-[#ff9900]">Case Studies</span>
+          </h2>
+          <div className="flex flex-wrap gap-2.5">
+            {projects.map((p) => {
+              const slug = getProjectSlug(p);
+              return (
+                <Link
+                  key={slug}
+                  href={`/work/${slug}`}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors hover:border-[#ff9900] hover:text-[#ff9900] ${
+                    isDark
+                      ? "bg-[#0c101d]/80 border-white/10 text-gray-300"
+                      : "bg-white border-gray-200 text-gray-700"
+                  }`}
+                >
+                  {p.title}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </main>
 
       {/* ── 7. 3D Project Architecture Modal ── */}

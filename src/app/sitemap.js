@@ -1,7 +1,8 @@
 import advancedBlogs from "@/data/advancedBlogs.json";
+import { projects, getProjectSlug } from "@/data/projectsData";
 
 const siteUrl = "https://arbazmurme.in";
-const SITE_LAST_MODIFIED = "2026-12-29T00:00:00.000Z";
+const SITE_LAST_MODIFIED = "2026-12-30T00:00:00.000Z";
 
 export default function sitemap() {
   const latestBlogTimestamp = advancedBlogs.reduce((latest, post) => {
@@ -23,6 +24,11 @@ export default function sitemap() {
     lastModified: route.lastModified,
   }));
 
+  const projectRoutes = projects.map((project) => ({
+    url: `${siteUrl}/work/${getProjectSlug(project)}`,
+    lastModified: SITE_LAST_MODIFIED,
+  }));
+
   const blogRoutes = advancedBlogs.map((post) => ({
     url: `${siteUrl}/blog/${post.slug}`,
     lastModified: post.updatedAt
@@ -30,7 +36,7 @@ export default function sitemap() {
       : new Date(post.createdAt || SITE_LAST_MODIFIED).toISOString(),
   }));
 
-  return [...routes, ...blogRoutes];
+  return [...routes, ...projectRoutes, ...blogRoutes];
 }
 
 

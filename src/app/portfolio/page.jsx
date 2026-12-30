@@ -19,9 +19,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/arbaz_murme.png",
-        width: 800,
-        height: 600,
+        url: "/og-banner.png",
+        width: 1200,
+        height: 630,
         alt: "Arbaz Murme Portfolio",
       },
     ],
@@ -31,7 +31,7 @@ export const metadata = {
     title: "Arbaz Murme | Portfolio & Experience",
     description:
       "Explore the work, projects, and professional achievements of Arbaz Murme.",
-    images: ["/arbaz_murme.png"],
+    images: ["/og-banner.png"],
     creator: "@arbazmurme",
   },
 };
