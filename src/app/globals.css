@@ -139,3 +139,123 @@ textarea:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px #111827 inset !important;
   transition: background-color 5000s ease-in-out 0s;
 }
+
+/* Blog Markdown Readability (Light & Dark Mode) */
+.blog-markdown {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #1f2937;
+}
+html.dark .blog-markdown {
+  color: #e5e7eb;
+}
+.blog-markdown p {
+  margin-bottom: 1.15rem;
+  color: inherit;
+}
+.blog-markdown h2,
+.blog-markdown h3,
+.blog-markdown h4 {
+  color: #111827;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+html.dark .blog-markdown h2,
+html.dark .blog-markdown h3,
+html.dark .blog-markdown h4 {
+  color: #ffffff;
+}
+.blog-markdown h3 {
+  font-size: 1.35rem;
+}
+.blog-markdown h4 {
+  font-size: 1.125rem;
+}
+.blog-markdown strong {
+  color: #030712;
+  font-weight: 700;
+}
+html.dark .blog-markdown strong {
+  color: #ffffff;
+}
+.blog-markdown a {
+  color: #d97706;
+  text-decoration: underline;
+}
+html.dark .blog-markdown a {
+  color: #ffb400;
+}
+.blog-markdown ul,
+.blog-markdown ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+.blog-markdown ul {
+  list-style-type: disc;
+}
+.blog-markdown ol {
+  list-style-type: decimal;
+}
+.blog-markdown li {
+  margin-bottom: 0.45rem;
+  color: inherit;
+}
+.blog-markdown code {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  font-size: 0.9em;
+  word-break: break-word;
+}
+html.dark .blog-markdown code {
+  background-color: rgba(31, 41, 55, 0.9);
+  color: #ffb400;
+}
+.blog-markdown pre {
+  background-color: #0b1020;
+  color: #f3f4f6;
+  border: 1px solid #1f2937;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+}
+.blog-markdown pre code {
+  background-color: transparent;
+  color: #f3f4f6;
+  padding: 0;
+  font-size: 0.875rem;
+}
+.blog-markdown blockquote {
+  border-left: 4px solid #ffb400;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+  background-color: rgba(255, 180, 0, 0.08);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.blog-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  display: block;
+  overflow-x: auto;
+}
+.blog-markdown th,
+.blog-markdown td {
+  border: 1px solid #d1d5db;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+html.dark .blog-markdown th,
+html.dark .blog-markdown td {
+  border-color: #374151;
+}
+.blog-markdown th {
+  background-color: rgba(255, 180, 0, 0.14);
+  font-weight: 700;
+}

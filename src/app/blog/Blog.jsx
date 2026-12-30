@@ -9,15 +9,20 @@ import {
   TagIcon,
 } from "@heroicons/react/24/outline";
 import { useState } from "react";
+import { useTheme } from "@/context/ThemeContext";
 
-function BlogCard({ post, index }) {
+function BlogCard({ post, index, isDark }) {
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ y: -5 }}
-      className="group bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl overflow-hidden border border-gray-700 hover:border-[#ffb400]/50 transition-all"
+      className={`group rounded-2xl overflow-hidden border hover:border-[#ffb400]/60 transition-all ${
+        isDark
+          ? "bg-gradient-to-br from-gray-900 to-gray-800 border-gray-700"
+          : "bg-white border-gray-200 shadow-sm"
+      }`}
     >
       {/* Banner */}
       <Link href={`/blog/${post.slug}`} className="block relative h-48">
@@ -41,7 +46,7 @@ function BlogCard({ post, index }) {
 
       {/* Content */}
       <div className="p-6">
-        <div className="flex items-center gap-4 text-xs text-gray-400 mb-3">
+        <div className={`flex items-center gap-4 text-xs mb-3 ${isDark ? "text-gray-400" : "text-gray-500"}`}>
           <span className="flex items-center gap-1">
             <CalendarIcon className="w-3 h-3" />
             {new Date(post.createdAt).toLocaleDateString("en-US", {
@@ -54,12 +59,12 @@ function BlogCard({ post, index }) {
         </div>
 
         <Link href={`/blog/${post.slug}`}>
-          <h2 className="text-xl font-bold text-white mb-3 group-hover:text-[#ffb400] transition line-clamp-2">
+          <h2 className={`text-xl font-bold mb-3 group-hover:text-[#ffb400] transition line-clamp-2 ${isDark ? "text-white" : "text-gray-900"}`}>
             {post.title}
           </h2>
         </Link>
 
-        <p className="text-gray-400 text-sm mb-4 line-clamp-3">
+        <p className={`text-sm mb-4 line-clamp-3 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
           {post.shortDescription}
         </p>
 
@@ -68,7 +73,9 @@ function BlogCard({ post, index }) {
           {post.tags?.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded-full flex items-center gap-1"
+              className={`text-xs px-2 py-1 rounded-full flex items-center gap-1 ${
+                isDark ? "bg-gray-700 text-gray-300" : "bg-gray-100 text-gray-700"
+              }`}
             >
               <TagIcon className="w-3 h-3 text-[#ffb400]" />
               {tag}
@@ -83,6 +90,8 @@ function BlogCard({ post, index }) {
 const POSTS_PER_PAGE = 12;
 
 export default function BlogPage({ posts = [] }) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
@@ -117,15 +126,21 @@ export default function BlogPage({ posts = [] }) {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black py-20">
+    <div
+      className={`min-h-screen py-20 transition-colors duration-300 ${
+        isDark
+          ? "bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white"
+          : "bg-[#fbf7f4] text-gray-900"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 md:pr-24">
 
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-white mb-4">
+          <h1 className={`text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-gray-900"}`}>
             Advanced <span className="text-[#ffb400]">Blogs</span>
           </h1>
-          <p className="text-gray-400">
+          <p className={isDark ? "text-gray-400" : "text-gray-600"}>
             Deep dive into MERN architecture, performance, and deployment.
           </p>
         </div>
@@ -140,7 +155,11 @@ export default function BlogPage({ posts = [] }) {
               setSearchTerm(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full md:w-72 shrink-0 px-6 py-3 bg-gray-800 border border-gray-700 rounded-full text-white focus:outline-none focus:border-[#ffb400]"
+            className={`w-full md:w-72 shrink-0 px-6 py-3 border rounded-full focus:outline-none focus:border-[#ffb400] ${
+              isDark
+                ? "bg-gray-800 border-gray-700 text-white placeholder-gray-400"
+                : "bg-white border-gray-300 text-gray-900 placeholder-gray-500"
+            }`}
           />
 
           <div className="flex gap-2 flex-wrap">
@@ -153,8 +172,10 @@ export default function BlogPage({ posts = [] }) {
                 }}
                 className={`px-4 py-2 rounded-full transition ${
                   selectedCategory === category
-                    ? "bg-[#ffb400] text-black"
-                    : "bg-gray-800 text-gray-400 hover:bg-gray-700"
+                    ? "bg-[#ffb400] text-black font-semibold"
+                    : isDark
+                    ? "bg-gray-800 text-gray-300 hover:bg-gray-700"
+                    : "bg-white border border-gray-300 text-gray-700 hover:bg-amber-50"
                 }`}
               >
                 {category}
@@ -168,7 +189,7 @@ export default function BlogPage({ posts = [] }) {
           <>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {paginatedPosts.map((post, index) => (
-                <BlogCard key={post.slug} post={post} index={index} />
+                <BlogCard key={post.slug} post={post} index={index} isDark={isDark} />
               ))}
             </div>
 
@@ -210,19 +231,19 @@ export default function BlogPage({ posts = [] }) {
 
         {/* Stats */}
         <div className="mt-16 text-center">
-          <div className="inline-flex gap-10 p-6 bg-gray-900 rounded-2xl border border-gray-800">
+          <div className={`inline-flex gap-10 p-6 rounded-2xl border ${isDark ? "bg-gray-900 border-gray-800" : "bg-white border-gray-200"}`}>
             <div>
               <span className="text-2xl font-bold text-[#ffb400]">
                 {posts.length}
               </span>
-              <span className="text-gray-400 ml-2">Articles</span>
+              <span className={`ml-2 ${isDark ? "text-gray-400" : "text-gray-600"}`}>Articles</span>
             </div>
 
             <div>
               <span className="text-2xl font-bold text-[#ffb400]">
                 {new Set(posts.map((p) => p.category)).size}
               </span>
-              <span className="text-gray-400 ml-2">Categories</span>
+              <span className={`ml-2 ${isDark ? "text-gray-400" : "text-gray-600"}`}>Categories</span>
             </div>
           </div>
         </div>
