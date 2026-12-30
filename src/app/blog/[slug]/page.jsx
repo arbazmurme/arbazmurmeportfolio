@@ -12,6 +12,13 @@ export async function generateStaticParams() {
   }));
 }
 
+function trimAtWord(text, maxLen) {
+  if (!text || text.length <= maxLen) return text || "";
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return (lastSpace > 40 ? sliced.slice(0, lastSpace) : sliced).trim() + "…";
+}
+
 /* ===============================
    METADATA (SEO)
 ================================ */
@@ -19,8 +26,10 @@ export async function generateMetadata({ params }) {
   const post = advancedBlogs.find((blog) => blog.slug === params.slug);
   if (!post) return {};
 
-  const title = post.metaTitle || post.title;
-  const description = post.metaDescription || post.shortDescription;
+  const rawTitle =
+    post.metaTitle && post.metaTitle.length <= 65 ? post.metaTitle : post.title;
+  const title = trimAtWord(rawTitle, 65);
+  const description = trimAtWord(post.metaDescription || post.shortDescription, 155);
   const url = `https://arbazmurme.in/blog/${post.slug}`;
   const imageUrl = post.featuredImage?.url?.startsWith("http")
     ? post.featuredImage.url

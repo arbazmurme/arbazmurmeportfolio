@@ -148,8 +148,11 @@ export default function BlogLayout({ post, relatedPosts = [] }) {
           ))}
         </article>
 
-        {/* Author Bio Box (E-E-A-T) */}
-        <div className="mt-16 p-6 sm:p-8 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-gray-700/80 shadow-xl flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        {/* Author Bio Box (E-E-A-T, excluded from search snippets so article summary is used) */}
+        <div
+          data-nosnippet
+          className="mt-16 p-6 sm:p-8 bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl border border-gray-700/80 shadow-xl flex flex-col sm:flex-row items-center sm:items-start gap-6"
+        >
           <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#ffb400] shrink-0">
             <Image
               src="/arbaz_murme.png"
@@ -168,12 +171,24 @@ export default function BlogLayout({ post, relatedPosts = [] }) {
             <p className="text-sm text-gray-400 mb-4 leading-relaxed">
               Arbaz Murme is a Full-Stack Engineer specializing in high-performance React & Next.js web applications, scalable backend microservices, and modern UI engineering.
             </p>
-            <div className="flex items-center justify-center sm:justify-start gap-4 text-xs font-semibold">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-semibold">
               <Link
                 href="/about"
                 className="text-[#ffb400] hover:underline inline-flex items-center gap-1"
               >
                 About the Author <ArrowRightIcon className="w-3 h-3" />
+              </Link>
+              <Link
+                href="/work"
+                className="text-gray-300 hover:text-[#ffb400] transition"
+              >
+                Projects
+              </Link>
+              <Link
+                href="/contact"
+                className="text-gray-300 hover:text-[#ffb400] transition"
+              >
+                Hire / Contact
               </Link>
               <a
                 href="https://www.linkedin.com/in/arbajmurme/"

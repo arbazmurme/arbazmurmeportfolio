@@ -398,6 +398,66 @@ export default function About() {
           </div>
         </motion.section>
 
+        {/* ══════════════════════════════════════════════════════════════════
+            ── FEATURED ENGINEERING GUIDES (INTERNAL LINK HUB) ──
+        ══════════════════════════════════════════════════════════════════ */}
+        <motion.section {...fadeUp(0.12)} className="mt-16" aria-labelledby="about-guides-heading">
+          <div className="text-center mb-8">
+            <span className="text-xs tracking-[0.35em] uppercase font-bold text-[#ff9900] block mb-1">
+              Technical Writing
+            </span>
+            <h2 id="about-guides-heading" className="text-3xl sm:text-4xl font-black uppercase tracking-tight">
+              Featured{" "}
+              <span className="bg-gradient-to-r from-[#FFD200] to-[#FF8500] bg-clip-text text-transparent">
+                Engineering Guides
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              {
+                slug: "mysql-performance-tuning-real-world-example",
+                title: "MySQL Performance Tuning – Real World Example",
+              },
+              {
+                slug: "cdn-integration-guide-complete-guide-for-devops-engineers",
+                title: "CDN Integration Guide for DevOps Engineers",
+              },
+              {
+                slug: "lighthouse-performance-optimization-complete-guide",
+                title: "Lighthouse Performance Optimization Guide",
+              },
+              {
+                slug: "continuous-integration-and-deployment-guide-advanced-implementation",
+                title: "CI/CD Pipeline – Advanced Implementation",
+              },
+              {
+                slug: "scalable-marketplace-architecture-productionready-setup",
+                title: "Scalable Marketplace Architecture Setup",
+              },
+              {
+                slug: "ai-search-optimization-in-mern-a-realworld-implementation-guide",
+                title: "AI Search Optimization in MERN Stack",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/blog/${guide.slug}`}
+                className="group rounded-2xl p-4 sm:p-5 border backdrop-blur-xl transition-all duration-300 hover:border-[#ff9900] flex items-center justify-between gap-3"
+                style={{ backgroundColor: cardBg, borderColor: borderColor }}
+              >
+                <span className="text-xs sm:text-sm font-bold group-hover:text-[#ff9900] transition-colors">
+                  {guide.title}
+                </span>
+                <span className="text-[#ff9900] font-bold shrink-0 group-hover:translate-x-1 transition-transform">
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </motion.section>
+
       </div>
     </div>
   );
