@@ -1,7 +1,42 @@
 import advancedBlogs from "@/data/advancedBlogs.json";
+import { projects, getProjectSlug } from "@/data/projectsData";
 import BlogLayout from "./BlogLayout";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
+
+function stripMarkdown(s) {
+  return s
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[*_`>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractFaqPairs(sections = []) {
+  const faqSec = sections.find((s) => /faq/i.test(s.title));
+  if (!faqSec?.content) return [];
+  const text = faqSec.content;
+  const pairs = [];
+
+  for (const m of text.matchAll(
+    /\*\*Q\d+[:.]?\s*([^\n*]+)\*\*\s*\n+(?:>\s*)?(?:\*\*A:\*\*|A:)?\s*([^\n]+(?:\n(?!\*\*Q\d+)[^\n]+)*)/g
+  )) {
+    pairs.push({ q: stripMarkdown(m[1]), a: stripMarkdown(m[2]) });
+  }
+  if (pairs.length) return pairs.slice(0, 5);
+
+  for (const m of text.matchAll(
+    /###\s*(?:\d+\.|Q\d+[:.]?)?\s*([^\n]+)\n+(?:\*\*Answer:\*\*\s*)?([^\n]+(?:\n(?!###)[^\n]+)*)/g
+  )) {
+    pairs.push({ q: stripMarkdown(m[1]), a: stripMarkdown(m[2]) });
+  }
+  if (pairs.length) return pairs.slice(0, 5);
+
+  for (const m of text.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)) {
+    pairs.push({ q: stripMarkdown(m[1]), a: stripMarkdown(m[2]) });
+  }
+  return pairs.slice(0, 5);
+}
 
 /* ===============================
    STATIC PARAMS
@@ -105,6 +140,22 @@ export default function Page({ params }) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 3);
 
+  // Match up to 2 related production projects by tag/keyword overlap
+  const postText = `${post.title} ${(post.tags || []).join(" ")} ${post.category || ""}`.toLowerCase();
+  const relatedProjects = projects
+    .map((p) => {
+      const pTags = (p.techs || []).map((t) => t.replace("#", "").toLowerCase());
+      let score = 0;
+      for (const t of pTags) {
+        if (t.length > 2 && postText.includes(t.replace(".js", ""))) score += 1;
+      }
+      return { title: p.title, slug: getProjectSlug(p), description: p.description, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2);
+
+  const faqPairs = extractFaqPairs(post.sections);
+
   const publishedDate = post.createdAt ? new Date(post.createdAt).toISOString() : new Date().toISOString();
   const modifiedDate = post.updatedAt ? new Date(post.updatedAt).toISOString() : publishedDate;
   const postUrl = `https://arbazmurme.in/blog/${post.slug}`;
@@ -156,13 +207,29 @@ export default function Page({ params }) {
         keywords: post.tags?.join(", "),
         articleSection: post.category,
       },
+      ...(faqPairs.length >= 2
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${postUrl}/#faq`,
+              mainEntity: faqPairs.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.a,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BlogLayout post={post} relatedPosts={relatedPosts} />
+      <BlogLayout post={post} relatedPosts={relatedPosts} relatedProjects={relatedProjects} />
     </>
   );
 }

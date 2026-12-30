@@ -15,7 +15,7 @@ import {
   ArrowRightIcon,
 } from "@heroicons/react/24/outline";
 
-export default function BlogLayout({ post, relatedPosts = [] }) {
+export default function BlogLayout({ post, relatedPosts = [], relatedProjects = [] }) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -130,10 +130,41 @@ export default function BlogLayout({ post, relatedPosts = [] }) {
           </div>
         )}
 
+        {/* Table of Contents (Jump Links) */}
+        {post.sections?.length > 1 && (
+          <nav
+            aria-label="Table of contents"
+            className={`mb-10 p-5 rounded-2xl border ${
+              isDark
+                ? "bg-gray-900/60 border-gray-800"
+                : "bg-white border-gray-200"
+            }`}
+          >
+            <p className="text-xs font-bold uppercase tracking-widest text-[#d97706] dark:text-[#ffb400] mb-3">
+              In This Guide
+            </p>
+            <ol className="grid sm:grid-cols-2 gap-2 text-sm">
+              {post.sections.map((section, idx) => (
+                <li key={idx}>
+                  <a
+                    href={`#section-${idx}`}
+                    className={`hover:text-[#ffb400] transition-colors inline-flex items-center gap-2 ${
+                      isDark ? "text-gray-300" : "text-gray-700"
+                    }`}
+                  >
+                    <span className="text-[#ffb400] font-bold">{idx + 1}.</span>
+                    <span>{section.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         {/* Blog Sections */}
         <article className="space-y-12">
           {post.sections.map((section, index) => (
-            <section key={index} className="space-y-4">
+            <section key={index} id={`section-${index}`} className="space-y-4 scroll-mt-20">
               {/* Section Title */}
               <h2 className={`text-2xl sm:text-3xl font-bold border-l-4 border-[#ffb400] pl-4 ${isDark ? "text-white" : "text-gray-900"}`}>
                 {section.title}
@@ -222,6 +253,36 @@ export default function BlogLayout({ post, relatedPosts = [] }) {
         <div className={`mt-8 pt-6 border-t ${isDark ? "border-gray-800" : "border-gray-200"}`}>
           <ShareButton title={post.title} description={post.shortDescription} />
         </div>
+
+        {/* Related Production Projects (Cross-link Blog -> /work/[slug]) */}
+        {relatedProjects.length > 0 && (
+          <div className={`mt-12 pt-10 border-t ${isDark ? "border-gray-800" : "border-gray-200"}`}>
+            <h2 className={`text-xl font-bold mb-5 flex items-center gap-2 ${isDark ? "text-white" : "text-gray-900"}`}>
+              <span className="w-2 h-5 bg-[#ffb400] rounded-full" />
+              Related Production Case Studies
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {relatedProjects.map((proj) => (
+                <Link
+                  key={proj.slug}
+                  href={`/work/${proj.slug}`}
+                  className={`group rounded-xl border p-5 transition hover:border-[#ffb400]/60 ${
+                    isDark
+                      ? "bg-gray-900/70 hover:bg-gray-800 border-gray-800"
+                      : "bg-white hover:bg-amber-50/40 border-gray-200"
+                  }`}
+                >
+                  <h3 className={`text-base font-bold group-hover:text-[#ffb400] transition mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
+                    {proj.title}
+                  </h3>
+                  <p className={`text-xs line-clamp-2 ${isDark ? "text-gray-400" : "text-gray-600"}`}>
+                    {proj.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Related Articles (Internal Links for Crawlers & Users) */}
         {relatedPosts.length > 0 && (
