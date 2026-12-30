@@ -5,6 +5,7 @@ import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Roboto } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import PageTransitionOverlay from "@/components/PageTransitionOverlay";
 
 const siteUrl = "https://arbazmurme.in";
 
@@ -183,6 +184,7 @@ export default function RootLayout({ children }) {
         <JsonLd data={jsonLdWebsite} />
         <JsonLd data={jsonLdPerson} />
         <ThemeProvider>
+          <PageTransitionOverlay />
           <Sidebar />
           {children}
         </ThemeProvider>
