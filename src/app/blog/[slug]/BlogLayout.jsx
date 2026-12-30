@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ShareButton from "./ShareButton";
@@ -7,17 +8,67 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import { useTheme } from "@/context/ThemeContext";
+import { trackEvent } from "@/lib/analytics";
 import {
   CalendarIcon,
   ClockIcon,
   TagIcon,
   ChevronRightIcon,
   ArrowRightIcon,
+  ClipboardDocumentIcon,
+  CheckIcon,
 } from "@heroicons/react/24/outline";
 
-export default function BlogLayout({ post, relatedPosts = [], relatedProjects = [] }) {
+function CodeBlock({ children, ...props }) {
+  const [copied, setCopied] = useState(false);
+  const preRef = useRef(null);
+
+  const handleCopy = async () => {
+    const text = preRef.current?.innerText || "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+  };
+
+  return (
+    <div className="relative group my-4">
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label="Copy code"
+        className="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-gray-800/90 text-gray-200 border border-gray-700 hover:border-[#ffb400] hover:text-[#ffb400] transition opacity-85 group-hover:opacity-100"
+      >
+        {copied ? <CheckIcon className="w-3.5 h-3.5 text-emerald-400" /> : <ClipboardDocumentIcon className="w-3.5 h-3.5" />}
+        <span>{copied ? "Copied" : "Copy"}</span>
+      </button>
+      <pre ref={preRef} {...props}>
+        {children}
+      </pre>
+    </div>
+  );
+}
+
+export default function BlogLayout({
+  post,
+  relatedPosts = [],
+  relatedProjects = [],
+  prevPost = null,
+  nextPost = null,
+}) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+
+  useEffect(() => {
+    trackEvent("blog_article_view", {
+      slug: post.slug,
+      category: post.category,
+    });
+  }, [post.slug, post.category]);
 
   return (
     <div
@@ -175,6 +226,9 @@ export default function BlogLayout({ post, relatedPosts = [], relatedProjects = 
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   rehypePlugins={[rehypeHighlight]}
+                  components={{
+                    pre: CodeBlock,
+                  }}
                 >
                   {section.content}
                 </ReactMarkdown>
@@ -225,6 +279,7 @@ export default function BlogLayout({ post, relatedPosts = [], relatedProjects = 
               </Link>
               <Link
                 href="/contact"
+                onClick={() => trackEvent("hire_me_click", { source: post.slug })}
                 className={`${isDark ? "text-gray-300" : "text-gray-700"} hover:text-[#ffb400] transition`}
               >
                 Hire / Contact
@@ -233,6 +288,7 @@ export default function BlogLayout({ post, relatedPosts = [], relatedProjects = 
                 href="https://www.linkedin.com/in/arbajmurme/"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("linkedin_click", { source: post.slug })}
                 className={`${isDark ? "text-gray-300" : "text-gray-700"} hover:text-[#ffb400] transition`}
               >
                 LinkedIn
@@ -241,6 +297,7 @@ export default function BlogLayout({ post, relatedPosts = [], relatedProjects = 
                 href="https://github.com/arbazmurme"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("github_click", { source: post.slug })}
                 className={`${isDark ? "text-gray-300" : "text-gray-700"} hover:text-[#ffb400] transition`}
               >
                 GitHub
@@ -320,6 +377,49 @@ export default function BlogLayout({ post, relatedPosts = [], relatedProjects = 
               ))}
             </div>
           </div>
+        )}
+
+        {/* Previous / Next Article Navigation */}
+        {(prevPost || nextPost) && (
+          <nav
+            aria-label="Article navigation"
+            className={`mt-12 pt-8 border-t grid sm:grid-cols-2 gap-4 ${
+              isDark ? "border-gray-800" : "border-gray-200"
+            }`}
+          >
+            {prevPost ? (
+              <Link
+                href={`/blog/${prevPost.slug}`}
+                className={`p-4 rounded-xl border transition hover:border-[#ffb400]/60 ${
+                  isDark ? "bg-gray-900/60 border-gray-800" : "bg-white border-gray-200"
+                }`}
+              >
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ffb400] block mb-1">
+                  ← Previous Article
+                </span>
+                <span className={`text-sm font-semibold line-clamp-1 ${isDark ? "text-white" : "text-gray-900"}`}>
+                  {prevPost.title}
+                </span>
+              </Link>
+            ) : (
+              <div />
+            )}
+            {nextPost && (
+              <Link
+                href={`/blog/${nextPost.slug}`}
+                className={`p-4 rounded-xl border transition text-right hover:border-[#ffb400]/60 ${
+                  isDark ? "bg-gray-900/60 border-gray-800" : "bg-white border-gray-200"
+                }`}
+              >
+                <span className="text-xs font-bold uppercase tracking-wider text-[#ffb400] block mb-1">
+                  Next Article →
+                </span>
+                <span className={`text-sm font-semibold line-clamp-1 ${isDark ? "text-white" : "text-gray-900"}`}>
+                  {nextPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
         )}
       </div>
     </div>

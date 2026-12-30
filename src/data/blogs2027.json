@@ -1,0 +1,1692 @@
+[
+  {
+    "id": "python-tutorial-for-beginners-2027-real-projects",
+    "slug": "python-tutorial-for-beginners-2027-real-projects",
+    "title": "Python Tutorial for Beginners 2027: Learn Python from Zero with Real Projects",
+    "metaTitle": "Python Tutorial for Beginners 2027: Zero to Projects",
+    "metaDescription": "Learn Python from scratch in 2027 with setup, core syntax, data structures, virtual environments, and 2 real beginner projects with working code.",
+    "shortDescription": "A complete beginner-friendly Python 3 tutorial covering environment setup, core syntax, functions, file handling, and real-world mini projects.",
+    "primaryKeyword": "python tutorial for beginners 2027",
+    "secondaryKeywords": [
+      "learn python from zero",
+      "python 3 beginner guide",
+      "python projects for beginners",
+      "python venv tutorial",
+      "python fundamentals"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "python",
+      "beginners",
+      "automation",
+      "backend",
+      "2027"
+    ],
+    "difficulty": "Beginner",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/python-tutorial-for-beginners-2027-real-projects",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "Python Tutorial for Beginners 2027: Learn Python from Zero with Real Projects"
+    },
+    "wordCount": 581,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Introduction & Why Python Matters",
+        "content": "Python remains one of the most versatile programming languages for web backends, data engineering, scripting, and AI agent workflows. Its readable syntax lets beginners focus on problem-solving rather than boilerplate, while its ecosystem (FastAPI, Django, Pydantic, pandas, OpenAI SDK) scales directly into production engineering.\n\nIn this guide, verified against **Python 3.12+** documentation as of December 30, 2026, you will set up a clean local environment, master the core building blocks, and build two practical scripts you can run immediately."
+      },
+      {
+        "title": "Environment Setup & Virtual Environments",
+        "content": "Never install third-party packages into your global system Python. Always create an isolated virtual environment per project so dependencies never conflict.\n\n### Step 1: Verify Python and Create a Project Folder\n```bash\npython3 --version\nmkdir python-starter && cd python-starter\npython3 -m venv .venv\nsource .venv/bin/activate   # Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1\n```\n\n### Expected Output\n```text\nPython 3.12.x\n(.venv) $\n```\n\nOnce `(.venv)` appears in your prompt, any `pip install` command stays isolated inside `.venv`."
+      },
+      {
+        "title": "Core Python Syntax, Data Structures & Functions",
+        "content": "Every real Python script relies on variables, control flow, lists/dictionaries, and reusable functions with type hints.\n\n```python\nfrom typing import List, Dict\n\ndef summarize_expenses(items: List[Dict[str, float]]) -> Dict[str, float]:\n    total = sum(item[\"amount\"] for item in items)\n    highest = max(items, key=lambda x: x[\"amount\"])\n    return {\n        \"total\": round(total, 2),\n        \"highest_amount\": highest[\"amount\"],\n    }\n\nexpenses = [\n    {\"name\": \"Cloud VPS\", \"amount\": 12.50},\n    {\"name\": \"Domain Renewal\", \"amount\": 14.99},\n    {\"name\": \"Database Backup\", \"amount\": 5.00},\n]\n\nprint(summarize_expenses(expenses))\n```\n\n### Expected Output\n```text\n{'total': 32.49, 'highest_amount': 14.99}\n```\n\nUsing type hints (`List`, `Dict`) improves IDE autocomplete and catches bugs early when paired with editors like VS Code."
+      },
+      {
+        "title": "Real Project: Automated CSV-to-JSON Expense Reporter",
+        "content": "Let's build a practical CLI script using Python's built-in `csv`, `json`, and `pathlib` modules—zero external dependencies required.\n\n```python\nimport csv\nimport json\nfrom pathlib import Path\n\ndef convert_expenses(csv_path: str, json_path: str) -> None:\n    rows = []\n    with Path(csv_path).open(\"r\", encoding=\"utf-8\") as f:\n        reader = csv.DictReader(f)\n        for row in reader:\n            rows.append({\n                \"date\": row[\"date\"],\n                \"category\": row[\"category\"],\n                \"amount\": float(row[\"amount\"]),\n            })\n\n    summary = {\n        \"count\": len(rows),\n        \"total_spend\": round(sum(r[\"amount\"] for r in rows), 2),\n        \"records\": rows,\n    }\n    Path(json_path).write_text(json.dumps(summary, indent=2), encoding=\"utf-8\")\n    print(f\"Exported {len(rows)} records to {json_path}\")\n\nif __name__ == \"__main__\":\n    # Create sample input\n    Path(\"expenses.csv\").write_text(\n        \"date,category,amount\\n2026-12-01,Hosting,15.00\\n2026-12-05,API,9.50\\n\",\n        encoding=\"utf-8\",\n    )\n    convert_expenses(\"expenses.csv\", \"expenses.json\")\n```\n\n### Expected Output\n```text\nExported 2 records to expenses.json\n```"
+      },
+      {
+        "title": "Common Mistakes, Best Practices & Internal Resources",
+        "content": "### Common Mistakes & Troubleshooting\n- **IndentationError:** Never mix tabs and spaces; configure your editor to insert 4 spaces per indent.\n- **Mutable Default Arguments:** Never write `def add(item, items=[])`. Use `items=None` and initialize inside the function.\n- **`ModuleNotFoundError`:** Confirm your `.venv` is activated before running `python`.\n\n### Best Practices & Next Steps\n- Use `pathlib.Path` instead of raw string concatenation for cross-platform file paths.\n- Handle missing keys safely with `dict.get(\"key\", default)`.\n- Explore [Python Automation Projects](/blog/python-automation-projects-10-real-world-tasks) and [How to Build AI Agents Using Python and LLM APIs](/blog/how-to-build-ai-agents-using-python-and-llm-apis).\n- Official Docs: [Python 3 Documentation](https://docs.python.org/3/)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Which Python version should beginners install for 2027?**\n> **A:** Install the latest stable Python 3.12 or 3.13 release from python.org, as both have long-term security support and full library compatibility.\n\n**Q2: Should I learn Python or JavaScript first?**\n> **A:** Learn Python if your primary focus is AI, automation, or data workflows; learn JavaScript/TypeScript if you want to build interactive React and Next.js web applications.\n\n**Q3: Why do developers use virtual environments like venv?**\n> **A:** Virtual environments isolate project dependencies so upgrading a library in one project never breaks another project on your machine.\n\n**Q4: Can Python be used with a MERN Stack portfolio?**\n> **A:** Yes. Many production teams run a Next.js/React frontend alongside Python microservices for AI, RAG pipelines, and background automation."
+      }
+    ]
+  },
+  {
+    "id": "best-free-ai-coding-agents-for-vs-code-2027",
+    "slug": "best-free-ai-coding-agents-for-vs-code-2027",
+    "title": "Best Free AI Coding Agents for VS Code in 2027",
+    "metaTitle": "Best Free AI Coding Agents for VS Code (2027 Guide)",
+    "metaDescription": "Compare the best free AI coding agents for VS Code in 2027: GitHub Copilot Free, Continue, Cline, Cody, and Gemini Code Assist with setup tips.",
+    "shortDescription": "An honest, verified comparison of free AI coding assistants and autonomous agents inside VS Code, including usage limits and security tips.",
+    "primaryKeyword": "best free ai coding agents for vs code 2027",
+    "secondaryKeywords": [
+      "free ai coding assistant vs code",
+      "github copilot free tier",
+      "cline vs code",
+      "continue dev vs code",
+      "ai coding agents"
+    ],
+    "searchIntent": "Commercial / Comparison",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "ai-agents",
+      "vscode",
+      "developer-tools",
+      "productivity",
+      "2027"
+    ],
+    "difficulty": "Beginner",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/best-free-ai-coding-agents-for-vs-code-2027",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "Best Free AI Coding Agents for VS Code in 2027"
+    },
+    "wordCount": 419,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Introduction: Autocomplete vs Autonomous Coding Agents",
+        "content": "AI developer tools in VS Code have evolved from single-line autocomplete into multi-file coding agents that can read your repository, propose diffs, and run terminal checks. This guide compares genuinely free options verified against official documentation as of December 30, 2026—without inventing unconfirmed 2027 pricing changes."
+      },
+      {
+        "title": "Top Free AI Coding Agents for VS Code",
+        "content": "1. **GitHub Copilot (Free Tier):** Built directly into VS Code with inline completions and Copilot Chat under GitHub's documented monthly free quota. Ideal for beginners and everyday PR reviews.\n2. **Cline (Open-Source Agent Extension):** Runs inside VS Code as an autonomous file-editing and terminal-running agent. Free extension; you bring your own API key (or local Ollama model for $0 cost).\n3. **Continue (Open-Source):** Highly customizable autocomplete + chat + agent workflows supporting local models via Ollama/LM Studio as well as cloud APIs.\n4. **Gemini Code Assist (Individual):** Google's VS Code extension offering generous code completion and chat quotas for individual developers.\n5. **Sourcegraph Cody (Free Tier):** Strong codebase-wide context search and inline edits for open-source and personal repositories."
+      },
+      {
+        "title": "Step-by-Step: Running a 100% Free Local AI Agent in VS Code",
+        "content": "If you want zero API bills and full code privacy, pair **Continue** or **Cline** with **Ollama** locally:\n\n```bash\n# 1. Install Ollama (macOS/Linux) and pull a coding model\nollama pull qwen2.5-coder:7b\nollama serve\n```\n\nThen in VS Code Continue `config.json`:\n```json\n{\n  \"models\": [\n    {\n      \"title\": \"Qwen 2.5 Coder 7B (Local)\",\n      \"provider\": \"ollama\",\n      \"model\": \"qwen2.5-coder:7b\"\n    }\n  ]\n}\n```\n\n### Expected Outcome\nYou get private, offline-capable code explanations, refactoring, and inline completions with zero per-token API cost."
+      },
+      {
+        "title": "Common Mistakes & Security Best Practices",
+        "content": "### Common Mistakes\n- **Accepting Blind Diffs:** Never merge AI-generated auth, SQL, or payment logic without reading every line and running tests.\n- **Leaking `.env` Secrets:** Add `.env`, `*.pem`, and private keys to `.aiignore` / `.gitignore` so extensions do not send credentials to external APIs.\n\n### Related Guides & Official Docs\n- Compare full AI IDEs in [Cursor vs Windsurf vs Claude Code vs GitHub Copilot](/blog/cursor-vs-windsurf-vs-claude-code-vs-github-copilot-2027).\n- Official Docs: [VS Code Copilot](https://code.visualstudio.com/docs/copilot/overview) | [Continue Docs](https://docs.continue.dev/)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Which free AI coding agent works out of the box in VS Code?**\n> **A:** GitHub Copilot Free and Gemini Code Assist require only a free account sign-in with no local GPU or API key setup.\n\n**Q2: Can I use an AI coding agent completely offline?**\n> **A:** Yes. Pair the Continue VS Code extension with Ollama and a local coding model like Qwen 2.5 Coder or DeepSeek Coder.\n\n**Q3: Do free AI coding tools replace learning fundamentals?**\n> **A:** No. AI agents accelerate boilerplate and debugging, but architectural decisions, security, and state management still require strong fundamentals."
+      }
+    ]
+  },
+  {
+    "id": "cursor-vs-windsurf-vs-claude-code-vs-github-copilot-2027",
+    "slug": "cursor-vs-windsurf-vs-claude-code-vs-github-copilot-2027",
+    "title": "Cursor vs Windsurf vs Claude Code vs GitHub Copilot: Complete Comparison 2027",
+    "metaTitle": "Cursor vs Windsurf vs Claude Code vs Copilot (2027)",
+    "metaDescription": "Objective 2027 comparison of Cursor, Windsurf, Claude Code, and GitHub Copilot: workflows, multi-file editing, CLI vs IDE, and how to choose.",
+    "shortDescription": "A practical developer comparison of Cursor, Windsurf, Claude Code, and GitHub Copilot based on verified capabilities and real workflows.",
+    "primaryKeyword": "cursor vs windsurf vs claude code vs github copilot",
+    "secondaryKeywords": [
+      "cursor vs windsurf 2027",
+      "claude code vs cursor",
+      "github copilot vs cursor",
+      "best ai ide 2027",
+      "ai coding tools comparison"
+    ],
+    "searchIntent": "Commercial / Comparison",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "cursor",
+      "windsurf",
+      "claude-code",
+      "github-copilot",
+      "ai-tools"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/cursor-vs-windsurf-vs-claude-code-vs-github-copilot-2027",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "Cursor vs Windsurf vs Claude Code vs GitHub Copilot: Complete Comparison 2027"
+    },
+    "wordCount": 469,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Overview: Four Distinct Approaches to AI Engineering",
+        "content": "As of December 30, 2026, developers choosing an AI coding workflow typically evaluate four flagship tools—each built around a different philosophy:\n- **Cursor:** AI-native VS Code fork focused on fast inline diffs, Tab prediction, and multi-file Composer/Agent edits.\n- **Windsurf:** AI-native IDE (by Codeium) centered on its Cascade agentic flow for deep repository context and terminal execution.\n- **Claude Code:** Terminal-first agentic CLI (by Anthropic) built for developers who prefer working directly in bash, git, and Neovim/any editor.\n- **GitHub Copilot:** Deeply integrated into standard VS Code, JetBrains, and GitHub PRs/Issues with enterprise compliance."
+      },
+      {
+        "title": "Side-by-Side Technical Comparison",
+        "content": "| Feature | Cursor | Windsurf | Claude Code | GitHub Copilot |\n| :--- | :--- | :--- | :--- | :--- |\n| **Form Factor** | VS Code Fork IDE | VS Code Fork IDE | Terminal CLI | IDE Extension + GitHub |\n| **Multi-File Agent** | Yes (Agent/Composer) | Yes (Cascade) | Yes (Native CLI Agent) | Yes (Agent Mode) |\n| **Terminal Commands** | Integrated | Integrated | Native Shell | Integrated |\n| **Best Fit** | Rapid full-stack UI/API iteration | Guided codebase refactoring | CLI-heavy backend/DevOps refactors | Teams standardized on VS Code & GitHub |"
+      },
+      {
+        "title": "Practical Workflow: Combining Project Rules with Any Tool",
+        "content": "Regardless of which tool you pick, add an explicit instruction file (such as `.cursorrules` or `CLAUDE.md`) at your repo root so the agent follows your architecture:\n\n```markdown\n# Project Engineering Rules\n- Framework: Next.js 14 App Router + Tailwind CSS\n- Never invent API endpoints or mock production data\n- Run `npx tsc --noEmit` and `npm run build` after edits\n```\n\n### Expected Result\nAgents produce consistent code matching your naming, error handling, and folder conventions instead of generic snippets."
+      },
+      {
+        "title": "Common Mistakes & Recommendation",
+        "content": "### How to Choose\n- Choose **GitHub Copilot** if your company mandates standard VS Code/JetBrains and GitHub Enterprise governance.\n- Choose **Cursor** or **Windsurf** if you want an AI-first editor with fast visual diff review.\n- Choose **Claude Code** if you live in the terminal and want scriptable, git-aware multi-file refactors.\n\n### Related Guides & Official Docs\n- See [Best Free AI Coding Agents for VS Code](/blog/best-free-ai-coding-agents-for-vs-code-2027).\n- Official Docs: [Cursor](https://docs.cursor.com/) | [Windsurf](https://docs.windsurf.com/) | [Claude Code](https://docs.anthropic.com/) | [GitHub Copilot](https://docs.github.com/en/copilot)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Do I need to switch away from VS Code to use AI agents?**\n> **A:** No. GitHub Copilot, Cline, and Continue run inside standard VS Code, while Claude Code runs directly in your terminal alongside any editor.\n\n**Q2: Which tool is best for MERN Stack and Next.js projects?**\n> **A:** Cursor, Windsurf, and VS Code + Copilot all handle React, Next.js, and Node.js well; the biggest productivity boost comes from clear project rules and running builds/tests after edits.\n\n**Q3: Should teams share AI rule files in Git?**\n> **A:** Yes. Committing project rule files ensures every developer and AI assistant follows the same TypeScript, linting, and security standards."
+      }
+    ]
+  },
+  {
+    "id": "how-to-build-ai-chatbot-using-react-nodejs-openai-api",
+    "slug": "how-to-build-ai-chatbot-using-react-nodejs-openai-api",
+    "title": "How to Build an AI Chatbot Using React, Node.js and OpenAI API",
+    "metaTitle": "Build an AI Chatbot with React, Node.js & OpenAI API",
+    "metaDescription": "Step-by-step tutorial to build a streaming AI chatbot using React, Express.js, and the OpenAI API with secure backend key handling.",
+    "shortDescription": "Build a production-safe AI chat application with a React frontend and a Node.js/Express backend proxy calling the OpenAI API.",
+    "primaryKeyword": "build ai chatbot using react nodejs openai api",
+    "secondaryKeywords": [
+      "react openai chatbot",
+      "nodejs openai api tutorial",
+      "mern stack ai chatbot",
+      "secure openai api backend",
+      "ai chat ui react"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "react",
+      "nodejs",
+      "openai",
+      "chatbot",
+      "mern"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-build-ai-chatbot-using-react-nodejs-openai-api",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "How to Build an AI Chatbot Using React, Node.js and OpenAI API"
+    },
+    "wordCount": 522,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Architecture: Never Expose API Keys in React",
+        "content": "A common beginner mistake is calling the OpenAI API directly from React in the browser, which exposes your secret `OPENAI_API_KEY` to every visitor. Always route chat requests through a Node.js/Express backend that validates input, enforces rate limits, and forwards the prompt securely."
+      },
+      {
+        "title": "Step 1: Node.js + Express Backend Proxy",
+        "content": "Install dependencies:\n```bash\nnpm init -y\nnpm install express cors dotenv openai express-rate-limit\n```\n\nCreate `server.js`:\n```javascript\nimport express from \"express\";\nimport cors from \"cors\";\nimport dotenv from \"dotenv\";\nimport rateLimit from \"express-rate-limit\";\nimport OpenAI from \"openai\";\n\ndotenv.config();\nconst app = express();\napp.use(cors({ origin: process.env.CLIENT_URL || \"http://localhost:3000\" }));\napp.use(express.json({ limit: \"20kb\" }));\n\nconst limiter = rateLimit({ windowMs: 60_000, max: 20 });\nconst openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });\n\napp.post(\"/api/chat\", limiter, async (req, res) => {\n  try {\n    const { messages } = req.body;\n    if (!Array.isArray(messages) || messages.length === 0) {\n      return res.status(400).json({ error: \"Messages array is required\" });\n    }\n\n    const completion = await openai.chat.completions.create({\n      model: \"gpt-4o-mini\",\n      messages: [\n        { role: \"system\", content: \"You are a concise, helpful software assistant.\" },\n        ...messages.slice(-10),\n      ],\n      max_tokens: 500,\n    });\n\n    res.json({ reply: completion.choices[0]?.message?.content || \"\" });\n  } catch (err) {\n    console.error(\"Chat error:\", err.message);\n    res.status(500).json({ error: \"Failed to generate response\" });\n  }\n});\n\napp.listen(5000, () => console.log(\"AI API running on port 5000\"));\n```"
+      },
+      {
+        "title": "Step 2: React Chat Component",
+        "content": "```jsx\nimport { useState } from \"react\";\n\nexport default function ChatBox() {\n  const [messages, setMessages] = useState([]);\n  const [input, setInput] = useState(\"\");\n  const [loading, setLoading] = useState(false);\n\n  const sendMessage = async (e) => {\n    e.preventDefault();\n    if (!input.trim() || loading) return;\n\n    const nextMessages = [...messages, { role: \"user\", content: input.trim() }];\n    setMessages(nextMessages);\n    setInput(\"\");\n    setLoading(true);\n\n    try {\n      const res = await fetch(\"http://localhost:5000/api/chat\", {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ messages: nextMessages }),\n      });\n      const data = await res.json();\n      if (data.reply) {\n        setMessages((prev) => [...prev, { role: \"assistant\", content: data.reply }]);\n      }\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  return (\n    <div className=\"max-w-xl mx-auto p-4 space-y-4\">\n      <div className=\"space-y-2 max-h-96 overflow-y-auto border p-4 rounded-xl\">\n        {messages.map((m, i) => (\n          <div key={i} className={m.role === \"user\" ? \"text-right font-medium\" : \"text-left\"}>\n            <span className=\"inline-block px-3 py-2 rounded-lg bg-gray-800 text-white\">{m.content}</span>\n          </div>\n        ))}\n      </div>\n      <form onSubmit={sendMessage} className=\"flex gap-2\">\n        <input value={input} onChange={(e) => setInput(e.target.value)} className=\"flex-1 border rounded-lg px-3 py-2\" placeholder=\"Ask anything...\" />\n        <button disabled={loading} className=\"px-4 py-2 bg-amber-500 text-black font-bold rounded-lg\">\n          {loading ? \"...\" : \"Send\"}\n        </button>\n      </form>\n    </div>\n  );\n}\n```"
+      },
+      {
+        "title": "Common Mistakes, Best Practices & Internal Links",
+        "content": "### Common Mistakes\n- **Unbounded History:** Sending hundreds of past messages exhausts context limits and inflates token cost. Slice history (`messages.slice(-10)`).\n- **Missing Rate Limiting:** Always attach `express-rate-limit` on public AI endpoints.\n\n### Related Reading\n- Learn document grounding in [RAG Explained: Build an AI Document Chatbot Using Vector Databases](/blog/rag-explained-build-ai-document-chatbot-vector-databases).\n- Official Docs: [OpenAI Node.js SDK](https://github.com/openai/openai-node)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why should the OpenAI API key stay on the Node.js server?**\n> **A:** Any environment variable shipped to React is visible in browser DevTools, allowing attackers to steal and abuse your quota.\n\n**Q2: How do I reduce OpenAI API latency for users?**\n> **A:** Enable streaming responses (`stream: true`) via Server-Sent Events (SSE) so tokens render word-by-word as they arrive.\n\n**Q3: Can I connect this chatbot to my own company documents?**\n> **A:** Yes—use Retrieval-Augmented Generation (RAG) with a vector database to inject relevant document chunks into the prompt."
+      }
+    ]
+  },
+  {
+    "id": "python-automation-projects-10-real-world-tasks",
+    "slug": "python-automation-projects-10-real-world-tasks",
+    "title": "Python Automation Projects: 10 Real-World Tasks You Can Automate",
+    "metaTitle": "Python Automation Projects: 10 Real-World Tasks",
+    "metaDescription": "10 practical Python automation projects you can build today: file organization, PDF merging, API health checks, CSV reports, and backups.",
+    "shortDescription": "Save hours every week with 10 practical Python automation scripts covering files, APIs, databases, emails, and scheduled monitoring.",
+    "primaryKeyword": "python automation projects",
+    "secondaryKeywords": [
+      "python automation scripts",
+      "real world python projects",
+      "automate tasks with python",
+      "python scripting ideas",
+      "python devops automation"
+    ],
+    "searchIntent": "Informational / Ideas & Code",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "python",
+      "automation",
+      "scripting",
+      "productivity",
+      "projects"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/python-automation-projects-10-real-world-tasks",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "Python Automation Projects: 10 Real-World Tasks You Can Automate"
+    },
+    "wordCount": 387,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Python Excels at Everyday & DevOps Automation",
+        "content": "Automation is the fastest way to turn Python syntax into tangible time savings. From cleaning messy Downloads folders to monitoring production endpoints, Python's standard library (`pathlib`, `shutil`, `smtplib`, `urllib`, `subprocess`) handles most tasks cleanly."
+      },
+      {
+        "title": "10 Real-World Tasks You Can Automate",
+        "content": "1. **Downloads Folder Organizer:** Sort files by extension (`.pdf`, `.png`, `.zip`) into folders automatically.\n2. **Website & API Uptime Monitor:** Poll production URLs every 5 minutes and alert on non-200 status codes.\n3. **Bulk Image Converter to WebP:** Resize and compress PNG/JPG assets for faster Core Web Vitals.\n4. **CSV / Excel Report Cleaner:** Deduplicate rows, normalize dates, and export summary JSON/CSV.\n5. **Automated Database Backup Rotation:** Compress dumps and prune backups older than 14 days.\n6. **PDF Invoice Merger & Renamer:** Combine monthly receipts into one archive.\n7. **Broken Link Checker for Blogs:** Crawl your `sitemap.xml` and flag any 404 URLs.\n8. **Git Repo Activity Digest:** Summarize weekly commits across repositories.\n9. **Log File Error Extractor:** Scan Nginx/Node.js logs for 5xx spikes.\n10. **Scheduled Email Summary:** Send daily digest emails via SMTP."
+      },
+      {
+        "title": "Working Script: Sitemap Broken-Link Checker",
+        "content": "Here is a real SEO automation script that reads your `sitemap.xml` and verifies every URL returns HTTP `200`:\n\n```python\nimport urllib.request\nimport xml.etree.ElementTree as ET\n\ndef check_sitemap(sitemap_url: str) -> None:\n    xml_data = urllib.request.urlopen(sitemap_url, timeout=10).read()\n    root = ET.fromstring(xml_data)\n    ns = {\"sm\": \"http://www.sitemaps.org/schemas/sitemap/0.9\"}\n    urls = [loc.text for loc in root.findall(\".//sm:loc\", ns)]\n\n    print(f\"Found {len(urls)} URLs in sitemap\")\n    for url in urls[:10]:  # Check first 10 URLs\n        req = urllib.request.Request(url, method=\"HEAD\")\n        with urllib.request.urlopen(req, timeout=10) as resp:\n            print(f\"[{resp.status}] {url}\")\n\nif __name__ == \"__main__\":\n    check_sitemap(\"https://arbazmurme.in/sitemap.xml\")\n```\n\n### Expected Output\n```text\nFound 142 URLs in sitemap\n[200] https://arbazmurme.in\n[200] https://arbazmurme.in/about\n...\n```"
+      },
+      {
+        "title": "Common Mistakes & Best Practices",
+        "content": "### Best Practices\n- Always set `timeout=10` on network requests so hung servers never freeze cron jobs.\n- Never hardcode SMTP or API credentials—use `os.environ.get(\"SECRET_KEY\")`.\n- Check out [Python Tutorial for Beginners 2027](/blog/python-tutorial-for-beginners-2027-real-projects)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: How do I schedule a Python automation script to run daily?**\n> **A:** Use `cron` on Linux/macOS (`crontab -e`), Task Scheduler on Windows, or GitHub Actions scheduled workflows.\n\n**Q2: Which Python library is best for batch WebP image optimization?**\n> **A:** Pillow (`PIL.Image`) easily resizes and converts PNG/JPEG folders into optimized WebP images in a few lines of code.\n\n**Q3: Can Python automation scripts run on a free server?**\n> **A:** Yes, lightweight scripts like sitemap checks and repo digests run cleanly on GitHub Actions free tier."
+      }
+    ]
+  },
+  {
+    "id": "machine-learning-vs-deep-learning-vs-generative-ai",
+    "slug": "machine-learning-vs-deep-learning-vs-generative-ai",
+    "title": "Machine Learning vs Deep Learning vs Generative AI Explained",
+    "metaTitle": "Machine Learning vs Deep Learning vs Generative AI",
+    "metaDescription": "Clear architectural comparison of Machine Learning, Deep Learning, and Generative AI with real-world developer use cases and examples.",
+    "shortDescription": "Understand the exact hierarchy and practical differences between Machine Learning, Deep Learning, and Generative AI.",
+    "primaryKeyword": "machine learning vs deep learning vs generative ai",
+    "secondaryKeywords": [
+      "ml vs dl vs genai",
+      "what is generative ai",
+      "deep learning explained",
+      "ai for full stack developers",
+      "llm vs ml"
+    ],
+    "searchIntent": "Informational / Conceptual",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "machine-learning",
+      "deep-learning",
+      "generative-ai",
+      "llm",
+      "ai"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/machine-learning-vs-deep-learning-vs-generative-ai",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "Machine Learning vs Deep Learning vs Generative AI Explained"
+    },
+    "wordCount": 339,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "The Nested Hierarchy: AI -> ML -> Deep Learning -> GenAI",
+        "content": "Developers often hear these terms used interchangeably, but they form concentric subsets:\n- **Artificial Intelligence (AI):** Any system that performs tasks requiring human-like intelligence.\n- **Machine Learning (ML):** Algorithms that learn patterns from structured data without explicit if/else rules (e.g., fraud detection, churn prediction).\n- **Deep Learning (DL):** A subset of ML using multi-layer neural networks on large unstructured datasets (images, audio, text).\n- **Generative AI (GenAI):** Deep learning models (like Transformers / LLMs and diffusion models) that generate brand-new text, code, images, or audio."
+      },
+      {
+        "title": "Practical Comparison for Software Engineers",
+        "content": "| Dimension | Traditional ML | Deep Learning | Generative AI (LLMs) |\n| :--- | :--- | :--- | :--- |\n| **Best Data Type** | Tabular (CSV, SQL) | Images, Audio, Video | Text, Code, Multimodal |\n| **Typical Models** | Random Forest, XGBoost | CNNs, ResNet, RNNs | GPT, Claude, Gemini, Llama |\n| **Common App Use** | Price prediction, spam filter | Face recognition, OCR | Chatbots, RAG search, AI agents |\n| **Compute Needed** | CPU-friendly | GPU training | API calls or GPU inference |"
+      },
+      {
+        "title": "When to Use Each in Production",
+        "content": "Don't use an expensive LLM when a 10ms SQL query or lightweight ML classifier solves the problem:\n- **Use Traditional ML** for structured scoring (lead scoring, anomaly detection).\n- **Use Deep Learning** for computer vision or speech transcription.\n- **Use Generative AI** for summarizing support tickets, semantic RAG search, and conversational assistants."
+      },
+      {
+        "title": "Next Steps & Internal Links",
+        "content": "Ready to build with GenAI? Read [How to Build AI Agents Using Python and LLM APIs](/blog/how-to-build-ai-agents-using-python-and-llm-apis) and [RAG Explained](/blog/rag-explained-build-ai-document-chatbot-vector-databases)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Is Generative AI a replacement for Machine Learning?**\n> **A:** No. GenAI excels at unstructured text and generation, while tabular ML models like XGBoost remain faster, cheaper, and more accurate for structured numeric predictions.\n\n**Q2: Do Full-Stack Developers need heavy math to integrate Generative AI?**\n> **A:** For application integration (APIs, RAG, tool calling, prompt engineering), strong backend and API skills matter far more than calculus.\n\n**Q3: What architecture powers modern LLMs?**\n> **A:** Most modern Large Language Models are built on the Transformer neural network architecture."
+      }
+    ]
+  },
+  {
+    "id": "how-to-build-ai-agents-using-python-and-llm-apis",
+    "slug": "how-to-build-ai-agents-using-python-and-llm-apis",
+    "title": "How to Build AI Agents Using Python and LLM APIs",
+    "metaTitle": "Build AI Agents Using Python and LLM APIs (2027)",
+    "metaDescription": "Learn how AI agents work under the hood and build a tool-calling Python AI agent using structured function calling and safe execution loops.",
+    "shortDescription": "Understand the ReAct / tool-calling agent loop and build a clean Python AI agent with structured tools and iteration guardrails.",
+    "primaryKeyword": "how to build ai agents using python and llm apis",
+    "secondaryKeywords": [
+      "python ai agent tutorial",
+      "llm tool calling python",
+      "build ai agent from scratch",
+      "openai function calling",
+      "autonomous ai agents"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "ai-agents",
+      "python",
+      "llm",
+      "openai",
+      "backend"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-build-ai-agents-using-python-and-llm-apis",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "How to Build AI Agents Using Python and LLM APIs"
+    },
+    "wordCount": 362,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "What Makes an AI Agent Different from a Chatbot?",
+        "content": "A standard chatbot takes one prompt and returns one text reply. An **AI Agent** runs in a loop: it reasons about a goal, decides which **tool/function** to call (database lookup, API fetch, calculator), observes the tool output, and repeats until the task is solved."
+      },
+      {
+        "title": "Working Tool-Calling Agent in Python",
+        "content": "Below is a minimal, production-safe tool-calling loop with a `MAX_STEPS` guardrail so the agent can never loop infinitely:\n\n```python\nimport json\nimport os\nfrom openai import OpenAI\n\nclient = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])\n\ndef get_order_status(order_id: str) -> str:\n    # Replace with real MongoDB/SQL lookup\n    mock_db = {\"ORD-101\": \"Shipped - Arriving Tomorrow\", \"ORD-102\": \"Processing\"}\n    return json.dumps({\"order_id\": order_id, \"status\": mock_db.get(order_id, \"Not found\")})\n\nTOOLS = [\n    {\n        \"type\": \"function\",\n        \"function\": {\n            \"name\": \"get_order_status\",\n            \"description\": \"Look up the live shipping status of an e-commerce order ID.\",\n            \"parameters\": {\n                \"type\": \"object\",\n                \"properties\": {\"order_id\": {\"type\": \"string\"}},\n                \"required\": [\"order_id\"],\n            },\n        },\n    }\n]\n\ndef run_agent(user_query: str, max_steps: int = 4) -> str:\n    messages = [\n        {\"role\": \"system\", \"content\": \"You are a helpful support agent. Use tools when needed.\"},\n        {\"role\": \"user\", \"content\": user_query},\n    ]\n\n    for _ in range(max_steps):\n        resp = client.chat.completions.create(model=\"gpt-4o-mini\", messages=messages, tools=TOOLS)\n        msg = resp.choices[0].message\n        messages.append(msg)\n\n        if not msg.tool_calls:\n            return msg.content or \"\"\n\n        for call in msg.tool_calls:\n            args = json.loads(call.function.arguments)\n            result = get_order_status(**args)\n            messages.append({\"role\": \"tool\", \"tool_call_id\": call.id, \"content\": result})\n\n    return \"Reached step limit without final answer.\"\n```"
+      },
+      {
+        "title": "Common Mistakes & Production Guardrails",
+        "content": "### Essential Guardrails\n1. **Max Iterations:** Always enforce `max_steps` to cap latency and API spend.\n2. **Allowlisted Tools Only:** Never expose raw `eval()` or arbitrary shell execution without sandboxing.\n3. **Structured JSON Validation:** Validate tool arguments (e.g., with Pydantic) before touching your database.\n\n### Related Guides\n- Pair agents with knowledge retrieval in [RAG Explained](/blog/rag-explained-build-ai-document-chatbot-vector-databases).\n- Official Docs: [OpenAI Function Calling](https://platform.openai.com/docs/guides/function-calling)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Do I need a heavy agent framework to build my first AI agent?**\n> **A:** No. Writing a clean 30-line tool-calling loop with the official SDK gives you full control over errors, retries, and costs.\n\n**Q2: How do I prevent an AI agent from running forever?**\n> **A:** Always cap the agent loop with a `max_steps` counter and strict request timeouts.\n\n**Q3: Can AI agents query MongoDB or REST APIs safely?**\n> **A:** Yes—expose narrow, read-only or schema-validated functions rather than raw database query strings."
+      }
+    ]
+  },
+  {
+    "id": "rag-explained-build-ai-document-chatbot-vector-databases",
+    "slug": "rag-explained-build-ai-document-chatbot-vector-databases",
+    "title": "RAG Explained: Build an AI Document Chatbot Using Vector Databases",
+    "metaTitle": "RAG Explained: Build an AI Document Chatbot (2027)",
+    "metaDescription": "Learn Retrieval-Augmented Generation (RAG) architecture, chunking, embeddings, and vector search to build an accurate AI document chatbot.",
+    "shortDescription": "Master Retrieval-Augmented Generation (RAG): document chunking, vector embeddings, similarity search, and grounded LLM prompts.",
+    "primaryKeyword": "rag explained vector database chatbot",
+    "secondaryKeywords": [
+      "retrieval augmented generation tutorial",
+      "ai document chatbot",
+      "vector database pinecone",
+      "embeddings openai",
+      "reduce llm hallucinations"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "AI, Python & AI Agents",
+    "tags": [
+      "rag",
+      "vector-database",
+      "pinecone",
+      "embeddings",
+      "ai"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/rag-explained-build-ai-document-chatbot-vector-databases",
+    "featuredImage": {
+      "url": "/images/2027-ai-python.webp",
+      "alt": "RAG Explained: Build an AI Document Chatbot Using Vector Databases"
+    },
+    "wordCount": 382,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why RAG Solves LLM Hallucinations",
+        "content": "Large Language Models do not know your private company docs, product catalog, or recent updates. **Retrieval-Augmented Generation (RAG)** solves this by:\n1. Splitting your documents into clean text chunks.\n2. Converting each chunk into a numeric **embedding vector**.\n3. Storing vectors in a **Vector Database** (Pinecone, pgvector, Qdrant, MongoDB Atlas Vector Search).\n4. At query time, retrieving the top-K matching chunks and passing them into the LLM prompt as grounded context."
+      },
+      {
+        "title": "Step-by-Step Python RAG Pipeline Example",
+        "content": "```python\nimport math\nfrom typing import List, Tuple\n\ndef cosine_similarity(a: List[float], b: List[float]) -> float:\n    dot = sum(x * y for x, y in zip(a, b))\n    norm_a = math.sqrt(sum(x * x for x in a))\n    norm_b = math.sqrt(sum(y * y for y in b))\n    return dot / (norm_a * norm_b + 1e-9)\n\ndef chunk_text(text: str, chunk_size: int = 500, overlap: int = 80) -> List[str]:\n    chunks = []\n    start = 0\n    while start < len(text):\n        chunks.append(text[start : start + chunk_size])\n        start += chunk_size - overlap\n    return chunks\n\n# In production, generate embeddings with OpenAI text-embedding-3-small\n# and store in Pinecone, Qdrant, or MongoDB Atlas Vector Search.\n```\n\n### Prompt Template for Grounded Answers\n```text\nAnswer ONLY using the provided context. If the answer is not in the context, say \"I don't have that information.\"\nContext:\n{retrieved_chunks}\nQuestion: {user_question}\n```"
+      },
+      {
+        "title": "Common Mistakes & Best Practices",
+        "content": "### Common RAG Mistakes\n- **Bad Chunk Size:** Chunks that are too small lose context; chunks that are too large dilute similarity scores. Start with `400–600` tokens and `15%` overlap.\n- **No Metadata Filtering:** Always store `source_url`, `category`, and `tenant_id` metadata so you can filter before vector search.\n\n### Related Reading\n- See [AI Search Optimization in MERN](/blog/ai-search-optimization-in-mern-a-realworld-implementation-guide) and [How to Build AI Agents](/blog/how-to-build-ai-agents-using-python-and-llm-apis)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: When should I choose RAG over fine-tuning an LLM?**\n> **A:** Use RAG whenever your knowledge changes frequently or you need citations back to exact source documents. Fine-tuning is for style or narrow task behavior, not factual memory.\n\n**Q2: Which vector database works best with a MERN stack?**\n> **A:** MongoDB Atlas Vector Search lets you keep operational data and vector indexes in one database, while Pinecone and Qdrant are great dedicated vector stores.\n\n**Q3: How do I evaluate RAG quality?**\n> **A:** Measure retrieval recall (did top-K include the right chunk?) and groundedness (did the answer stay faithful to the retrieved context?)."
+      }
+    ]
+  },
+  {
+    "id": "top-50-reactjs-interview-questions-and-answers-2027",
+    "slug": "top-50-reactjs-interview-questions-and-answers-2027",
+    "title": "Top 50 React.js Interview Questions and Answers for 2027",
+    "metaTitle": "Top 50 React.js Interview Questions & Answers (2027)",
+    "metaDescription": "Prepare for 2027 frontend interviews with 50 React.js questions and concise answers covering Hooks, Fiber, SSR, RSC, state, and performance.",
+    "shortDescription": "Comprehensive React.js interview preparation covering fundamentals, Hooks, rendering internals, Next.js Server Components, and performance.",
+    "primaryKeyword": "top 50 reactjs interview questions and answers 2027",
+    "secondaryKeywords": [
+      "react interview questions 2027",
+      "react hooks interview questions",
+      "react server components interview",
+      "frontend developer interview prep",
+      "reactjs qa"
+    ],
+    "searchIntent": "Informational / Interview Prep",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "react",
+      "interview",
+      "javascript",
+      "frontend",
+      "2027"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/top-50-reactjs-interview-questions-and-answers-2027",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "Top 50 React.js Interview Questions and Answers for 2027"
+    },
+    "wordCount": 1167,
+    "readingTime": "6 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Core React Fundamentals (Q1–Q15)",
+        "content": "1. **What is the Virtual DOM?** An in-memory lightweight representation of the real DOM that React diffs during reconciliation to minimize costly browser DOM mutations.\n2. **What is React Fiber?** React's reconciliation engine that breaks rendering work into interruptible units so high-priority updates (typing, clicks) stay responsive.\n3. **Props vs State?** Props are read-only inputs passed from parent to child; state is mutable data owned and updated by the component itself.\n4. **Why are `key` props critical in lists?** Stable unique keys (like database IDs, never array indexes for dynamic lists) help React track moved, added, or deleted items accurately.\n5. **Controlled vs Uncontrolled components?** Controlled inputs derive their value from React state; uncontrolled inputs rely on DOM refs (`useRef`).\n6. **What is JSX?** Syntax sugar compiled into `React.createElement` / `jsx()` calls.\n7. **What are Fragments (`<></>`)?** Group multiple elements without adding extra wrapper `<div>` nodes to the DOM.\n8. **What is Prop Drilling and how do you avoid it?** Passing props through intermediate components that don't need them; solved via Context API, Zustand/Redux, or component composition.\n9. **What is Lifting State Up?** Moving shared state to the closest common ancestor so sibling components stay synchronized.\n10. **What are Error Boundaries?** Class components (using `getDerivedStateFromError` / `componentDidCatch`) that catch render errors in child trees and show fallback UI.\n11. **What is `React.StrictMode`?** A dev-only check that double-invokes renders and effects to surface impure components and missing effect cleanups.\n12. **What are Synthetic Events?** Cross-browser wrappers around native browser events with a consistent API.\n13. **What is Portals (`createPortal`)?** Renders children into a DOM node outside the parent hierarchy (ideal for modals and tooltips).\n14. **Difference between `Element` and `Component`?** A component is a function/class; an element is the plain object returned when rendering it.\n15. **When does a React component re-render?** On state updates, parent re-renders, or consumed Context value changes."
+      },
+      {
+        "title": "React Hooks & Effects (Q16–Q30)",
+        "content": "16. **Rules of Hooks?** Call hooks only at the top level (never inside loops/conditions) and only inside React functions or custom hooks.\n17. **How does `useState` batch updates?** React 18+ batches state updates across events, timeouts, and promises automatically; use functional updates `setCount(c => c + 1)` when depending on previous state.\n18. **When does `useEffect` cleanup run?** Before the effect re-runs on dependency change and when the component unmounts.\n19. **`useEffect` vs `useLayoutEffect`?** `useEffect` runs asynchronously after paint; `useLayoutEffect` runs synchronously before browser paint (use for DOM measurements to avoid flicker).\n20. **`useMemo` vs `useCallback`?** `useMemo` caches a computed value; `useCallback` caches a function reference to prevent breaking `React.memo` children.\n21. **What is `useRef` used for?** Accessing DOM nodes directly and storing mutable values across renders without triggering re-renders.\n22. **When prefer `useReducer` over `useState`?** When state transitions are complex, interrelated, or follow finite state machine actions.\n23. **How do Custom Hooks work?** Functions starting with `use` that encapsulate reusable stateful logic (e.g., `useDebounce`, `useFetch`).\n24. **What causes infinite loops in `useEffect`?** Updating a state variable inside `useEffect` that is also in its dependency array without a guard.\n25. **What is `useId`?** Generates unique, hydration-safe IDs for accessibility attributes (`htmlFor`, `aria-describedby`).\n26. **What is `useTransition`?** Marks state updates as non-urgent so typing/UI stays responsive while heavy lists re-render.\n27. **What is `useDeferredValue`?** Defers re-rendering a non-urgent value until urgent UI updates finish.\n28. **How do you fetch data safely in `useEffect`?** Use `AbortController` in cleanup to cancel stale requests and avoid race conditions.\n29. **Does Context replace Redux?** Context is great for low-frequency theme/auth data; high-frequency state benefits from Redux Toolkit or Zustand.\n30. **Why avoid `useEffect` for derived state?** Compute derived values directly during render instead of syncing extra state in an effect."
+      },
+      {
+        "title": "Performance, SSR, Next.js & Architecture (Q31–Q50)",
+        "content": "31. **How does `React.memo` work?** Shallow-compares props and skips re-rendering if props didn't change.\n32. **Code Splitting with `React.lazy` & `Suspense`?** Loads heavy components on demand to shrink initial JS bundles.\n33. **List Virtualization?** Rendering only visible rows (e.g. `react-window`) for 10,000+ item tables.\n34. **CSR vs SSR vs SSG vs ISR?** Client rendering runs in browser; SSR renders HTML per request; SSG builds HTML at build time; ISR refreshes static pages on a schedule/revalidation.\n35. **What are React Server Components (RSC)?** Components that execute exclusively on the server, never ship JS to the browser, and can query databases directly.\n36. **What causes Hydration Mismatch?** Server HTML differing from initial client render (e.g., using `Date.now()`, `Math.random()`, or `window` directly in render).\n37. **How to optimize Core Web Vitals in React?** Minimize client JS, use `next/image` with explicit dimensions, preload hero assets, and avoid layout shifts.\n38. **Debouncing vs Throttling?** Debounce waits until input pauses (search bars); throttle limits execution to once per interval (scroll handlers).\n39. **How do you prevent XSS in React?** React escapes JSX text automatically; sanitize any HTML passed to `dangerouslySetInnerHTML` with DOMPurify.\n40. **Server State vs Client State?** Server state (cached API data via TanStack Query/SWR) handles caching/refetching; client state handles UI modals/themes.\n41. **What is `useOptimistic` / Optimistic UI?** Updating UI immediately on user action while the server request completes, rolling back on error.\n42. **How does `flushSync` work?** Forces React to flush DOM updates synchronously (use sparingly).\n43. **What is Tree Shaking?** Eliminating unused exports during bundling (prefer named ES module imports).\n44. **How do you test React components?** React Testing Library (testing user-visible behavior) + Vitest/Jest + Playwright for E2E.\n45. **How do you structure a scalable React codebase?** Feature-based folders (`features/auth`, `features/cart`) with shared `components/ui` and `lib/`.\n46. **How to handle authentication tokens in React?** Prefer `httpOnly` cookies managed by the backend over `localStorage` for XSS protection.\n47. **What is `Suspense` for data fetching?** Declaratively shows a loading fallback while async children resolve.\n48. **How do you profile slow React renders?** Use React DevTools Profiler Flamegraph and highlight updates to spot wasted renders.\n49. **What is `useSyncExternalStore`?** Safely subscribes React to external mutable stores (like `window.matchMedia` or Redux) without tearing.\n50. **How do you debug memory leaks in React?** Clean up `setInterval`, WebSockets, and `window.addEventListener` inside `useEffect` return callbacks."
+      },
+      {
+        "title": "Practice Code & Related Guides",
+        "content": "```jsx\n// Clean debounced search hook often asked in live React interviews\nimport { useState, useEffect } from \"react\";\n\nexport function useDebounce(value, delay = 300) {\n  const [debounced, setDebounced] = useState(value);\n  useEffect(() => {\n    const id = setTimeout(() => setDebounced(value), delay);\n    return () => clearTimeout(id);\n  }, [value, delay]);\n  return debounced;\n}\n```\n\n- Deep dive into hooks: [React Hooks Explained with Real-World Examples](/blog/react-hooks-explained-with-real-world-examples).\n- Next step: [How to Optimize React Application Performance in 2027](/blog/how-to-optimize-react-application-performance-2027)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Are React Server Components asked in 2027 interviews?**\n> **A:** Yes—especially for Next.js roles, interviewers expect you to know the boundary between Server Components and `\"use client\"` components.\n\n**Q2: Should I still learn Redux if Zustand and React Query exist?**\n> **A:** Yes. Redux Toolkit remains widely used in enterprise codebases, while TanStack Query and Zustand are common in modern apps.\n\n**Q3: What is the best way to prepare for a React machine coding round?**\n> **A:** Build a debounced search table, an accordion, and a paginated filterable list from scratch without external UI libraries."
+      }
+    ]
+  },
+  {
+    "id": "top-40-nodejs-interview-questions-experienced-developers-2027",
+    "slug": "top-40-nodejs-interview-questions-experienced-developers-2027",
+    "title": "Top 40 Node.js Interview Questions for Experienced Developers in 2027",
+    "metaTitle": "Top 40 Node.js Interview Questions (Experienced 2027)",
+    "metaDescription": "40 senior-level Node.js interview questions and answers covering Event Loop phases, Streams, Worker Threads, Clustering, Memory Leaks, and Security.",
+    "shortDescription": "Master senior Node.js backend interviews: event loop internals, backpressure, clustering, caching, and production diagnostics.",
+    "primaryKeyword": "nodejs interview questions for experienced developers 2027",
+    "secondaryKeywords": [
+      "senior nodejs interview questions",
+      "nodejs event loop interview",
+      "nodejs streams backpressure",
+      "pm2 cluster interview",
+      "backend interview prep"
+    ],
+    "searchIntent": "Informational / Interview Prep",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "nodejs",
+      "interview",
+      "backend",
+      "architecture",
+      "2027"
+    ],
+    "difficulty": "Advanced",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/top-40-nodejs-interview-questions-experienced-developers-2027",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "Top 40 Node.js Interview Questions for Experienced Developers in 2027"
+    },
+    "wordCount": 878,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Event Loop, Concurrency & Internals (Q1–Q15)",
+        "content": "1. **Explain the Node.js Event Loop phases:** Timers (`setTimeout`) → Pending Callbacks → Idle/Prepare → Poll (I/O) → Check (`setImmediate`) → Close Callbacks.\n2. **`process.nextTick` vs `Promise.then` (Microtasks) vs `setImmediate`?** `nextTick` runs immediately after the current operation before other microtasks; `Promise` microtasks drain next; `setImmediate` runs in the Check phase.\n3. **What runs on libuv's thread pool?** File system I/O, DNS `lookup`, `crypto` hashing (pbkdf2/scrypt), and `zlib` compression (default 4 threads via `UV_THREADPOOL_SIZE`). Network sockets use OS async primitives directly.\n4. **How does Node.js handle 10,000+ concurrent connections on one thread?** Non-blocking I/O multiplexed by OS kernel mechanisms (epoll on Linux, kqueue on macOS).\n5. **What blocks the Event Loop?** Synchronous `fs.*Sync`, heavy JSON parsing of huge payloads, ReDoS regexes, and CPU-bound loops.\n6. **Worker Threads vs Child Processes vs Cluster?** Cluster forks full Node processes sharing a port for HTTP scaling; Worker Threads share memory (`SharedArrayBuffer`) for CPU tasks; Child Processes run external binaries.\n7. **What are Streams and Backpressure?** Streams process chunks incrementally; backpressure pauses the readable stream when the writable stream's buffer is full (`stream.pipeline()`).\n8. **Why prefer `stream.pipeline()` over `.pipe()`?** `pipeline()` properly forwards errors and destroys streams on failure to prevent memory leaks.\n9. **What is `Buffer` in Node.js?** Fixed-size raw binary memory allocated outside V8's heap.\n10. **CommonJS (`require`) vs ES Modules (`import`)?** CJS loads synchronously at runtime; ESM is statically analyzable, supports top-level `await`, and enables tree shaking.\n11. **What is EventEmitter memory leak warning?** Exceeding 10 listeners on an emitter usually indicates unremoved listeners per request.\n12. **How does `AsyncLocalStorage` work?** Propagates request-scoped context (like `requestId` or `userId`) across async calls without passing arguments everywhere.\n13. **What is graceful shutdown?** Stopping new connections (`server.close()`), draining in-flight requests, and closing DB/Redis pools on `SIGTERM`.\n14. **How to diagnose high event-loop lag?** Measure with `perf_hooks.monitorEventLoopDelay()` and capture CPU profiles (`--prof` / clinic.js).\n15. **What is V8 garbage collection?** Generational GC (Scavenge for young generation, Mark-Sweep-Compact for old generation)."
+      },
+      {
+        "title": "APIs, Databases, Security & Scaling (Q16–Q40)",
+        "content": "16. **How do you prevent SQL/NoSQL Injection?** Use parameterized queries in SQL and sanitize/validate input types (Zod/Joi) in MongoDB so `$gt`/`$ne` objects cannot be injected.\n17. **JWT Access vs Refresh Token rotation?** Short-lived access tokens (15m) + rotating refresh tokens stored hashed in DB/Redis or `httpOnly` cookies.\n18. **How to prevent Prototype Pollution?** Avoid merging untrusted JSON directly into objects; validate schemas and ignore `__proto__`, `constructor`, `prototype`.\n19. **Rate Limiting in distributed Node.js?** Store counters in Redis (sliding window or token bucket) so limits apply across all cluster workers.\n20. **Idempotency in Payment/Order APIs?** Require an `Idempotency-Key` header stored in Redis/DB to prevent duplicate charges on retries.\n21. **How does N+1 query problem occur in Node?** Fetching a list of N items and running a separate DB query inside a loop for each item; fix with `$in`, `$lookup`, or SQL `JOIN`.\n22. **Connection pooling best practices?** Reuse a single MongoClient/MySQL pool per process rather than opening/closing connections per request.\n23. **How do you handle unhandled rejections?** Log structured errors, alert monitoring, and exit gracefully via PM2/Docker restart rather than continuing in a corrupted state.\n24. **CORS preflight (`OPTIONS`) explained?** Browsers send an `OPTIONS` check before non-simple cross-origin requests; backend must reply with allowed origins/methods/headers.\n25. **Helmet & Security Headers?** Sets `X-Content-Type-Options`, `X-Frame-Options`, HSTS, and disables `X-Powered-By`.\n26. **Caching strategies in Node + Redis?** Cache-aside (read cache → miss → DB → populate cache with TTL) and event-driven invalidation on writes.\n27. **Preventing Cache Stampede?** Use single-flight locks or staggered TTL jitter when hot keys expire.\n28. **Handling large file uploads without OOM?** Stream uploads directly with `multer` / `busboy` to S3/Cloudinary instead of buffering in RAM.\n29. **PM2 Cluster Mode vs Fork Mode?** Cluster mode runs `N` workers across CPU cores with zero-downtime `pm2 reload`.\n30. **Horizontal vs Vertical Scaling?** Vertical adds CPU/RAM to one box; horizontal runs stateless Node instances behind an Nginx/cloud load balancer.\n31. **Circuit Breaker pattern?** Fails fast when a downstream API is down to prevent cascading timeouts.\n32. **Structured Logging?** Output JSON logs (Pino/Winston) with `correlationId` for centralized log querying.\n33. **Health Checks (`/health` vs `/ready`)?** Liveness confirms process is alive; readiness confirms DB and Redis connections are healthy.\n34. **ReDoS Prevention?** Avoid nested quantifiers in regexes and cap input string lengths.\n35. **Zero-downtime deployments?** Rolling updates or `pm2 reload` combined with graceful `SIGTERM` handling.\n36. **WebSockets scaling across multiple Node servers?** Use a Redis Pub/Sub adapter (`@socket.io/redis-adapter`) to broadcast events across instances.\n37. **Memory leak debugging in production?** Compare two heap snapshots taken minutes apart and inspect retained closures/caches.\n38. **Why use `NODE_ENV=production`?** Disables dev stack traces and enables Express view/template caching.\n39. **Pagination for huge collections?** Cursor/keyset pagination (`_id > lastId`) instead of `skip()` for O(log N) performance.\n40. **Microservices vs Modular Monolith?** Start with a clean modular monolith; extract services only when scaling or team boundaries demand it."
+      },
+      {
+        "title": "Related Deep-Dive Guides",
+        "content": "- [PM2 Cluster Mode vs Fork Mode](/blog/pm2-cluster-mode-vs-fork-mode-performance-guide)\n- [Redis Caching in Node.js](/blog/redis-caching-in-nodejs-complete-practical-guide)\n- [JWT Authentication in Node.js with Access and Refresh Tokens](/blog/jwt-authentication-in-nodejs-access-refresh-tokens)"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: What is the #1 topic senior Node.js interviewers test?**\n> **A:** Event loop blocking, asynchronous error handling, streams/memory management, and scaling stateful vs stateless services.\n\n**Q2: Should I use `console.log` in production Node.js APIs?**\n> **A:** Prefer a fast structured logger like Pino, as synchronous or unformatted logs hurt throughput and observability."
+      }
+    ]
+  },
+  {
+    "id": "mern-stack-developer-roadmap-2027-beginner-to-job-ready",
+    "slug": "mern-stack-developer-roadmap-2027-beginner-to-job-ready",
+    "title": "MERN Stack Developer Roadmap 2027: Beginner to Job Ready",
+    "metaTitle": "MERN Stack Developer Roadmap 2027 (Job-Ready Guide)",
+    "metaDescription": "Step-by-step 2027 MERN Stack roadmap: HTML/CSS, JavaScript, React, Next.js, Node.js, Express, MongoDB, TypeScript, Redis, Docker, and portfolio projects.",
+    "shortDescription": "A realistic, ordered MERN Stack learning roadmap from fundamentals to production deployment, interview prep, and portfolio projects.",
+    "primaryKeyword": "mern stack developer roadmap 2027",
+    "secondaryKeywords": [
+      "mern stack roadmap",
+      "how to become mern stack developer",
+      "full stack roadmap 2027",
+      "nextjs mern roadmap",
+      "web developer roadmap"
+    ],
+    "searchIntent": "Informational / Career Guide",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "mern",
+      "roadmap",
+      "career",
+      "nextjs",
+      "2027"
+    ],
+    "difficulty": "Beginner",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/mern-stack-developer-roadmap-2027-beginner-to-job-ready",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "MERN Stack Developer Roadmap 2027: Beginner to Job Ready"
+    },
+    "wordCount": 265,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Phase 1: Web & JavaScript Foundations (Weeks 1–4)",
+        "content": "Before touching frameworks, build rock-solid fundamentals:\n- **HTML5 & Semantic Markup:** Landmarks, forms, accessibility, SEO basics.\n- **CSS3 & Tailwind CSS:** Flexbox, CSS Grid, responsive mobile-first layouts.\n- **Modern JavaScript (ES6+):** Closures, `this`, prototypes, array methods (`map`, `filter`, `reduce`), Promises, `async/await`, and `fetch`."
+      },
+      {
+        "title": "Phase 2: React.js & Next.js Frontend (Weeks 5–10)",
+        "content": "- **React 18+:** Components, JSX, `useState`, `useEffect`, `useRef`, custom hooks, Context API.\n- **TypeScript:** Interfaces, union types, generics, typing API responses.\n- **Next.js (App Router):** Server vs Client Components, SSR/SSG, dynamic routes, Metadata API, image optimization."
+      },
+      {
+        "title": "Phase 3: Node.js, Express.js & MongoDB Backend (Weeks 11–16)",
+        "content": "- **Node.js & Express:** REST API routing, middleware, error handling, Zod validation, rate limiting.\n- **MongoDB & Mongoose:** Schema modeling, relations (embedding vs referencing), aggregation pipelines, compound indexes.\n- **Authentication & Security:** JWT access/refresh tokens, `httpOnly` cookies, bcrypt password hashing, RBAC."
+      },
+      {
+        "title": "Phase 4: Production Engineering, DevOps & AI Integrations (Weeks 17–22)",
+        "content": "What separates a job-ready Full-Stack Engineer from tutorial clones:\n- **Redis Caching:** Speeding up hot queries and implementing rate limits.\n- **Deployment:** Docker Compose, Ubuntu VPS, Nginx reverse proxy, PM2 cluster mode, SSL.\n- **AI Features:** Integrating OpenAI/LLM APIs and RAG search securely on the backend.\n- **Portfolio Projects:** Build 3 original production apps (see [10 Best MERN Stack Projects for 2027](/blog/10-best-mern-stack-projects-for-portfolio-2027) and [my live portfolio](/work))."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Is MERN Stack still in demand in 2027?**\n> **A:** Yes—especially when paired with TypeScript, Next.js SSR, Redis caching, and cloud deployment skills.\n\n**Q2: How long does it take to become job-ready in MERN?**\n> **A:** With consistent daily coding and 2–3 original deployed projects, most learners become interview-ready in 5–7 months.\n\n**Q3: Should I learn TypeScript as a MERN developer?**\n> **A:** Yes. Most production React, Next.js, and Node.js teams expect TypeScript proficiency."
+      }
+    ]
+  },
+  {
+    "id": "javascript-coding-interview-questions-with-solutions-2027",
+    "slug": "javascript-coding-interview-questions-with-solutions-2027",
+    "title": "JavaScript Coding Interview Questions with Solutions for 2027",
+    "metaTitle": "JavaScript Coding Interview Questions & Solutions (2027)",
+    "metaDescription": "Practice real JavaScript coding interview questions with clean solutions: debounce, deep clone, Promise.all polyfill, flatten array, and LRU cache.",
+    "shortDescription": "Hands-on JavaScript coding problems frequently asked in frontend and MERN interviews, complete with clean implementations and edge-case notes.",
+    "primaryKeyword": "javascript coding interview questions with solutions 2027",
+    "secondaryKeywords": [
+      "javascript coding questions",
+      "debounce implementation js",
+      "promise all polyfill",
+      "deep clone javascript",
+      "js interview prep"
+    ],
+    "searchIntent": "Informational / Interview Prep",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "javascript",
+      "interview",
+      "coding",
+      "algorithms",
+      "2027"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/javascript-coding-interview-questions-with-solutions-2027",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "JavaScript Coding Interview Questions with Solutions for 2027"
+    },
+    "wordCount": 235,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "1. Implement Debounce",
+        "content": "```javascript\nfunction debounce(fn, delay = 300) {\n  let timerId;\n  return function (...args) {\n    clearTimeout(timerId);\n    timerId = setTimeout(() => fn.apply(this, args), delay);\n  };\n}\n```"
+      },
+      {
+        "title": "2. Flatten a Nested Array (Without .flat)",
+        "content": "```javascript\nfunction flattenArray(arr) {\n  const result = [];\n  for (const item of arr) {\n    if (Array.isArray(item)) {\n      result.push(...flattenArray(item));\n    } else {\n      result.push(item);\n    }\n  }\n  return result;\n}\nconsole.log(flattenArray([1, [2, [3, 4]], 5])); // [1, 2, 3, 4, 5]\n```"
+      },
+      {
+        "title": "3. Implement Promise.all Polyfill",
+        "content": "```javascript\nfunction promiseAll(tasks) {\n  return new Promise((resolve, reject) => {\n    if (tasks.length === 0) return resolve([]);\n    const results = new Array(tasks.length);\n    let completed = 0;\n\n    tasks.forEach((task, index) => {\n      Promise.resolve(task)\n        .then((val) => {\n          results[index] = val;\n          completed += 1;\n          if (completed === tasks.length) resolve(results);\n        })\n        .catch(reject);\n    });\n  });\n}\n```"
+      },
+      {
+        "title": "4. Deep Clone an Object (Handling Arrays & Dates)",
+        "content": "```javascript\nfunction deepClone(value, seen = new WeakMap()) {\n  if (value === null || typeof value !== \"object\") return value;\n  if (value instanceof Date) return new Date(value.getTime());\n  if (seen.has(value)) return seen.get(value);\n\n  const copy = Array.isArray(value) ? [] : {};\n  seen.set(value, copy);\n  for (const key of Object.keys(value)) {\n    copy[key] = deepClone(value[key], seen);\n  }\n  return copy;\n}\n```\n\nAlso check [JavaScript Promises vs Async/Await](/blog/javascript-promises-vs-async-await-practical-guide)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why do interviewers ask for Promise.all or debounce polyfills?**\n> **A:** They test closures, `this` binding, async control flow, and edge-case thinking in 15 minutes.\n\n**Q2: Is `structuredClone()` available in modern browsers and Node.js?**\n> **A:** Yes, `structuredClone()` is built into modern Node.js and browsers, though interviewers still ask for custom recursive clones to test fundamentals."
+      }
+    ]
+  },
+  {
+    "id": "top-25-mongodb-interview-questions-and-answers",
+    "slug": "top-25-mongodb-interview-questions-and-answers",
+    "title": "Top 25 MongoDB Interview Questions and Answers",
+    "metaTitle": "Top 25 MongoDB Interview Questions & Answers",
+    "metaDescription": "25 essential MongoDB interview questions and answers covering indexes, aggregation pipelines, sharding, replica sets, transactions, and schema design.",
+    "shortDescription": "Prepare for MERN and backend interviews with 25 clear MongoDB questions covering data modeling, indexing, aggregation, and scaling.",
+    "primaryKeyword": "top 25 mongodb interview questions and answers",
+    "secondaryKeywords": [
+      "mongodb interview questions",
+      "mongoose interview questions",
+      "mongodb aggregation interview",
+      "mongodb indexing interview",
+      "nosql interview"
+    ],
+    "searchIntent": "Informational / Interview Prep",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "mongodb",
+      "database",
+      "interview",
+      "mern",
+      "backend"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/top-25-mongodb-interview-questions-and-answers",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "Top 25 MongoDB Interview Questions and Answers"
+    },
+    "wordCount": 534,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Schema Design & Core Concepts (Q1–Q12)",
+        "content": "1. **What is BSON?** Binary JSON supporting extra types like `ObjectId`, `Date`, and `Decimal128`.\n2. **Embedding vs Referencing?** Embed tightly coupled bounded subdocuments (like order items); reference unbounded or shared entities (like users or reviews).\n3. **What is an `ObjectId`?** A 12-byte identifier containing a 4-byte timestamp, 5-byte random value, and 3-byte incrementing counter.\n4. **How does MongoDB handle ACID transactions?** Multi-document ACID transactions are supported on Replica Sets and Sharded Clusters via `session.withTransaction()`.\n5. **What is a Replica Set?** A group of `mongod` processes (1 Primary + Secondaries) providing high availability and automatic failover.\n6. **What is Sharding?** Horizontal partitioning of large collections across multiple servers using a shard key.\n7. **How do you choose a Shard Key?** High cardinality, low frequency, and non-monotonic distribution to avoid hot shards.\n8. **What is `lean()` in Mongoose?** Returns plain JS objects instead of heavy Mongoose Documents, reducing memory and speeding up read APIs.\n9. **What is Write Concern?** Controls how many replica members must acknowledge a write (`w: \"majority\"`).\n10. **What is Read Preference?** Routes reads to `primary`, `secondaryPreferred`, etc.\n11. **What is a Capped Collection?** Fixed-size circular collection that overwrites oldest documents automatically.\n12. **How do you prevent NoSQL injection?** Validate request payloads with Zod/Joi so unexpected `$ne` or `$gt` operator objects are rejected."
+      },
+      {
+        "title": "Indexing & Aggregation (Q13–Q25)",
+        "content": "13. **What is a Compound Index & ESR Rule?** Index on multiple fields ordered by **Equality → Sort → Range** for optimal query plans.\n14. **What is a Covered Query?** A query satisfied completely from an index without reading collection documents (`totalDocsExamined: 0`).\n15. **What is a TTL Index?** Automatically deletes documents after a specified number of seconds (great for OTPs and sessions).\n16. **What is a Partial Index?** Indexes only documents matching a filter expression, saving RAM and disk.\n17. **How do you inspect query performance?** Run `.explain(\"executionStats\")` and check for `COLLSCAN` vs `IXSCAN`.\n18. **What is the Aggregation Pipeline?** Multi-stage data processing (`$match`, `$group`, `$lookup`, `$project`, `$sort`).\n19. **Why put `$match` and `$limit` early in a pipeline?** Reduces the number of documents entering expensive stages and allows index usage.\n20. **What does `$unwind` do?** Deconstructs an array field into one document per element.\n21. **`$lookup` vs Application-level Join?** `$lookup` performs a left outer join on the DB; for very large collections, indexed `$in` batches or denormalization can scale better.\n22. **Why avoid large `skip()` for pagination?** MongoDB still scans and discards skipped documents; use cursor pagination (`_id > lastId`).\n23. **What is `$facet`?** Runs multiple parallel aggregation sub-pipelines in one pass (ideal for e-commerce filter counts + paginated results).\n24. **What is Change Streams?** Real-time event stream of collection inserts/updates/deletes backed by the oplog.\n25. **How much RAM does MongoDB need?** Ideally enough for your working set (active indexes + hot documents) to stay in WiredTiger cache.\n\nDive deeper in [MongoDB Indexing Explained with Real-World Examples](/blog/mongodb-indexing-explained-with-real-world-examples)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: When is `COLLSCAN` a red flag in MongoDB?**\n> **A:** On any collection over a few thousand documents queried in production APIs—add an index aligned with the ESR rule.\n\n**Q2: Should I always use Mongoose or the native MongoDB driver?**\n> **A:** Both are great; Mongoose adds schema validation and middleware, while `.lean()` keeps read paths fast."
+      }
+    ]
+  },
+  {
+    "id": "react-hooks-explained-with-real-world-examples",
+    "slug": "react-hooks-explained-with-real-world-examples",
+    "title": "React Hooks Explained with Real-World Examples",
+    "metaTitle": "React Hooks Explained with Real-World Examples",
+    "metaDescription": "Master React Hooks (useState, useEffect, useRef, useMemo, useCallback, custom hooks) with clean real-world production examples.",
+    "shortDescription": "Practical guide to React Hooks showing when to use each hook, common pitfalls to avoid, and reusable custom hook patterns.",
+    "primaryKeyword": "react hooks explained with real world examples",
+    "secondaryKeywords": [
+      "react hooks tutorial",
+      "useeffect examples",
+      "usememo vs usecallback",
+      "custom react hooks",
+      "useref react"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "react",
+      "hooks",
+      "frontend",
+      "javascript"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/react-hooks-explained-with-real-world-examples",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "React Hooks Explained with Real-World Examples"
+    },
+    "wordCount": 212,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Hooks Replaced Class Components",
+        "content": "React Hooks let functional components manage state, side effects, refs, and reusable logic without `this` binding headaches or wrapper hell."
+      },
+      {
+        "title": "Essential Hooks with Practical Code",
+        "content": "### 1. `useEffect` with Cleanup (`AbortController`)\n```jsx\nimport { useState, useEffect } from \"react\";\n\nexport function UserSearch({ query }) {\n  const [users, setUsers] = useState([]);\n\n  useEffect(() => {\n    if (!query) return;\n    const controller = new AbortController();\n\n    fetch(`/api/users?q=${encodeURIComponent(query)}`, { signal: controller.signal })\n      .then((r) => r.json())\n      .then(setUsers)\n      .catch((err) => {\n        if (err.name !== \"AbortError\") console.error(err);\n      });\n\n    return () => controller.abort();\n  }, [query]);\n\n  return <ul>{users.map((u) => <li key={u.id}>{u.name}</li>)}</ul>;\n}\n```\n\n### 2. `useRef` for Focus & Mutable Timers\n```jsx\nconst inputRef = useRef(null);\n// Focus without triggering re-render:\ninputRef.current?.focus();\n```"
+      },
+      {
+        "title": "Common Mistakes & Best Practices",
+        "content": "- **Don't overuse `useMemo`:** Only memoize genuinely expensive computations or referential props passed to `React.memo` children.\n- **Derive state during render:** Never use `useEffect` just to compute `fullName = first + \" \" + last`.\n- Next: [Top 50 React.js Interview Questions](/blog/top-50-reactjs-interview-questions-and-answers-2027)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why does `useEffect` run twice in React 18+ development mode?**\n> **A:** `StrictMode` intentionally mounts, unmounts, and remounts effects in dev to catch missing cleanup logic (like uncancelled fetches or listeners).\n\n**Q2: Can I call hooks conditionally inside an `if` block?**\n> **A:** No. React relies on hook call order across renders; always put conditions *inside* the hook."
+      }
+    ]
+  },
+  {
+    "id": "javascript-promises-vs-async-await-practical-guide",
+    "slug": "javascript-promises-vs-async-await-practical-guide",
+    "title": "JavaScript Promises vs Async/Await: Complete Practical Guide",
+    "metaTitle": "JavaScript Promises vs Async/Await: Practical Guide",
+    "metaDescription": "Learn JavaScript Promises vs async/await with parallel execution (Promise.all), error handling, and real Node.js & React examples.",
+    "shortDescription": "Understand Promises, async/await, parallel vs sequential execution, and clean error handling in modern JavaScript.",
+    "primaryKeyword": "javascript promises vs async await",
+    "secondaryKeywords": [
+      "async await tutorial",
+      "promise all vs allsettled",
+      "javascript async programming",
+      "error handling async await",
+      "nodejs promises"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "javascript",
+      "promises",
+      "async-await",
+      "nodejs"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/javascript-promises-vs-async-await-practical-guide",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "JavaScript Promises vs Async/Await: Complete Practical Guide"
+    },
+    "wordCount": 185,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Promises vs Async/Await: Same Engine, Cleaner Syntax",
+        "content": "`async/await` is syntactic sugar built on top of Promises—an `async` function always returns a Promise. Understanding both is essential because methods like `Promise.all`, `Promise.allSettled`, and `Promise.race` remain indispensable for concurrency."
+      },
+      {
+        "title": "Sequential vs Parallel Execution (Crucial Performance Tip)",
+        "content": "```javascript\n// SLOW (Sequential): waits for user, then orders\nconst user = await fetchUser(id);\nconst orders = await fetchOrders(id);\n\n// FAST (Parallel): runs both concurrently\nconst [userFast, ordersFast] = await Promise.all([\n  fetchUser(id),\n  fetchOrders(id),\n]);\n```\n\n### Using `Promise.allSettled` for Independent Requests\nWhen one failing widget shouldn't crash the whole dashboard:\n```javascript\nconst results = await Promise.allSettled([fetchStats(), fetchNotifications()]);\n```"
+      },
+      {
+        "title": "Common Mistakes & Best Practices",
+        "content": "- **`await` inside `forEach`:** `array.forEach(async ...)` does NOT wait! Use `for...of` for sequential or `Promise.all(arr.map(...))` for parallel.\n- Always wrap `await` in `try/catch` or Express async error wrappers.\n- Practice more in [JavaScript Coding Interview Questions](/blog/javascript-coding-interview-questions-with-solutions-2027)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Does `async/await` block the JavaScript main thread?**\n> **A:** No. `await` pauses only the current `async` function while the event loop handles other tasks.\n\n**Q2: When should I use `Promise.allSettled` instead of `Promise.all`?**\n> **A:** Use `Promise.all` when all tasks must succeed together; use `Promise.allSettled` when you want results from successful tasks even if some reject."
+      }
+    ]
+  },
+  {
+    "id": "10-best-mern-stack-projects-for-portfolio-2027",
+    "slug": "10-best-mern-stack-projects-for-portfolio-2027",
+    "title": "10 Best MERN Stack Projects for Your Developer Portfolio in 2027",
+    "metaTitle": "10 Best MERN Stack Projects for Portfolio (2027)",
+    "metaDescription": "Stand out to recruiters and clients in 2027 with 10 real-world MERN Stack project ideas featuring Redis, RBAC, WebSockets, payments, and AI.",
+    "shortDescription": "10 portfolio-worthy MERN Stack project ideas that demonstrate production architecture rather than basic CRUD tutorials.",
+    "primaryKeyword": "best mern stack projects for portfolio 2027",
+    "secondaryKeywords": [
+      "mern stack project ideas 2027",
+      "full stack portfolio projects",
+      "react nodejs project ideas",
+      "mern projects for resume",
+      "hireable mern portfolio"
+    ],
+    "searchIntent": "Informational / Ideas",
+    "category": "React, MERN & Interview Prep",
+    "tags": [
+      "mern",
+      "projects",
+      "portfolio",
+      "career",
+      "2027"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/10-best-mern-stack-projects-for-portfolio-2027",
+    "featuredImage": {
+      "url": "/images/2027-react-mern.webp",
+      "alt": "10 Best MERN Stack Projects for Your Developer Portfolio in 2027"
+    },
+    "wordCount": 257,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Generic To-Do Apps Don't Get Interviews Anymore",
+        "content": "Recruiters see hundreds of identical weather apps and to-do lists. Projects that win interviews and freelance clients solve real business workflows: authentication, role-based permissions, caching, payments, real-time updates, and clean deployment."
+      },
+      {
+        "title": "10 High-Impact MERN Portfolio Projects",
+        "content": "1. **Multi-Vendor E-Commerce Marketplace:** Seller/Admin/Buyer RBAC, inventory tracking, Redis-cached catalog, and Razorpay checkout (see [my EWShopping case study](/work/ewshopping-ai-powered-enterprise-multi-vendor)).\n2. **AI Document & Support Chatbot (RAG):** React UI + Node.js API + vector search.\n3. **Real-Time Ride / Delivery Tracker:** Socket.io live updates + Google Maps integration (like [Driveome](/work/driveome-ride-package-transfer-platform)).\n4. **SaaS Job Application & Interview Tracker:** JWT refresh tokens, analytics charts, and email reminders.\n5. **Appointment & Slot Booking Marketplace:** Conflict-free time slot locking and notifications (like [SalonTreat](/work/salontreat-salon-pet-care-booking-platform)).\n6. **Headless CMS & Markdown Technical Blog:** Next.js SSR, dynamic SEO metadata, and `sitemap.xml` generation.\n7. **Real-Time Collaborative Kanban Board:** Optimistic UI updates + WebSocket sync.\n8. **URL Shortener with Analytics & Redis Rate Limiting:** High-throughput redirect service.\n9. **Digital Invoice & Subscription Billing Portal:** Webhooks, PDF generation, and idempotent payments.\n10. **Developer Uptime & API Latency Monitor:** Scheduled cron checks and alert webhooks."
+      },
+      {
+        "title": "How to Present Each Project for Maximum Impact",
+        "content": "- Include a live demo URL, clean README with architecture diagram, and key engineering decisions.\n- Explore my live projects at [arbazmurme.in/work](/work) or [get in touch](/contact) for collaboration."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: How many projects should a MERN developer portfolio showcase?**\n> **A:** Three to five deeply engineered, deployed projects with clean code and live demos beat 15 unfinished tutorials.\n\n**Q2: What backend features impress senior interviewers most?**\n> **A:** Proper JWT refresh rotation, MongoDB indexing, Redis caching, input validation, and clean Docker/VPS deployment."
+      }
+    ]
+  },
+  {
+    "id": "deploy-nodejs-application-ubuntu-vps-pm2-nginx",
+    "slug": "deploy-nodejs-application-ubuntu-vps-pm2-nginx",
+    "title": "How to Deploy a Node.js Application on Ubuntu VPS Using PM2 and Nginx",
+    "metaTitle": "Deploy Node.js on Ubuntu VPS with PM2 & Nginx (2027)",
+    "metaDescription": "Complete guide to deploying Node.js on Ubuntu VPS using PM2 cluster mode, Nginx reverse proxy, UFW firewall, and free HTTPS with Certbot.",
+    "shortDescription": "Deploy a production Node.js / Express API on Ubuntu 24.04 LTS with PM2 process management, Nginx reverse proxy, and Let's Encrypt SSL.",
+    "primaryKeyword": "deploy nodejs application ubuntu vps pm2 nginx",
+    "secondaryKeywords": [
+      "ubuntu vps nodejs deploy",
+      "nginx reverse proxy nodejs",
+      "pm2 startup ubuntu",
+      "certbot ssl nodejs",
+      "production nodejs setup"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "nodejs",
+      "ubuntu",
+      "pm2",
+      "nginx",
+      "devops"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/deploy-nodejs-application-ubuntu-vps-pm2-nginx",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "How to Deploy a Node.js Application on Ubuntu VPS Using PM2 and Nginx"
+    },
+    "wordCount": 259,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Production VPS Architecture Overview",
+        "content": "In production, never expose your Node.js port (`3000` or `5000`) directly to the internet. Place **Nginx** in front on ports `80/443` to terminate SSL, serve static assets, and proxy API traffic to **PM2** running your Node.js workers."
+      },
+      {
+        "title": "Step 1: Install Node.js, PM2, and Nginx on Ubuntu",
+        "content": "```bash\nsudo apt update && sudo apt upgrade -y\ncurl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -\nsudo apt install -y nodejs nginx ufw\nsudo npm install -g pm2\n```"
+      },
+      {
+        "title": "Step 2: Run Your App with PM2 & Configure Startup",
+        "content": "```bash\ngit clone https://github.com/your-username/your-api.git\ncd your-api && npm ci --omit=dev\npm2 start src/server.js --name api -i max\npm2 save\npm2 startup\n```"
+      },
+      {
+        "title": "Step 3: Nginx Reverse Proxy & Certbot SSL",
+        "content": "Create `/etc/nginx/sites-available/api.example.com`:\n```nginx\nserver {\n    listen 80;\n    server_name api.example.com;\n\n    location / {\n        proxy_pass http://127.0.0.1:5000;\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection 'upgrade';\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n}\n```\n\nEnable the site, configure UFW, and issue SSL:\n```bash\nsudo ln -s /etc/nginx/sites-available/api.example.com /etc/nginx/sites-enabled/\nsudo nginx -t && sudo systemctl reload nginx\nsudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable\nsudo apt install -y certbot python3-certbot-nginx\nsudo certbot --nginx -d api.example.com\n```\n\nAlso read: [How to Fix 502 Bad Gateway in Nginx](/blog/how-to-fix-502-bad-gateway-nginx-nodejs) and [PM2 Cluster Mode vs Fork Mode](/blog/pm2-cluster-mode-vs-fork-mode-performance-guide)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why use Nginx in front of Node.js instead of Node listening on port 443?**\n> **A:** Nginx handles TLS termination, HTTP/2, gzip/Brotli compression, buffering slow clients, and load balancing across PM2 workers far more efficiently.\n\n**Q2: How do I reload my Node.js app without downtime after `git pull`?**\n> **A:** Run `npm ci --omit=dev && pm2 reload api`—PM2 replaces workers one by one."
+      }
+    ]
+  },
+  {
+    "id": "how-to-fix-502-bad-gateway-nginx-nodejs",
+    "slug": "how-to-fix-502-bad-gateway-nginx-nodejs",
+    "title": "How to Fix 502 Bad Gateway in Nginx for Node.js Applications",
+    "metaTitle": "Fix 502 Bad Gateway in Nginx for Node.js (Checklist)",
+    "metaDescription": "Diagnose and fix Nginx 502 Bad Gateway errors in Node.js: port mismatches, crashed PM2 processes, localhost IPv6 vs 127.0.0.1, and timeouts.",
+    "shortDescription": "Step-by-step debugging checklist for resolving 502 Bad Gateway errors between Nginx and Node.js / PM2.",
+    "primaryKeyword": "fix 502 bad gateway nginx nodejs",
+    "secondaryKeywords": [
+      "nginx 502 bad gateway nodejs",
+      "pm2 nginx 502 error",
+      "connection refused 127.0.0.1 nginx",
+      "upstream prematurely closed connection",
+      "nginx debugging"
+    ],
+    "searchIntent": "Informational / Troubleshooting",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "nginx",
+      "nodejs",
+      "troubleshooting",
+      "devops",
+      "pm2"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-fix-502-bad-gateway-nginx-nodejs",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "How to Fix 502 Bad Gateway in Nginx for Node.js Applications"
+    },
+    "wordCount": 209,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "What 502 Bad Gateway Actually Means",
+        "content": "A **502 Bad Gateway** means Nginx is running, received the client request, and tried to forward it to your Node.js upstream—but the upstream refused the connection, crashed mid-request, or returned an invalid response."
+      },
+      {
+        "title": "5-Step Diagnostic Checklist",
+        "content": "### 1. Check Nginx Error Logs First\n```bash\nsudo tail -n 50 /var/log/nginx/error.log\n```\n\n### 2. Verify Node.js / PM2 Is Actually Running\n```bash\npm2 status\npm2 logs --lines 50\nss -tulnp | grep 5000\n```\n\n### 3. Fix `localhost` IPv6 (`[::1]`) vs `127.0.0.1` Mismatch\nIf Nginx proxies to `http://localhost:5000` while Node binds to `127.0.0.1` (or vice versa), Nginx may fail on `[::1]:5000`. Always use explicit IPv4:\n```nginx\nproxy_pass http://127.0.0.1:5000;\n```\n\n### 4. Fix Large Header / Cookie Buffers\n```nginx\nproxy_buffer_size 128k;\nproxy_buffers 4 256k;\nproxy_busy_buffers_size 256k;\n```\n\n### 5. Increase Upstream Timeouts for Slow Endpoints\n```nginx\nproxy_connect_timeout 60s;\nproxy_send_timeout 60s;\nproxy_read_timeout 60s;\n```\n\nRelated: [Deploy Node.js on Ubuntu VPS](/blog/deploy-nodejs-application-ubuntu-vps-pm2-nginx) and [Fix EADDRINUSE in Node.js](/blog/how-to-fix-eaddrinuse-address-already-in-use-nodejs)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why does Nginx work on one route and return 502 on login/OAuth callbacks?**\n> **A:** Large JWT/OAuth headers often exceed Nginx's default 4k–8k `proxy_buffer_size`; increasing `proxy_buffers` fixes it immediately.\n\n**Q2: What if `pm2 status` shows `errored` or constant restarts?**\n> **A:** Check `pm2 logs`—usually a missing `.env` variable or database connection failure crashed Node on boot."
+      }
+    ]
+  },
+  {
+    "id": "how-to-fix-eaddrinuse-address-already-in-use-nodejs",
+    "slug": "how-to-fix-eaddrinuse-address-already-in-use-nodejs",
+    "title": "How to Fix EADDRINUSE Address Already in Use in Node.js",
+    "metaTitle": "How to Fix EADDRINUSE Error in Node.js (Linux/Mac/Win)",
+    "metaDescription": "Quickly fix Error: listen EADDRINUSE: address already in use in Node.js on Linux, macOS, and Windows, plus prevent zombie dev servers.",
+    "shortDescription": "Find and terminate the process holding your Node.js port and configure graceful shutdown so EADDRINUSE doesn't happen again.",
+    "primaryKeyword": "fix eaddrinuse address already in use nodejs",
+    "secondaryKeywords": [
+      "eaddrinuse nodejs",
+      "port already in use kill",
+      "lsof kill port linux",
+      "nodejs graceful shutdown sigterm",
+      "express port in use"
+    ],
+    "searchIntent": "Informational / Troubleshooting",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "nodejs",
+      "debugging",
+      "linux",
+      "express",
+      "devops"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-fix-eaddrinuse-address-already-in-use-nodejs",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "How to Fix EADDRINUSE Address Already in Use in Node.js"
+    },
+    "wordCount": 185,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why EADDRINUSE Happens",
+        "content": "`Error: listen EADDRINUSE: address already in use :::5000` means another process (a previous Express server, PM2 worker, or Docker container) is already bound to port `5000`."
+      },
+      {
+        "title": "Find & Kill the Process by Port",
+        "content": "### Linux & macOS\n```bash\n# Find PID using port 5000\nlsof -i :5000\n# Or with ss on Linux\nss -tulnp | grep :5000\n# Kill the PID cleanly\nkill -9 <PID>\n```\n\n### Windows (PowerShell / CMD)\n```powershell\nnetstat -ano | findstr :5000\ntaskkill /PID <PID> /F\n```\n\n### Prevent Zombie Processes with Graceful Shutdown\n```javascript\nconst server = app.listen(PORT, () => console.log(`Listening on ${PORT}`));\n\nconst shutdown = () => {\n  server.close(() => {\n    console.log(\"HTTP server closed cleanly\");\n    process.exit(0);\n  });\n};\n\nprocess.on(\"SIGINT\", shutdown);\nprocess.on(\"SIGTERM\", shutdown);\n```"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why does nodemon or tsx sometimes trigger EADDRINUSE?**\n> **A:** If the child Node process ignores `SIGUSR2` or `SIGTERM` while holding open sockets, the new restart tries to bind before the old socket closes.\n\n**Q2: Can two Node apps share the same port?**\n> **A:** Only PM2 cluster workers forked from one master process can share a single port; independent apps need separate ports behind Nginx."
+      }
+    ]
+  },
+  {
+    "id": "pm2-cluster-mode-vs-fork-mode-performance-guide",
+    "slug": "pm2-cluster-mode-vs-fork-mode-performance-guide",
+    "title": "PM2 Cluster Mode vs Fork Mode: Complete Performance Guide",
+    "metaTitle": "PM2 Cluster Mode vs Fork Mode: Performance Guide",
+    "metaDescription": "Understand PM2 Cluster Mode vs Fork Mode in Node.js: multi-core CPU scaling, zero-downtime reloads, sticky sessions, and ecosystem.config.js.",
+    "shortDescription": "Learn when to use PM2 Fork Mode vs Cluster Mode, how Node.js scales across CPU cores, and how to configure zero-downtime reloads.",
+    "primaryKeyword": "pm2 cluster mode vs fork mode",
+    "secondaryKeywords": [
+      "pm2 ecosystem config",
+      "nodejs multi core scaling",
+      "pm2 zero downtime reload",
+      "pm2 cluster mode express",
+      "pm2 production"
+    ],
+    "searchIntent": "Informational / Comparison",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "pm2",
+      "nodejs",
+      "performance",
+      "devops",
+      "scaling"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/pm2-cluster-mode-vs-fork-mode-performance-guide",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "PM2 Cluster Mode vs Fork Mode: Complete Performance Guide"
+    },
+    "wordCount": 188,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Fork Mode vs Cluster Mode",
+        "content": "- **Fork Mode (`exec_mode: \"fork\"`):** Runs a single Node.js instance on one CPU core. Best for cron workers, queue consumers, or non-HTTP scripts.\n- **Cluster Mode (`exec_mode: \"cluster\"`):** Spawns multiple worker processes (one per CPU core with `instances: \"max\"`) sharing the same HTTP port, enabling multi-core utilization and **zero-downtime `pm2 reload`**."
+      },
+      {
+        "title": "Production `ecosystem.config.js`",
+        "content": "```javascript\nmodule.exports = {\n  apps: [\n    {\n      name: \"mern-api\",\n      script: \"src/server.js\",\n      instances: \"max\",\n      exec_mode: \"cluster\",\n      max_memory_restart: \"512M\",\n      env_production: {\n        NODE_ENV: \"production\",\n        PORT: 5000,\n      },\n    },\n  ],\n};\n```\n\n```bash\npm2 start ecosystem.config.js --env production\npm2 reload mern-api   # Zero-downtime reload\n```"
+      },
+      {
+        "title": "Common Mistakes (State in Memory)",
+        "content": "In Cluster Mode, workers do **not** share JavaScript memory. Never store sessions, rate-limit counters, or WebSocket rooms in a local `Map()`—move shared state to **Redis** ([Redis Caching in Node.js](/blog/redis-caching-in-nodejs-complete-practical-guide))."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Does PM2 Cluster Mode work on a 1-vCPU server?**\n> **A:** Yes, though you only get 1 worker—Cluster Mode shines on 2+ vCPU servers and still enables graceful `pm2 reload`.\n\n**Q2: What is the difference between `pm2 restart` and `pm2 reload`?**\n> **A:** `restart` kills and starts all processes (brief downtime); `reload` starts new workers before stopping old ones for zero-downtime deploys."
+      }
+    ]
+  },
+  {
+    "id": "redis-caching-in-nodejs-complete-practical-guide",
+    "slug": "redis-caching-in-nodejs-complete-practical-guide",
+    "title": "Redis Caching in Node.js: Complete Practical Guide",
+    "metaTitle": "Redis Caching in Node.js: Practical Production Guide",
+    "metaDescription": "Speed up Node.js & MongoDB APIs with Redis caching: Cache-Aside pattern, TTL expiration, cache invalidation, and rate limiting with code.",
+    "shortDescription": "Implement production-ready Redis caching in Express/Node.js to cut database load and drop API response times from 150ms to under 5ms.",
+    "primaryKeyword": "redis caching in nodejs",
+    "secondaryKeywords": [
+      "nodejs redis tutorial",
+      "cache aside pattern nodejs",
+      "redis express middleware",
+      "redis cache invalidation",
+      "ioredis nodejs"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "redis",
+      "nodejs",
+      "caching",
+      "performance",
+      "backend"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/redis-caching-in-nodejs-complete-practical-guide",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "Redis Caching in Node.js: Complete Practical Guide"
+    },
+    "wordCount": 218,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Redis Transforms API Latency",
+        "content": "In read-heavy applications like e-commerce catalogs, product detail pages, and dashboards, hitting MongoDB or MySQL on every request wastes CPU and I/O. Storing serialized JSON responses in **Redis** (in-memory) serves repeat reads in sub-millisecond time."
+      },
+      {
+        "title": "Step-by-Step: Cache-Aside Pattern with `redis`",
+        "content": "```bash\nnpm install redis\n```\n\n```javascript\nimport { createClient } from \"redis\";\n\nexport const redis = createClient({ url: process.env.REDIS_URL || \"redis://127.0.0.1:6379\" });\nredis.on(\"error\", (err) => console.error(\"Redis Error:\", err));\nawait redis.connect();\n\nexport async function getOrSetCache(key, ttlSeconds, fetchFn) {\n  const cached = await redis.get(key);\n  if (cached) return JSON.parse(cached);\n\n  const freshData = await fetchFn();\n  await redis.setEx(key, ttlSeconds, JSON.stringify(freshData));\n  return freshData;\n}\n```\n\n### Invalidating Cache on Writes\n```javascript\napp.put(\"/api/products/:id\", async (req, res) => {\n  const updated = await Product.findByIdAndUpdate(req.params.id, req.body, { new: true });\n  await redis.del(`product:${req.params.id}`);\n  res.json(updated);\n});\n```"
+      },
+      {
+        "title": "Common Mistakes & Best Practices",
+        "content": "- **Caching without a TTL:** Always set an expiration (`setEx`) so stale keys never fill RAM indefinitely.\n- **Avoid `KEYS *` in production:** `KEYS` blocks Redis; use `SCAN` or exact key deletes.\n- Official Docs: [Node-Redis](https://github.com/redis/node-redis)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: What happens to my Node.js app if Redis goes down?**\n> **A:** Treat Redis as an optimization layer—wrap cache reads in `try/catch` and fall back to MongoDB/SQL gracefully.\n\n**Q2: How long should the cache TTL be?**\n> **A:** Use 30–120 seconds for volatile listings and 10–60 minutes for stable catalog/category data with explicit invalidation on updates."
+      }
+    ]
+  },
+  {
+    "id": "mongodb-indexing-explained-with-real-world-examples",
+    "slug": "mongodb-indexing-explained-with-real-world-examples",
+    "title": "MongoDB Indexing Explained with Real-World Examples",
+    "metaTitle": "MongoDB Indexing Explained: Real-World Examples",
+    "metaDescription": "Master MongoDB indexing: single-field, compound ESR rule, TTL, text indexes, and .explain('executionStats') to eliminate slow COLLSCAN queries.",
+    "shortDescription": "Learn how B-Tree indexes work in MongoDB, how to apply the Equality-Sort-Range (ESR) rule, and how to verify query speed with explain().",
+    "primaryKeyword": "mongodb indexing explained with examples",
+    "secondaryKeywords": [
+      "mongodb compound index esr",
+      "mongodb explain executionstats",
+      "mongoose index tutorial",
+      "fix slow mongodb queries",
+      "mongodb ttl index"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "mongodb",
+      "indexing",
+      "database",
+      "performance",
+      "mongoose"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/mongodb-indexing-explained-with-real-world-examples",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "MongoDB Indexing Explained with Real-World Examples"
+    },
+    "wordCount": 174,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "COLLSCAN vs IXSCAN: Why Indexes Matter",
+        "content": "Without an index, MongoDB performs a **Collection Scan (`COLLSCAN`)**, reading every document in the collection. With a B-Tree index (**`IXSCAN`**), MongoDB jumps straight to matching documents in logarithmic time."
+      },
+      {
+        "title": "The Golden ESR Rule (Equality → Sort → Range)",
+        "content": "Suppose your e-commerce API queries active products by `category`, filtered by `price`, and sorted by `createdAt`:\n```javascript\nProduct.find({ category: \"electronics\", price: { $lte: 2000 } }).sort({ createdAt: -1 });\n```\n\nApply **ESR** (Equality `category`, Sort `createdAt`, Range `price`):\n```javascript\nproductSchema.index({ category: 1, createdAt: -1, price: 1 });\n```\n\n### Verify with `.explain(\"executionStats\")`\nCheck `winningPlan.stage === \"IXSCAN\"` and ensure `totalDocsExamined` is close to `nReturned`."
+      },
+      {
+        "title": "TTL & Unique Indexes",
+        "content": "```javascript\n// Auto-delete OTP documents after 5 minutes (300s)\notpSchema.index({ createdAt: 1 }, { expireAfterSeconds: 300 });\n```\n\nAlso check: [Top 25 MongoDB Interview Questions](/blog/top-25-mongodb-interview-questions-and-answers)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Should I index every field in MongoDB?**\n> **A:** No. Every index consumes RAM and slows down inserts/updates—index only fields used in frequent `find()`, `sort()`, and `$match` queries.\n\n**Q2: What does the ESR rule stand for?**\n> **A:** Equality fields first, Sort fields second, and Range fields last in a compound index."
+      }
+    ]
+  },
+  {
+    "id": "docker-compose-for-mern-stack-complete-setup-guide",
+    "slug": "docker-compose-for-mern-stack-complete-setup-guide",
+    "title": "Docker Compose for MERN Stack: Complete Setup Guide",
+    "metaTitle": "Docker Compose for MERN Stack: Complete Setup (2027)",
+    "metaDescription": "Containerize React/Next.js, Node.js/Express, MongoDB, and Redis with a clean Docker Compose setup including volumes, healthchecks, and networks.",
+    "shortDescription": "Run your entire MERN + Redis stack with one command using Docker Compose, persistent volumes, and multi-stage Dockerfiles.",
+    "primaryKeyword": "docker compose for mern stack",
+    "secondaryKeywords": [
+      "dockerize mern app",
+      "dockerfile nodejs express",
+      "docker compose mongodb redis",
+      "mern docker setup",
+      "devops mern"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "docker",
+      "mern",
+      "mongodb",
+      "redis",
+      "devops"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/docker-compose-for-mern-stack-complete-setup-guide",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "Docker Compose for MERN Stack: Complete Setup Guide"
+    },
+    "wordCount": 114,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Docker Compose Eliminates 'Works on My Machine'",
+        "content": "Instead of manually installing matching Node, MongoDB, and Redis versions on every teammate's laptop and server, **Docker Compose** defines your entire multi-service stack declaratively in `compose.yaml`."
+      },
+      {
+        "title": "Step 1: Backend `Dockerfile`",
+        "content": "```dockerfile\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 5000\nCMD [\"node\", \"src/server.js\"]\n```"
+      },
+      {
+        "title": "Step 2: `compose.yaml` for API, MongoDB & Redis",
+        "content": "```yaml\nservices:\n  api:\n    build: ./backend\n    ports:\n      - \"5000:5000\"\n    environment:\n      PORT: 5000\n      MONGO_URI: mongodb://mongo:27017/appdb\n      REDIS_URL: redis://redis:6379\n    depends_on:\n      - mongo\n      - redis\n\n  mongo:\n    image: mongo:7\n    volumes:\n      - mongo_data:/data/db\n\n  redis:\n    image: redis:7-alpine\n\nvolumes:\n  mongo_data:\n```\n\nRun with `docker compose up -d --build`."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why is a named Docker volume (`mongo_data`) mandatory for MongoDB?**\n> **A:** Without a persistent volume, stopping and removing containers wipes your database."
+      }
+    ]
+  },
+  {
+    "id": "how-to-fix-cors-errors-in-react-and-nodejs",
+    "slug": "how-to-fix-cors-errors-in-react-and-nodejs",
+    "title": "How to Fix CORS Errors in React and Node.js",
+    "metaTitle": "How to Fix CORS Errors in React and Node.js",
+    "metaDescription": "Understand why CORS errors happen in React/Next.js and fix Access-Control-Allow-Origin, credentials, and preflight OPTIONS in Express.js.",
+    "shortDescription": "Fix browser CORS blocked errors cleanly in Express/Node.js without resorting to insecure wildcard hacks.",
+    "primaryKeyword": "fix cors errors in react and nodejs",
+    "secondaryKeywords": [
+      "access control allow origin nodejs",
+      "cors error react express",
+      "cors credentials true",
+      "cors preflight options",
+      "fix cors error"
+    ],
+    "searchIntent": "Informational / Troubleshooting",
+    "category": "Node.js, MongoDB & DevOps",
+    "tags": [
+      "cors",
+      "react",
+      "nodejs",
+      "express",
+      "security"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-fix-cors-errors-in-react-and-nodejs",
+    "featuredImage": {
+      "url": "/images/2027-node-devops.webp",
+      "alt": "How to Fix CORS Errors in React and Node.js"
+    },
+    "wordCount": 126,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Browsers Block Cross-Origin Requests",
+        "content": "CORS (Cross-Origin Resource Sharing) is a browser security policy. When `http://localhost:3000` calls `http://localhost:5000`, the ports differ—so the browser requires explicit `Access-Control-Allow-Origin` headers from the Node.js server."
+      },
+      {
+        "title": "Production-Safe Express CORS Setup",
+        "content": "```javascript\nimport cors from \"cors\";\n\nconst allowedOrigins = [\n  \"http://localhost:3000\",\n  \"https://arbazmurme.in\",\n  \"https://www.arbazmurme.in\",\n];\n\napp.use(\n  cors({\n    origin(origin, callback) {\n      if (!origin || allowedOrigins.includes(origin)) {\n        return callback(null, true);\n      }\n      return callback(new Error(\"Not allowed by CORS\"));\n    },\n    credentials: true,\n    methods: [\"GET\", \"POST\", \"PUT\", \"PATCH\", \"DELETE\", \"OPTIONS\"],\n    allowedHeaders: [\"Content-Type\", \"Authorization\"],\n  })\n);\n```"
+      },
+      {
+        "title": "Common Mistakes",
+        "content": "- **Using `origin: \"*\"` with `credentials: true`:** Browsers reject wildcard origin when cookies/Authorization credentials are sent—always use an explicit allowlist."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why does Postman work while React throws a CORS error?**\n> **A:** CORS is enforced only by web browsers, not server-to-server tools like Postman or curl."
+      }
+    ]
+  },
+  {
+    "id": "build-complete-ecommerce-website-using-mern-stack",
+    "slug": "build-complete-ecommerce-website-using-mern-stack",
+    "title": "Build a Complete E-commerce Website Using MERN Stack",
+    "metaTitle": "Build an E-Commerce Website Using MERN Stack (2027)",
+    "metaDescription": "Architect a production MERN Stack e-commerce platform: MongoDB schemas, cart & stock locking, JWT RBAC, Redis caching, and checkout flow.",
+    "shortDescription": "End-to-end architecture guide for building a scalable MERN Stack e-commerce platform with product variants, cart, orders, and admin controls.",
+    "primaryKeyword": "build ecommerce website using mern stack",
+    "secondaryKeywords": [
+      "mern stack ecommerce tutorial",
+      "multi vendor ecommerce architecture",
+      "nodejs ecommerce backend",
+      "mongodb product schema",
+      "nextjs ecommerce"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "ecommerce",
+      "mern",
+      "mongodb",
+      "nextjs",
+      "architecture"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/build-complete-ecommerce-website-using-mern-stack",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "Build a Complete E-commerce Website Using MERN Stack"
+    },
+    "wordCount": 185,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Production E-Commerce Architecture",
+        "content": "A real e-commerce platform needs far more than a product list: you need **multi-variant inventory**, **role-based access control** (Buyer, Seller, Admin), **atomic stock updates**, **Redis-cached catalog queries**, and **verified payment webhooks** (see my live case studies: [EWShopping](/work/ewshopping-ai-powered-enterprise-multi-vendor) and [AZ Shop](/work/az-shop-e-commerce-platform))."
+      },
+      {
+        "title": "Core MongoDB Schemas (Product & Order)",
+        "content": "```javascript\nconst productSchema = new mongoose.Schema(\n  {\n    title: { type: String, required: true, trim: true },\n    slug: { type: String, required: true, unique: true, index: true },\n    category: { type: String, required: true, index: true },\n    price: { type: Number, required: true, min: 0 },\n    stock: { type: Number, required: true, min: 0 },\n    images: [{ url: String, alt: String }],\n  },\n  { timestamps: true }\n);\n```"
+      },
+      {
+        "title": "Atomic Stock Decrement (Prevent Overselling)",
+        "content": "```javascript\nconst updated = await Product.findOneAndUpdate(\n  { _id: productId, stock: { $gte: quantity } },\n  { $inc: { stock: -quantity } },\n  { new: true }\n);\nif (!updated) throw new Error(\"Insufficient stock\");\n```\n\nNext: [Razorpay Payment Gateway Integration](/blog/razorpay-payment-gateway-integration-mern-stack) and [JWT Authentication](/blog/jwt-authentication-in-nodejs-access-refresh-tokens)."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why should you never trust product prices sent from the React frontend?**\n> **A:** Users can modify request payloads in DevTools—always recalculate totals on the Node.js server from MongoDB prices."
+      }
+    ]
+  },
+  {
+    "id": "jwt-authentication-in-nodejs-access-refresh-tokens",
+    "slug": "jwt-authentication-in-nodejs-access-refresh-tokens",
+    "title": "JWT Authentication in Node.js with Access and Refresh Tokens",
+    "metaTitle": "JWT Auth in Node.js: Access & Refresh Tokens Guide",
+    "metaDescription": "Implement secure JWT authentication in Node.js/Express with short-lived access tokens, httpOnly refresh token cookies, and token rotation.",
+    "shortDescription": "Build secure authentication in Node.js using short-lived JWT access tokens, hashed refresh tokens, and httpOnly cookies.",
+    "primaryKeyword": "jwt authentication nodejs access refresh tokens",
+    "secondaryKeywords": [
+      "nodejs jwt tutorial",
+      "refresh token rotation express",
+      "httponly cookie jwt",
+      "mern stack authentication",
+      "secure jwt nodejs"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "jwt",
+      "authentication",
+      "nodejs",
+      "security",
+      "express"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/jwt-authentication-in-nodejs-access-refresh-tokens",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "JWT Authentication in Node.js with Access and Refresh Tokens"
+    },
+    "wordCount": 121,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Single Long-Lived JWTs Are Risky",
+        "content": "A 30-day JWT stored in `localStorage` cannot be easily revoked if stolen via XSS. The production standard pairs a **15-minute Access Token** with a **7-day Refresh Token** stored in an `httpOnly; Secure; SameSite=Lax` cookie."
+      },
+      {
+        "title": "Signing Access & Refresh Tokens in Express",
+        "content": "```javascript\nimport jwt from \"jsonwebtoken\";\n\nexport function issueTokens(user) {\n  const accessToken = jwt.sign(\n    { sub: user._id, role: user.role },\n    process.env.JWT_ACCESS_SECRET,\n    { expiresIn: \"15m\" }\n  );\n  const refreshToken = jwt.sign(\n    { sub: user._id },\n    process.env.JWT_REFRESH_SECRET,\n    { expiresIn: \"7d\" }\n  );\n  return { accessToken, refreshToken };\n}\n```\n\nStore the refresh token hash in MongoDB/Redis and rotate it on `POST /api/auth/refresh`."
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Where should refresh tokens be stored on the client?**\n> **A:** Inside an `httpOnly`, `Secure`, `SameSite` cookie so client-side JavaScript cannot read it."
+      }
+    ]
+  },
+  {
+    "id": "how-to-build-rest-apis-using-nodejs-and-express",
+    "slug": "how-to-build-rest-apis-using-nodejs-and-express",
+    "title": "How to Build REST APIs Using Node.js and Express",
+    "metaTitle": "Build REST APIs Using Node.js & Express (2027 Guide)",
+    "metaDescription": "Learn how to structure clean, scalable REST APIs in Node.js and Express with Zod validation, centralized error handling, and pagination.",
+    "shortDescription": "Design clean, maintainable Express.js REST APIs with layered controllers, Zod validation, and standardized error responses.",
+    "primaryKeyword": "build rest apis using nodejs and express",
+    "secondaryKeywords": [
+      "express rest api tutorial",
+      "nodejs api architecture",
+      "zod validation express",
+      "express error middleware",
+      "rest api best practices"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "rest-api",
+      "nodejs",
+      "express",
+      "backend",
+      "zod"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-build-rest-apis-using-nodejs-and-express",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "How to Build REST APIs Using Node.js and Express"
+    },
+    "wordCount": 113,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Clean Layered Structure (Routes → Controllers → Services)",
+        "content": "Keep Express routes thin, validate inputs at the boundary, isolate business logic in services, and handle errors in one global error middleware."
+      },
+      {
+        "title": "REST Endpoints & Global Error Handler",
+        "content": "```javascript\napp.get(\"/api/v1/items\", async (req, res, next) => {\n  try {\n    const page = Math.max(1, Number(req.query.page) || 1);\n    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 10));\n    const items = await Item.find().skip((page - 1) * limit).limit(limit).lean();\n    res.json({ page, limit, data: items });\n  } catch (err) {\n    next(err);\n  }\n});\n\napp.use((err, req, res, _next) => {\n  res.status(err.status || 500).json({ error: err.message || \"Internal Server Error\" });\n});\n```"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why version REST APIs like `/api/v1/`?**\n> **A:** Versioning prevents breaking existing mobile apps and frontend clients when response schemas evolve."
+      }
+    ]
+  },
+  {
+    "id": "file-upload-in-nodejs-using-multer-and-cloudinary",
+    "slug": "file-upload-in-nodejs-using-multer-and-cloudinary",
+    "title": "File Upload in Node.js Using Multer and Cloudinary",
+    "metaTitle": "File Upload in Node.js Using Multer & Cloudinary",
+    "metaDescription": "Upload images securely in Node.js/Express using Multer memoryStorage, MIME/size validation, and Cloudinary CDN delivery.",
+    "shortDescription": "Streamline image uploads in MERN apps using Multer validation and Cloudinary CDN optimization without cluttering server disks.",
+    "primaryKeyword": "file upload nodejs multer cloudinary",
+    "secondaryKeywords": [
+      "multer cloudinary nodejs",
+      "express image upload",
+      "mern file upload tutorial",
+      "cloudinary upload stream",
+      "multer file filter"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "nodejs",
+      "multer",
+      "cloudinary",
+      "express",
+      "cdn"
+    ],
+    "difficulty": "Beginner",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/file-upload-in-nodejs-using-multer-and-cloudinary",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "File Upload in Node.js Using Multer and Cloudinary"
+    },
+    "wordCount": 152,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Why Upload to Cloudinary Instead of Local Server Disk?",
+        "content": "On serverless platforms (Vercel, Render) or load-balanced VPS clusters, local disk uploads disappear on redeploys or aren't shared across servers. Streaming to **Cloudinary** gives persistent CDN storage and automatic WebP/AVIF delivery."
+      },
+      {
+        "title": "Multer + Cloudinary Stream Implementation",
+        "content": "```javascript\nimport multer from \"multer\";\nimport { v2 as cloudinary } from \"cloudinary\";\n\nconst upload = multer({\n  storage: multer.memoryStorage(),\n  limits: { fileSize: 5 * 1024 * 1024 },\n  fileFilter: (_req, file, cb) => {\n    const ok = [\"image/jpeg\", \"image/png\", \"image/webp\"].includes(file.mimetype);\n    cb(ok ? null : new Error(\"Only JPEG, PNG, and WebP allowed\"), ok);\n  },\n});\n\napp.post(\"/api/upload\", upload.single(\"image\"), (req, res, next) => {\n  if (!req.file) return res.status(400).json({ error: \"No file uploaded\" });\n  const stream = cloudinary.uploader.upload_stream({ folder: \"portfolio\" }, (err, result) => {\n    if (err) return next(err);\n    res.json({ url: result.secure_url, publicId: result.public_id });\n  });\n  stream.end(req.file.buffer);\n});\n```"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why set `limits.fileSize` and `fileFilter` in Multer?**\n> **A:** Unbounded uploads allow attackers to exhaust server RAM or upload executable scripts."
+      }
+    ]
+  },
+  {
+    "id": "razorpay-payment-gateway-integration-mern-stack",
+    "slug": "razorpay-payment-gateway-integration-mern-stack",
+    "title": "Razorpay Payment Gateway Integration in MERN Stack",
+    "metaTitle": "Razorpay Integration in MERN Stack (Secure Guide)",
+    "metaDescription": "Integrate Razorpay in React & Node.js securely: server-side order creation, Checkout modal, HMAC-SHA256 signature verification, and webhooks.",
+    "shortDescription": "Step-by-step secure Razorpay payment integration in MERN Stack with server-side order creation and cryptographic signature verification.",
+    "primaryKeyword": "razorpay payment gateway integration mern stack",
+    "secondaryKeywords": [
+      "razorpay nodejs react",
+      "razorpay signature verification",
+      "mern payment gateway",
+      "razorpay webhook nodejs",
+      "ecommerce checkout mern"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "razorpay",
+      "payments",
+      "mern",
+      "nodejs",
+      "security"
+    ],
+    "difficulty": "Intermediate",
+    "featured": true,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/razorpay-payment-gateway-integration-mern-stack",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "Razorpay Payment Gateway Integration in MERN Stack"
+    },
+    "wordCount": 191,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Never Trust Client-Side Payment Success Alone",
+        "content": "In any payment flow, the backend must:\n1. Compute the order amount from your database (never from `req.body.amount`).\n2. Create the Razorpay Order on Node.js.\n3. Verify the **HMAC-SHA256 signature** (`razorpay_order_id + \"|\" + razorpay_payment_id`) on the backend AND handle Razorpay webhooks for reliability."
+      },
+      {
+        "title": "Node.js Order Creation & Signature Verification",
+        "content": "```javascript\nimport crypto from \"crypto\";\nimport Razorpay from \"razorpay\";\n\nconst razorpay = new Razorpay({\n  key_id: process.env.RAZORPAY_KEY_ID,\n  key_secret: process.env.RAZORPAY_KEY_SECRET,\n});\n\napp.post(\"/api/payments/create-order\", async (req, res) => {\n  const amountInPaise = 49900; // Compute from DB cart\n  const order = await razorpay.orders.create({\n    amount: amountInPaise,\n    currency: \"INR\",\n    receipt: `rcpt_${Date.now()}`,\n  });\n  res.json(order);\n});\n\napp.post(\"/api/payments/verify\", (req, res) => {\n  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body;\n  const expected = crypto\n    .createHmac(\"sha256\", process.env.RAZORPAY_KEY_SECRET)\n    .update(`${razorpay_order_id}|${razorpay_payment_id}`)\n    .digest(\"hex\");\n\n  if (expected !== razorpay_signature) {\n    return res.status(400).json({ verified: false });\n  }\n  res.json({ verified: true });\n});\n```"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Why are Razorpay amounts multiplied by 100?**\n> **A:** Razorpay expects amounts in the smallest currency subunit (paise for INR, cents for USD).\n\n**Q2: What if a user closes the browser right after paying via UPI?**\n> **A:** Configure Razorpay Webhooks (`payment.captured`) on your backend so orders still confirm even if the user closes the tab."
+      }
+    ]
+  },
+  {
+    "id": "how-to-optimize-react-application-performance-2027",
+    "slug": "how-to-optimize-react-application-performance-2027",
+    "title": "How to Optimize React Application Performance in 2027",
+    "metaTitle": "How to Optimize React App Performance in 2027",
+    "metaDescription": "Actionable React performance guide for 2027: Core Web Vitals (LCP/INP/CLS), code splitting, memoization, virtualization, and bundle audits.",
+    "shortDescription": "Practical techniques to speed up React & Next.js apps: shrinking client JS bundles, fixing INP lag, virtualizing lists, and optimizing images.",
+    "primaryKeyword": "optimize react application performance 2027",
+    "secondaryKeywords": [
+      "react performance optimization",
+      "improve inp react",
+      "reduce react bundle size",
+      "react lazy suspense",
+      "core web vitals react"
+    ],
+    "searchIntent": "Informational / Tutorial",
+    "category": "Real-World Project Development",
+    "tags": [
+      "react",
+      "performance",
+      "core-web-vitals",
+      "nextjs",
+      "2027"
+    ],
+    "difficulty": "Intermediate",
+    "featured": false,
+    "status": "published",
+    "author": "Arbaz Murme",
+    "canonicalUrl": "https://arbazmurme.in/blog/how-to-optimize-react-application-performance-2027",
+    "featuredImage": {
+      "url": "/images/2027-projects.webp",
+      "alt": "How to Optimize React Application Performance in 2027"
+    },
+    "wordCount": 172,
+    "readingTime": "5 min read",
+    "createdAt": "2026-12-30T12:00:00.000Z",
+    "updatedAt": "2026-12-30T12:00:00.000Z",
+    "sections": [
+      {
+        "title": "Measure Before Optimizing",
+        "content": "Use **Lighthouse**, **Chrome DevTools Performance**, and **React DevTools Profiler** to identify whether your bottleneck is initial JS download (LCP), heavy event handlers (INP), or layout shifts (CLS)."
+      },
+      {
+        "title": "5 High-Impact React Optimizations",
+        "content": "1. **Move Data Fetching & Heavy JSON to Server Components:** In Next.js, never import large JSON datasets in `\"use client\"` files—pass only lightweight slices from Server Components.\n2. **Dynamic Import Heavy Widgets (3D, Charts, Editors):**\n```jsx\nimport dynamic from \"next/dynamic\";\nconst HeavyChart = dynamic(() => import(\"./HeavyChart\"), { ssr: false });\n```\n3. **Paginate or Virtualize Long Lists:** Rendering 100+ cards at once bloats DOM nodes and slows hydration.\n4. **Use `next/image` with Explicit `sizes` & `priority` on Hero Images.**\n5. **Wrap Non-Urgent Filter Updates in `useTransition`.**"
+      },
+      {
+        "title": "FAQs",
+        "content": "## Frequently Asked Questions\n\n**Q1: Does `React.memo` always make components faster?**\n> **A:** No—wrapping cheap components adds prop-comparison overhead. Use it on expensive subtrees that re-render with unchanged props.\n\n**Q2: What is the single biggest win for Next.js First Load JS?**\n> **A:** Keeping large libraries and data files out of `\"use client\"` bundles and lazy-loading heavy 3D/chart components."
+      }
+    ]
+  }
+]

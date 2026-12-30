@@ -1,6 +1,6 @@
 import BlogPage from "./Blog";
 import JsonLd from "@/components/JsonLd";
-import advancedBlogs from "@/data/advancedBlogs.json";
+import { getPublishedBlogs } from "@/lib/blogs";
 
 export const metadata = {
   title: "Blog - MERN Architecture, Performance & Web Development",
@@ -72,7 +72,7 @@ export default function Page() {
     ],
   };
 
-  const posts = advancedBlogs.map((post) => ({
+  const posts = getPublishedBlogs().map((post) => ({
     slug: post.slug,
     title: post.title,
     shortDescription: post.shortDescription,
@@ -80,6 +80,7 @@ export default function Page() {
     tags: post.tags,
     readingTime: post.readingTime,
     createdAt: post.createdAt,
+    featured: Boolean(post.featured),
     featuredImage: post.featuredImage,
   }));
 

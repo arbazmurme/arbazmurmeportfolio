@@ -125,6 +125,11 @@ export default function BlogPage({ posts = [] }) {
     safePage * POSTS_PER_PAGE
   );
 
+  const featuredPosts =
+    selectedCategory === "All" && !searchTerm.trim() && safePage === 1
+      ? posts.filter((p) => p.featured).slice(0, 3)
+      : [];
+
   return (
     <div
       className={`min-h-screen py-20 transition-colors duration-300 ${
@@ -183,6 +188,29 @@ export default function BlogPage({ posts = [] }) {
             ))}
           </div>
         </div>
+
+        {/* Featured 2027 Guides */}
+        {featuredPosts.length > 0 && (
+          <section className="mb-12" aria-labelledby="featured-guides-heading">
+            <div className="flex items-center justify-between mb-5">
+              <h2 id="featured-guides-heading" className={`text-xl font-bold flex items-center gap-2 ${isDark ? "text-white" : "text-gray-900"}`}>
+                <span className="w-2 h-5 bg-[#ffb400] rounded-full" />
+                Featured 2027 Guides
+              </h2>
+              <a
+                href="/feed.xml"
+                className="text-xs font-semibold text-[#ffb400] hover:underline"
+              >
+                RSS Feed
+              </a>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {featuredPosts.map((post, index) => (
+                <BlogCard key={`feat-${post.slug}`} post={post} index={index} isDark={isDark} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Grid */}
         {paginatedPosts.length > 0 ? (

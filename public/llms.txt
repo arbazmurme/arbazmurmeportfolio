@@ -21,7 +21,7 @@
 - [About](https://arbazmurme.in/about): Biography, personal details, technical proficiencies, interactive 3D tools & technologies showcase, and downloadable CV.
 - [Portfolio & Experience](https://arbazmurme.in/portfolio): Career timeline, work experience, education, and technical certifications.
 - [Work & Projects](https://arbazmurme.in/work): 17+ production and open-source web and mobile projects with live demos and source code links.
-- [Technical Blog](https://arbazmurme.in/blog): 119 technical articles and implementation guides on MERN architecture, Next.js SSR, Redis caching, DevOps, and AI search optimization.
+- [Technical Blog](https://arbazmurme.in/blog): 149 technical articles and implementation guides on MERN architecture, Next.js SSR, Python, AI Agents, RAG, Redis caching, DevOps, and interview preparation ([RSS Feed](https://arbazmurme.in/feed.xml)).
 - [Contact](https://arbazmurme.in/contact): Direct contact form and inquiry channels for hiring, freelance projects, or consulting.
 
 ## Core Technical Skills

@@ -29,6 +29,9 @@ export const metadata = {
     "Arbaz Murme, MERN Stack Developer, Full Stack Developer, React.js Developer, Next.js Developer, Node.js, MongoDB, TypeScript, Generative AI, RAG, AI Agents",
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
   },
   openGraph: {
     title: "Arbaz Murme | MERN Stack & Full Stack Developer",

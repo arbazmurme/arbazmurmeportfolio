@@ -1,4 +1,4 @@
-import advancedBlogs from "@/data/advancedBlogs.json";
+import { getPublishedBlogs, getBlogBySlug, getAdjacentBlogs } from "@/lib/blogs";
 import { projects, getProjectSlug } from "@/data/projectsData";
 import BlogLayout from "./BlogLayout";
 import { notFound } from "next/navigation";
@@ -42,7 +42,7 @@ function extractFaqPairs(sections = []) {
    STATIC PARAMS
 ================================ */
 export async function generateStaticParams() {
-  return advancedBlogs.map((blog) => ({
+  return getPublishedBlogs().map((blog) => ({
     slug: blog.slug,
   }));
 }
@@ -58,7 +58,7 @@ function trimAtWord(text, maxLen) {
    METADATA (SEO)
 ================================ */
 export async function generateMetadata({ params }) {
-  const post = advancedBlogs.find((blog) => blog.slug === params.slug);
+  const post = getBlogBySlug(params.slug);
   if (!post) return {};
 
   const rawTitle =
@@ -122,11 +122,14 @@ export async function generateMetadata({ params }) {
    PAGE
 ================================ */
 export default function Page({ params }) {
-  const post = advancedBlogs.find((blog) => blog.slug === params.slug);
+  const allBlogs = getPublishedBlogs();
+  const post = allBlogs.find((blog) => blog.slug === params.slug);
   if (!post) return notFound();
 
+  const { prevPost, nextPost } = getAdjacentBlogs(post.slug);
+
   // Find related posts (same category or shared tags, excluding current post)
-  const relatedPosts = advancedBlogs
+  const relatedPosts = allBlogs
     .filter((b) => b.slug !== post.slug)
     .map((b) => {
       let score = 0;
@@ -229,7 +232,13 @@ export default function Page({ params }) {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BlogLayout post={post} relatedPosts={relatedPosts} relatedProjects={relatedProjects} />
+      <BlogLayout
+        post={post}
+        relatedPosts={relatedPosts}
+        relatedProjects={relatedProjects}
+        prevPost={prevPost}
+        nextPost={nextPost}
+      />
     </>
   );
 }
