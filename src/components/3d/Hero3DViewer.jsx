@@ -344,7 +344,7 @@ export default function Hero3DViewer() {
 
   return (
     <div
-      className="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px] aspect-[4/5] min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] rounded-3xl overflow-hidden p-3 sm:p-4 backdrop-blur-2xl border-2 transition-all duration-300 shadow-[0_0_50px_rgba(255,140,0,0.3)] flex flex-col justify-between"
+      className="relative w-full max-w-[420px] sm:max-w-[460px] lg:max-w-[480px] aspect-[4/5] min-h-[340px] sm:min-h-[480px] lg:min-h-[540px] rounded-3xl overflow-hidden p-3 sm:p-4 backdrop-blur-2xl border-2 transition-all duration-300 shadow-[0_0_50px_rgba(255,140,0,0.3)] flex flex-col justify-between"
       style={{
         backgroundColor: isDark ? "rgba(12, 16, 29, 0.88)" : "rgba(255, 255, 255, 0.9)",
         borderColor: isDark ? "rgba(255, 153, 0, 0.75)" : "rgba(255, 153, 0, 0.85)",

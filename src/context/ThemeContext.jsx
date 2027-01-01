@@ -19,10 +19,11 @@ export const ThemeProvider = ({ children }) => {
     }
   }, []);
 
-  // Update html class + localStorage when theme changes
+  // Update html class, body class + localStorage when theme changes
   useEffect(() => {
     document.documentElement.classList.remove("light", "dark");
     document.documentElement.classList.add(theme);
+    document.body.classList.toggle("dark-mode", theme === "dark");
     localStorage.setItem("theme", theme);
   }, [theme]);
 

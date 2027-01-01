@@ -11,7 +11,7 @@ import { PORTFOLIO_STATS, PERSONAL_INFO, SOCIAL_LINKS } from "@/data/portfolioDa
 const Hero3DViewer = dynamic(() => import("@/components/3d/Hero3DViewer"), {
   ssr: false,
   loading: () => (
-    <div className="w-full max-w-[440px] aspect-[4/5] min-h-[460px] rounded-3xl border border-[#ff9900]/30 bg-black/50 flex flex-col items-center justify-center gap-3">
+    <div className="w-full max-w-[440px] aspect-[4/5] min-h-[320px] sm:min-h-[420px] md:min-h-[460px] rounded-3xl border border-[#ff9900]/30 bg-black/50 flex flex-col items-center justify-center gap-3">
       <div className="w-10 h-10 border-4 border-[#ff9900] border-t-transparent rounded-full animate-spin" />
       <span className="text-xs uppercase font-bold tracking-widest text-[#ff9900]">
         Loading 3D Model Stage...
@@ -141,11 +141,13 @@ export default function About() {
       <AboutBackground3D />
 
       {/* ── Ambient Radial Background Glows ── */}
-      <div className="fixed -top-40 -left-40 w-[35rem] h-[35rem] rounded-full bg-[#ff8c00]/12 blur-3xl pointer-events-none -z-0" />
-      <div className="fixed -bottom-40 -right-40 w-[35rem] h-[35rem] rounded-full bg-[#8b5cf6]/10 blur-3xl pointer-events-none -z-0" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-40 -left-40 w-[35rem] h-[35rem] rounded-full bg-[#ff8c00]/12 blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-[35rem] h-[35rem] rounded-full bg-[#8b5cf6]/10 blur-3xl" />
+      </div>
 
       {/* ── Main Container (Cleared for Right Sidebar) ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 md:pr-24 lg:px-12 lg:pr-24 pt-8 pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 md:pr-24 lg:px-12 lg:pr-24 pt-16 sm:pt-12 pb-28 md:pb-20">
 
         {/* ── Header Title ── */}
         <motion.div {...fadeUp(0)} className="text-center mb-10 sm:mb-14">
@@ -171,7 +173,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center"
+            className="lg:col-span-5 flex justify-center min-w-0 w-full"
           >
             <Hero3DViewer />
           </motion.div>
@@ -182,7 +184,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 flex flex-col justify-center"
+            className="lg:col-span-7 flex flex-col justify-center min-w-0 w-full"
           >
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase tracking-tight mb-3">
               Crafting Scalable Fullstack &{" "}

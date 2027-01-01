@@ -26,7 +26,7 @@ const Sidebar = () => {
   return (
     <>
       {/* Theme Toggle Button (Top Right) */}
-      <div className="fixed top-0 right-0 p-6 z-[100] pointer-events-auto">
+      <div className="fixed top-0 right-0 p-3 sm:p-5 md:p-6 z-[100] pointer-events-auto">
         <ThemeToggleButton />
       </div>
 

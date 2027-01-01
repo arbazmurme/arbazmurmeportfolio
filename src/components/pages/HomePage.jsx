@@ -121,17 +121,19 @@ export default function HomePage() {
 
   return (
     <main
-      className="relative z-0 h-screen w-full max-h-screen flex items-center justify-center overflow-hidden transition-all duration-500 bg-cover bg-center bg-no-repeat"
+      className="relative z-0 min-h-screen lg:h-screen lg:max-h-screen w-full flex items-center justify-center overflow-x-hidden lg:overflow-hidden pt-16 pb-24 lg:py-0 transition-all duration-500 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: isDark ? "url('/bg-dark.jpg')" : "url('/bg-light.jpg')",
         backgroundColor: isDark ? "#060814" : "#fbf7f4",
       }}
     >
       {/* ── Ambient Radial Glows (matching ribbon waves) ── */}
-      <div className="absolute -top-20 -left-20 w-[30rem] h-[30rem] rounded-full bg-[#ff8c00]/15 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-20 -right-20 w-[30rem] h-[30rem] rounded-full bg-[#ff8c00]/15 blur-3xl pointer-events-none" />
-      <div className="absolute -top-20 -right-20 w-[26rem] h-[26rem] rounded-full bg-[#8b5cf6]/12 blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-[26rem] h-[26rem] rounded-full bg-[#8b5cf6]/12 blur-3xl pointer-events-none" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-20 -left-20 w-[30rem] h-[30rem] rounded-full bg-[#ff8c00]/15 blur-3xl" />
+        <div className="absolute -bottom-20 -right-20 w-[30rem] h-[30rem] rounded-full bg-[#ff8c00]/15 blur-3xl" />
+        <div className="absolute -top-20 -right-20 w-[26rem] h-[26rem] rounded-full bg-[#8b5cf6]/12 blur-3xl" />
+        <div className="absolute -bottom-20 -left-20 w-[26rem] h-[26rem] rounded-full bg-[#8b5cf6]/12 blur-3xl" />
+      </div>
 
       {/* ── Silk Spider Cursor with Custom Spider Model ── */}
       <SilkSpiderCursor
@@ -142,7 +144,7 @@ export default function HomePage() {
       />
 
       {/* ── Wide Responsive Hero Container (Clearance for Right Sidebar) ── */}
-      <div className="relative z-[1] w-full max-w-[1550px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 xl:gap-16 lg:pr-28 xl:pr-32">
+      <div className="relative z-[1] w-full max-w-[1550px] mx-auto px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-12 xl:gap-16 lg:pr-28 xl:pr-32">
 
         {/* ════════════════════════════════════════
             LEFT COLUMN: PROMINENT PROFILE CARD & STATS
@@ -156,7 +158,7 @@ export default function HomePage() {
           {/* Outer Profile Card with Vivid Glowing Neon Orange Frame */}
           <div
             data-silk-anchor
-            className={`relative w-60 sm:w-72 md:w-80 lg:w-[360px] xl:w-[410px] aspect-[4/5] max-h-[44vh] sm:max-h-[48vh] lg:max-h-[52vh] xl:max-h-[55vh] rounded-3xl overflow-hidden p-2.5 sm:p-3.5 backdrop-blur-xl border-2 transition-all duration-300 shadow-[0_0_40px_rgba(255,140,0,0.4)] ${
+            className={`relative w-52 sm:w-64 md:w-72 lg:w-[360px] xl:w-[410px] aspect-[4/5] max-h-[38vh] sm:max-h-[44vh] lg:max-h-[52vh] xl:max-h-[55vh] rounded-3xl overflow-hidden p-2.5 sm:p-3.5 backdrop-blur-xl border-2 transition-all duration-300 shadow-[0_0_40px_rgba(255,140,0,0.4)] ${
               isDark
                 ? "bg-[#0c101d]/80 border-[#ff8c00]/85"
                 : "bg-white/85 border-[#ff8c00]"
@@ -289,7 +291,7 @@ export default function HomePage() {
           </div>
 
           {/* Bold Scaled Headline */}
-          <h1 data-silk-anchor className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tight leading-[1.04]">
+          <h1 data-silk-anchor className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-black uppercase tracking-tight leading-[1.04]">
             <span className={isDark ? "text-white" : "text-gray-900"}>HI, I'M </span>
             <br />
             <span
@@ -300,7 +302,7 @@ export default function HomePage() {
           </h1>
 
           {/* Subtitle with TypeAnimation */}
-          <div className="mt-1.5 sm:mt-2 text-lg sm:text-xl lg:text-2xl font-black uppercase text-[#ff9900] tracking-wide">
+          <div className="mt-1.5 sm:mt-2 text-base sm:text-xl lg:text-2xl font-black uppercase text-[#ff9900] tracking-wide">
             <TypeAnimation
               sequence={[
                 "MERN STACK & REACT SPECIALIST",

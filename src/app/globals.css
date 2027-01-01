@@ -102,6 +102,12 @@
 }
 
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-roboto), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   background-color: var(--background-color-light);

@@ -163,11 +163,13 @@ export default function Profile() {
       <JourneyCanvas3D />
 
       {/* ── Ambient Radial Glows ── */}
-      <div className="fixed -top-40 -left-40 w-[35rem] h-[35rem] rounded-full bg-[#ff8c00]/12 blur-3xl pointer-events-none -z-0" />
-      <div className="fixed -bottom-40 -right-40 w-[35rem] h-[35rem] rounded-full bg-[#8b5cf6]/10 blur-3xl pointer-events-none -z-0" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-40 -left-40 w-[35rem] h-[35rem] rounded-full bg-[#ff8c00]/12 blur-3xl" />
+        <div className="absolute -bottom-40 -right-40 w-[35rem] h-[35rem] rounded-full bg-[#8b5cf6]/10 blur-3xl" />
+      </div>
 
       {/* ── Main Container (Cleared for Right Sidebar) ── */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 pt-8 pb-28 lg:pr-24">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 md:pr-24 lg:px-12 pt-16 sm:pt-12 pb-28 lg:pr-24">
 
         {/* ── Section Header ── */}
         <motion.div
@@ -244,7 +246,7 @@ export default function Profile() {
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border backdrop-blur-xl transition-all duration-300 hover:scale-105 ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border backdrop-blur-xl transition-all duration-300 hover:scale-105 ${
                   isActive
                     ? "bg-gradient-to-r from-[#ff9900] via-[#ff7700] to-[#ff5500] text-black border-[#ff9900] shadow-[0_0_25px_rgba(255,153,0,0.7)] font-black"
                     : isDark
@@ -313,7 +315,7 @@ export default function Profile() {
                       duration: 0.85,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className={`relative flex items-start gap-6 md:gap-8 [perspective:1000px] ${
+                    className={`relative flex items-start gap-4 sm:gap-6 md:gap-8 [perspective:1000px] ${
                       isEven ? "md:flex-row" : "md:flex-row-reverse"
                     }`}
                   >

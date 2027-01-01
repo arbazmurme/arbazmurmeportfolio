@@ -210,14 +210,14 @@ export default function LatestWorks() {
       <WorkCanvas3D />
 
       {/* ── 2. Subtle Radial Ambient Lighting ── */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#ff9900]/10 rounded-full blur-[140px]" />
         <div className="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-[#a855f7]/10 rounded-full blur-[140px]" />
         <div className="absolute top-2/3 left-1/3 w-[400px] h-[400px] bg-[#38bdf8]/10 rounded-full blur-[130px]" />
       </div>
 
       {/* ── 3. Main Content Container (With right-side navigation clearance) ── */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:pr-24 pt-20 md:pt-28 pb-32">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 md:pr-24 lg:pr-24 pt-16 sm:pt-20 md:pt-28 pb-32">
         {/* Header Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           {/* Top Cyber Badge */}
@@ -343,14 +343,18 @@ export default function LatestWorks() {
         {/* ── 5. Category Filters & Instant Search Bar ── */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-xl">
+          <div
+            className={`flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl border backdrop-blur-xl ${
+              isDark ? "bg-black/40 border-white/10" : "bg-white/80 border-gray-200"
+            }`}
+          >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 ${
+                  className={`relative px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 sm:gap-2 ${
                     isActive
                       ? "text-black shadow-[0_0_20px_rgba(255,153,0,0.5)]"
                       : isDark

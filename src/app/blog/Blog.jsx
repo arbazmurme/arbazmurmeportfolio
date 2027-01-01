@@ -132,17 +132,18 @@ export default function BlogPage({ posts = [] }) {
 
   return (
     <div
-      className={`min-h-screen py-20 transition-colors duration-300 ${
+      className={`min-h-screen pt-16 pb-28 md:py-20 transition-colors duration-300 ${
         isDark
           ? "bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white"
-          : "bg-[#fbf7f4] text-gray-900"
+          : "text-gray-900"
       }`}
+      style={{ backgroundColor: isDark ? "#060814" : "#fbf7f4" }}
     >
-      <div className="max-w-7xl mx-auto px-4 md:pr-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:pr-24">
 
         {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className={`text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-gray-900"}`}>
+        <div className="text-center mb-10 sm:mb-12">
+          <h1 className={`text-3xl sm:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-gray-900"}`}>
             Advanced <span className="text-[#ffb400]">Blogs</span>
           </h1>
           <p className={isDark ? "text-gray-400" : "text-gray-600"}>
@@ -175,7 +176,7 @@ export default function BlogPage({ posts = [] }) {
                   setSelectedCategory(category);
                   setCurrentPage(1);
                 }}
-                className={`px-4 py-2 rounded-full transition ${
+                className={`px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 rounded-full transition ${
                   selectedCategory === category
                     ? "bg-[#ffb400] text-black font-semibold"
                     : isDark
@@ -259,7 +260,7 @@ export default function BlogPage({ posts = [] }) {
 
         {/* Stats */}
         <div className="mt-16 text-center">
-          <div className={`inline-flex gap-10 p-6 rounded-2xl border ${isDark ? "bg-gray-900 border-gray-800" : "bg-white border-gray-200"}`}>
+          <div className={`inline-flex gap-6 sm:gap-10 p-4 sm:p-6 rounded-2xl border ${isDark ? "bg-gray-900 border-gray-800" : "bg-white border-gray-200"}`}>
             <div>
               <span className="text-2xl font-bold text-[#ffb400]">
                 {posts.length}

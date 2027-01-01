@@ -72,11 +72,12 @@ export default function BlogLayout({
 
   return (
     <div
-      className={`min-h-screen py-16 px-4 sm:px-6 md:pr-24 transition-colors duration-300 ${
+      className={`min-h-screen pt-16 pb-28 md:py-16 px-4 sm:px-6 md:pr-24 transition-colors duration-300 ${
         isDark
           ? "bg-gradient-to-br from-gray-950 via-gray-900 to-black text-gray-100"
-          : "bg-[#fbf7f4] text-gray-900"
+          : "text-gray-900"
       }`}
+      style={{ backgroundColor: isDark ? "#060814" : "#fbf7f4" }}
     >
       <div className="max-w-4xl mx-auto">
         {/* Breadcrumb Navigation */}

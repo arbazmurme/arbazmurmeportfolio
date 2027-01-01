@@ -4,7 +4,7 @@ import { PERSONAL_INFO } from "@/data/portfolioData";
 const Contact = () => {
   return (
     <section className="" id="contact">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:pr-24 lg:px-8 lg:pr-24 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-28 sm:px-6 md:pr-24 lg:px-8 lg:pr-24 lg:py-20">
         <div className="mb-4">
           <div className="mb-6 max-w-3xl text-center sm:text-center md:mx-auto md:mb-12">
             <p className="text-base font-semibold uppercase tracking-wide">
@@ -13,16 +13,16 @@ const Contact = () => {
             <h1 className="font-heading mb-4 font-bold tracking-tight text-3xl sm:text-5xl text-[#ffb400]">
               Let&apos;s Work Together
             </h1>
-            <p className="mx-auto mt-4 max-w-3xl text-xl ">
+            <p className="mx-auto mt-4 max-w-3xl text-base sm:text-xl ">
               Let&apos;s discuss how I can contribute to your next big idea. Feel
               free to reach out, and let&apos;s make something great together!
             </p>
           </div>
         </div>
         <div className="flex items-stretch justify-center">
-          <div className="grid md:grid-cols-2">
-            <div className="h-full pr-6">
-              <p className="mt-3 mb-12 text-lg">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-10 w-full">
+            <div className="h-full md:pr-6">
+              <p className="mt-3 mb-8 md:mb-12 text-base sm:text-lg">
                 Are you looking for a skilled developer to bring your project to
                 life? I&apos;m always excited to collaborate on new and challenging
                 projects. Whether you need a complete web solution or just a bit
@@ -132,7 +132,7 @@ const Contact = () => {
               </ul>
             </div>
 
-            <div className="card h-fit max-w-6xl p-5 md:p-12" id="form">
+            <div className="card h-fit w-full max-w-6xl p-4 sm:p-6 md:p-10" id="form">
               <h2 className="mb-4 text-2xl font-bold text-[#ffb400]">
                 Ready to Get Started?
               </h2>
